@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw Your MOS</title>
+<meta name="description" content="Draw your MOS. Don't leave it to chance. Take the free Butter Bar Compass and get your hand: five best-fit officer career fields, a realism read on each, and a 30-year career map.">
+<meta property="og:title" content="Draw Your MOS: don't leave it to chance">
+<meta property="og:description" content="A free 10-minute career-fit assessment for future and new officers. Get your Butter Bar Compass report: your five best-fit MOS cards, a realism read and a 30-year path.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drawyourmos.com">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://drawyourmos.com">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='5' y='2' width='20' height='26' rx='3' fill='%23F5F2EA' stroke='%23C6A46B'/%3E%3Crect x='9' y='12' width='12' height='6' rx='1' fill='%23C6A46B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a senior mentor across the table: plain, warm, direct, a little wry.
+   IDEA: a deck of field cards. Every MOS is a card, the assessment deals you a hand.
+   PICTURE: a fanned hand of five MOS cards in the hero; the report is the real hand.
+   COLOUR and TYPE: Colonel of Cards brand: navy field, gold accent, paper cards, teal support. Barlow Condensed + Inter.
+   LAYOUT: full-width bands; hero split into promise and fanned hand; one-column tool; card grids; long story band. */
+:root{color-scheme:light dark;
+--navy:#14252D;--gold:#C6A46B;--paper:#F5F2EA;--teal:#476F72;--red:#9b2f2f;
+--bg:light-dark(#F5F2EA,#0d181d);--ink:light-dark(#14252D,#ECE7DC);--muted:light-dark(#4d5a60,#a9b3b6);
+--card:light-dark(#ffffff,#16262e);--line:light-dark(#d9d2c2,#2a3e47);--soft:light-dark(#ebe5d7,#122129);
+--tealt:light-dark(#3c6265,#8db8bb);--goldt:light-dark(#8a6a33,#C6A46B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0 0 .4em;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(32px,4vw,46px)}h3{font-size:24px}h4{font-size:19px;font-weight:600}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--tealt)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.navyband{background:var(--navy);color:#ECE7DC}.navyband a{color:var(--gold)}
+.navyband .muted{color:#b7c2c4}
+.navyband .btn,.cta a.btn{color:var(--navy)}.navyband .btn.ghost{color:#ECE7DC;background:transparent}.cta a.btn.ghost{background:transparent;border-color:#fff;color:#fff}
+.soft{background:var(--soft)}
+.muted{color:var(--muted)}
+.lead{font-size:18px}
+.small{font-size:14px}
+.kicker{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:600;font-size:18px;color:var(--goldt);margin-bottom:6px}
+.navyband .kicker{color:var(--gold)}
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;background:var(--navy);color:#ECE7DC;border-bottom:2px solid var(--gold)}
+nav.top .wrap{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;font-size:22px;color:#fff;text-decoration:none}
+.brand svg{flex:none}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.navlinks a{color:#ECE7DC;text-decoration:none;font-size:14px;padding:8px 7px;border-radius:6px;white-space:nowrap}
+.navlinks a:hover,.navlinks a:focus-visible{background:#ffffff1a}
+@media(max-width:1180px){.navlinks{display:none}}nav.top .wrap{flex-wrap:nowrap}nav.top .btn.sm{flex:none;margin-left:auto}.navlinks+.btn.sm{margin-left:0}.navlinks{flex-wrap:nowrap}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:8px;border:2px solid var(--gold);background:var(--gold);color:var(--navy);font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:inherit}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:14px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.fan{position:relative;height:clamp(300px,34vw,420px)}
+.fan .pc{position:absolute;left:50%;bottom:6%;width:clamp(130px,14vw,180px);transform-origin:50% 120%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}
+
+.stage{border:1px solid #ffffff33;border-radius:10px;padding:12px}
+.stage b{display:block;font-family:"Barlow Condensed",Inter,sans-serif;font-size:20px;color:var(--gold)}
+.stage span{font-size:14px;color:#c9d1d3}
+/* playing card */
+.pc{background:var(--paper);color:var(--navy);border-radius:12px;aspect-ratio:5/7;padding:10px 12px;box-shadow:0 1px 0 #fff inset,0 10px 24px #0005;border:1px solid #d8ccb2;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.pc::after{content:"";position:absolute;inset:6px;border:1px solid #c6a46b88;border-radius:8px;pointer-events:none}
+.pc .corner{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;font-size:20px;line-height:.9}
+.pc .corner.br{position:absolute;right:12px;bottom:10px;transform:rotate(180deg)}
+.pc .code{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;font-size:clamp(30px,3.2vw,44px);text-align:center;margin-top:auto;line-height:1}
+.pc .ttl{text-align:center;font-weight:600;font-size:13px;line-height:1.2;margin-top:4px}
+.pc .per{text-align:center;font-size:11px;color:#476F72;margin:4px 0 auto;font-weight:600}
+.red{color:var(--red)}
+/* deck grid */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font:500 14px Inter;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.deck button.pc{cursor:pointer;font:inherit;text-align:left;transition:transform .2s}
+.deck button.pc:hover{transform:translateY(-4px)}
+.deck .pc .code{font-size:38px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#476F7222;color:var(--tealt);white-space:nowrap}
+.tag.g{background:#2f7a4a22;color:light-dark(#276b3f,#7fd09b)}
+.tag.t{background:#C6A46B33;color:var(--goldt)}
+.tag.r{background:#9b2f2f22;color:light-dark(#8a2929,#e59a9a)}
+.pc .tag{margin:6px auto 0;font-size:10.5px}
+/* modal */
+dialog{border:0;border-radius:16px;padding:0;max-height:90vh;overflow:auto;max-width:760px;width:calc(100% - 24px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px #0008}
+dialog::backdrop{background:#0b1418cc}
+.mhead{background:var(--navy);color:#fff;padding:22px 24px;display:flex;gap:18px;align-items:center}
+.mhead .bigcode{font-family:"Barlow Condensed",Inter,sans-serif;font-size:56px;font-weight:700;color:var(--gold);line-height:1}
+.mbody{padding:22px 24px}
+.close{margin-left:auto;background:transparent;border:1px solid #ffffff55;color:#fff;border-radius:8px;min-width:44px;min-height:44px;font-size:20px;cursor:pointer}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+@media(max-width:600px){.path{grid-template-columns:minmax(0,1fr)}}
+.path div{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:14px}
+.path b{display:block;font-family:"Barlow Condensed",Inter,sans-serif;color:var(--goldt);font-size:16px}
+.bars{display:grid;gap:6px;margin-top:8px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;font-size:13px}
+.bar .tr{height:10px;background:var(--soft);border-radius:5px;position:relative;overflow:hidden}
+.bar .tr i{position:absolute;inset:0 auto 0 0;background:var(--teal);border-radius:5px}
+.bar .tr em{position:absolute;top:-3px;width:4px;height:16px;background:var(--gold);border-radius:2px}
+/* assessment */
+.tool{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);box-shadow:0 16px 40px #14252d14}
+.prog{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin:6px 0 18px}
+.prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.qtext{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:600;font-size:clamp(24px,3vw,30px);line-height:1.15;margin:4px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:500 16px/1.4 Inter;cursor:pointer}
+.opt:hover{border-color:var(--teal)}
+.opt[aria-pressed=true]{border-color:var(--gold);background:light-dark(#fbf5e8,#22323a)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font:700 14px "Barlow Condensed",Inter,sans-serif}
+.likert{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.likert .opt{flex-direction:column;align-items:center;text-align:center;font-size:13px;padding:10px 4px}
+.likert .opt b{font:700 22px "Barlow Condensed",Inter,sans-serif}
+@media(max-width:520px){.likert .opt span{display:none}}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.navq{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.scen{background:var(--navy);color:#ECE7DC;border-radius:12px;padding:14px 16px;margin-bottom:14px;font-size:15px}
+.scen b{color:var(--gold);font-family:"Barlow Condensed",Inter,sans-serif;font-size:18px;display:block}
+.intro-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
+@media(max-width:700px){.intro-grid{grid-template-columns:minmax(0,1fr)}}
+.intro-grid div{background:var(--soft);border-radius:12px;padding:14px}
+.intro-grid b{font-family:"Barlow Condensed",Inter,sans-serif;font-size:20px;display:block}
+/* results */
+#hand[hidden]{display:none}
+.handrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:22px 0}
+@media(max-width:900px){.handrow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.handrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.handrow .pc{opacity:0;transform:translateY(30px) rotate(-4deg);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.handrow .pc.in{opacity:1;transform:none}
+.pc .pct{font-family:"Barlow Condensed",Inter,sans-serif;font-size:26px;font-weight:700;text-align:center;color:var(--navy)}
+.pc.wild .code{font-size:30px}.pc.wild .per{display:none}.pc.wild .pct{font-size:20px}
+.pc .pct small{font-size:12px;font-weight:600;color:#476F72;display:block;margin-top:-4px}
+.detail{display:grid;gap:14px}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px}
+.dcard .r{font-family:"Barlow Condensed",Inter,sans-serif;font-size:40px;font-weight:700;color:var(--goldt);line-height:1;text-align:center}
+.dcard .r small{display:block;font-size:14px;color:var(--muted)}
+@media(max-width:560px){.dcard{grid-template-columns:minmax(0,1fr)}.dcard .r{text-align:left}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.worksheet{width:100%;border-collapse:collapse}
+.worksheet td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+.worksheet input{width:100%;font:16px Inter;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.discard{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.discard b{font-family:"Barlow Condensed",Inter,sans-serif;font-size:22px;color:var(--muted);min-width:3em}
+/* career map */
+.ladder{display:grid;gap:0;border-left:3px solid var(--gold);margin-left:10px}
+.rung{position:relative;padding:0 0 26px 26px}
+.rung::before{content:"";position:absolute;left:-11px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--navy);border:3px solid var(--gold)}
+.rung h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.rung h3 span{font:500 14px Inter;color:var(--muted)}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.rgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.rgrid div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px}
+.rgrid b{display:block;font-size:12px;color:var(--goldt);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}
+@media(max-width:760px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.stat{border-top:3px solid var(--gold);padding-top:10px}
+.stat b{font-family:"Barlow Condensed",Inter,sans-serif;font-size:clamp(34px,4vw,46px);display:block;line-height:1}
+.stat span{font-size:14px}
+/* timeline */
+.tl{display:grid;gap:10px}
+.tli{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid #ffffff22}
+.tli b{font-family:"Barlow Condensed",Inter,sans-serif;font-size:20px;color:var(--gold)}
+@media(max-width:520px){.tli{grid-template-columns:minmax(0,1fr);gap:2px}}
+.outlook{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:860px){.outlook{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:480px){.outlook{grid-template-columns:minmax(0,1fr)}}
+.ocol{background:#ffffff0d;border:1px solid #ffffff22;border-radius:12px;padding:14px}
+.ocol h4{color:var(--gold)}
+.ocol li{margin-bottom:6px;font-size:14px}
+.ocol ul{padding-left:18px;margin:0}
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+.sl{display:grid;grid-template-columns:9em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin-bottom:12px}
+.sl input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.sl output{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.bigresult{text-align:center;background:var(--navy);color:#fff;border-radius:16px;padding:24px}
+.bigresult b{font-family:"Barlow Condensed",Inter,sans-serif;font-size:clamp(56px,8vw,84px);color:var(--gold);display:block;line-height:1}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field input,.field select{font:16px Inter;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.thirds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:12px}
+.thirds div{padding:10px 4px;text-align:center;border-radius:8px;background:#ffffff14;font-size:13px}
+.thirds div.on{background:var(--gold);color:var(--navy);font-weight:700}
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.story{grid-template-columns:minmax(0,1fr)}}
+.compass{max-width:340px;margin:0 auto}
+blockquote{margin:18px 0;padding:14px 18px;border-left:4px solid var(--gold);background:var(--soft);font-size:18px;font-weight:500}
+/* products */
+.prod{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.prod .lvl{font-size:13px;color:var(--goldt);font-weight:700}
+.prod .btn{margin-top:auto;align-self:flex-start}
+.prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.cta{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--teal);color:#fff;border-radius:18px;padding:clamp(20px,4vw,40px)}
+.cta a.btn{background:#fff;border-color:#fff;color:var(--navy)}
+@media(max-width:760px){.cta{grid-template-columns:minmax(0,1fr)}}
+footer{background:#0b161b;color:#b7c2c4;font-size:14px}
+footer a{color:var(--gold)}
+.srcs{columns:2 280px;gap:24px;font-size:14px}
+.srcs li{break-inside:avoid;margin-bottom:6px}
+.note{font-size:13px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;border:1px solid var(--gold);z-index:99;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+/* tiers: company grade gold, field grade teal, flag navy */
+:root{--co:#C6A46B;--fg:#476F72;--go:light-dark(#14252D,#d9dfe1)}
+.trackwrap{overflow-x:auto;margin:24px 0 8px;padding-bottom:6px}
+.track{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:6px;min-width:860px}
+.track .tier{border-radius:10px 10px 0 0;padding:8px 12px;color:#fff;font:600 15px "Barlow Condensed",Inter,sans-serif}
+.track .tier small{display:block;font:500 12px Inter;opacity:.9}
+.tier.co{background:var(--co);color:#14252D}.tier.fg{background:var(--fg)}.tier.go{background:#14252D;border:1px solid #C6A46B}
+.track .rk{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:0 0 10px 10px;padding:10px;text-align:center}
+.track .rk b{display:block;font:700 20px "Barlow Condensed",Inter,sans-serif}
+.track .rk span{font-size:12px;color:var(--muted)}
+.track .pme{border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.35;background:color-mix(in srgb,var(--c) 16%,var(--card));border:1.5px solid var(--c)}
+.track .pme b{display:block;font:700 17px "Barlow Condensed",Inter,sans-serif}
+.track .deckc{border-radius:10px;padding:10px 12px;background:var(--c);color:#fff;display:flex;gap:10px;align-items:center;font-size:13px;text-decoration:none}
+.track .deckc.co{color:#14252D}
+.track .deckc b{font:700 18px "Barlow Condensed",Inter,sans-serif;display:block}
+.track .deckc .mini{flex:none;width:30px;height:42px;border-radius:4px;background:#F5F2EA;border:1px solid #fff;display:grid;place-items:center;color:#14252D;font:700 14px "Barlow Condensed",Inter}
+.track .lbl{font-size:12px;font-weight:700;color:var(--muted);align-self:center}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:6px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.rung.co::before{border-color:var(--co)}.rung.fg::before{border-color:var(--fg);background:var(--fg)}.rung.go::before{background:#C6A46B;border-color:#14252D}
+/* sample report */
+.sample{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:900px){.sample{grid-template-columns:minmax(0,1fr)}}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px #14252d22;padding:clamp(14px,2.5vw,26px);position:relative}
+.paper .stamp{position:absolute;top:14px;right:14px;background:var(--gold);color:var(--navy);font:700 14px "Barlow Condensed",Inter,sans-serif;padding:4px 10px;border-radius:6px;transform:rotate(3deg)}
+.sh{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+.sh .pc{padding:6px 7px;border-radius:8px}.sh .pc::after{inset:4px}
+.sh .pc .corner{font-size:14px}.sh .pc .corner.br{right:7px;bottom:6px}
+.sh .pc .code{font-size:clamp(17px,2.2vw,26px)}.sh .pc .ttl{font-size:10px}.sh .pc .per{display:none}
+.sh .pc .pct{font-size:16px}.sh .pc .pct small{font-size:9px}.sh .pc .tag{font-size:8.5px;padding:1px 5px}
+.callout{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);margin:6px 0 14px}
+.callout b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font:700 13px "Barlow Condensed",Inter}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:560px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+.sbox{background:var(--soft);border-radius:12px;padding:12px;font-size:13px}
+.sbox h4{font-size:17px;margin-bottom:6px}
+.fig.sm{min-height:200px}
+.mrow{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.inc{list-style:none;padding:0;margin:16px 0}
+.inc li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.inc li b{display:block}
+.inc .n{width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font:700 14px "Barlow Condensed",Inter}
+.free{display:inline-flex;gap:8px;align-items:center;background:#2f7a4a1f;color:light-dark(#276b3f,#8fd8a8);font-weight:700;padding:6px 12px;border-radius:999px;font-size:14px}
+.micro{font-size:14px;color:#c9d1d3;margin-top:10px}
+/* final CTA + sticky */
+.final{background:linear-gradient(180deg,var(--navy),#0b161b);color:#ECE7DC;text-align:center}
+.final h2{color:#fff;font-size:clamp(36px,5vw,56px)}
+.final p{margin-inline:auto}
+.final .row{justify-content:center}
+.final .btn.ghost{color:#ECE7DC}
+.minihand{display:flex;justify-content:center;margin:10px 0 26px;height:120px}
+.minihand .pc{width:78px;margin:0 -14px;padding:5px 7px}.minihand .pc .code{font-size:16px}.minihand .pc .ttl,.minihand .pc .per{display:none}.minihand .pc .corner{font-size:13px}.minihand .pc .corner.br{right:7px;bottom:6px}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;background:var(--navy);border:1px solid var(--gold);border-radius:14px;padding:10px 12px;gap:10px;align-items:center;justify-content:space-between;color:#fff;box-shadow:0 10px 30px #0006;transition:transform .3s}
+.sticky.hide{transform:translateY(140%)}
+.sticky span{font-size:13px}
+@media(max-width:760px){.sticky{display:flex}nav.top .btn.sm{display:none}}
+.prod{border-top:5px solid var(--c,var(--gold))}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+ .sticky,#sample,#final,nav.top,.noprint,footer,#assess,.hero-band,#deck,#career,#change,#compete,#story,#train{display:none!important}
+ body{background:#fff;color:#000}
+ #hand{display:block!important}
+ .handrow .pc{opacity:1!important;transform:none!important;box-shadow:none}
+ .band{padding:12px 0}
+ .panel,.dcard{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Main">
+ <div class="wrap">
+  <a class="brand" href="#top">
+   <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="5" y="2" width="20" height="26" rx="3" fill="#F5F2EA" stroke="#C6A46B"/><rect x="9" y="12" width="12" height="6" rx="1" fill="#C6A46B"/></svg>
+   <span>Draw Your MOS</span>
+  </a>
+  <div class="navlinks">
+   <a href="#sample">The Report</a><a href="#assess">Take the Compass</a><a href="#deck">The Deck</a><a href="#career">Career Map</a><a href="#change">Outlook</a><a href="#compete">Standing</a><a href="#story">My Story</a><a href="#train">Train</a>
+  </div>
+  <a class="btn sm" href="#assess">Draw my free hand</a>
+ </div>
+</nav>
+
+<header id="top" class="band navyband hero-band">
+ <div class="wrap hero">
+  <div>
+   <div class="kicker">drawyourmos.com · from Colonel of Cards</div>
+   <h1>Draw your MOS. Don't leave it to chance.</h1>
+   <p class="lead">Your first MOS is the first card you're dealt, not your whole hand. Take the <b>Butter Bar Compass</b>, a free 10-minute career-fit assessment. It matches how you think, lead and want to live against 24 officer career fields, then deals you a five-card hand of best fits with an honest realism read and a 30-year map of where each one leads.</p>
+   <div class="row">
+    <a class="btn" href="#assess">Draw my free hand →</a>
+    <a class="btn ghost" href="#sample">See a sample report</a>
+   </div>
+   <div class="micro">100% free · about 10 minutes · no sign-up, no email · answers never leave your device</div>
+   <div class="stages" aria-label="Who it's for">
+    <div class="stage"><b>Pre-OCS</b><span>Learn the fields before anyone asks you to rank them.</span></div>
+    <div class="stage"><b>At OCS</b><span>Know what you're working toward.</span></div>
+    <div class="stage"><b>Commissioned</b><span>Use the gap before the basic course.</span></div>
+    <div class="stage"><b>At TBS</b><span>Build a preference list you can defend.</span></div>
+   </div>
+  </div>
+  <div class="fan" id="fan" aria-hidden="true"></div>
+ </div>
+</header>
+
+<section class="band" id="how">
+ <div class="wrap">
+  <div class="kicker">How it works</div>
+  <h2>Three moves. You keep all the cards.</h2>
+  <div class="grid3" style="margin-top:20px">
+   <div class="panel"><h3>Take the Butter Bar Compass</h3><p class="muted">It has 33 short items: your background, preferences, would-you-rather pairs, four 60-second decision games, and what matters most to you. There are no right answers, and the questions are built to stop you answering the way you think you should.</p></div>
+   <div class="panel"><h3>Draw your hand</h3><p class="muted">Five best-fit fields as cards, plus a wild card you probably haven't considered and three discards with the reason each one misses. Every card gets a realism read based on your standing.</p></div>
+   <div class="panel"><h3>Take it to your SPC</h3><p class="muted">You get a pre-filled preference worksheet, five questions to ask in each field, and a career map. Use it to start the conversation with your staff platoon commander, not to replace it.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- SAMPLE REPORT -->
+<section class="band soft" id="sample">
+ <div class="wrap sample">
+  <div class="paper" aria-label="Sample report">
+   <div class="stamp">SAMPLE</div>
+   <div class="kicker">Butter Bar Compass report · At TBS · middle third</div>
+   <h3>Here's what you drew</h3>
+   <div class="sh" id="samplehand"></div>
+   <div class="callout"><b>1</b><span>Five best-fit fields, ranked Ace to Ten. Each shows its fit and a realism read.</span></div>
+   <div class="sgrid">
+    <div class="sbox"><h4>Your profile</h4><div class="fig sm" id="sampleradar" role="img" aria-label="Sample radar chart"><svg></svg></div></div>
+    <div class="sbox"><h4>Ace · 0402 Logistics</h4>
+     <p style="margin:0 0 8px"><b>Why it fits:</b> you lean toward large teams and fast tempo, and so does this work. <b>Evidence:</b> led a team of 20+.</p>
+     <span class="tag g">Strong draw</span>
+     <div class="mrow" style="margin-top:8px"><span>Lieutenant</span><span>S-4 or MT platoon</span></div>
+     <div class="mrow"><span>Captain</span><span>Company command</span></div>
+     <div class="mrow"><span>Major</span><span>Deployment planner</span></div>
+     <div class="mrow"><span>Lt Col +</span><span>Battalion command</span></div>
+    </div>
+   </div>
+   <div class="callout" style="margin-top:12px"><b>2</b><span>Your eight-dimension profile next to your Ace, plus why each card fits and its 30-year path.</span></div>
+   <div class="sgrid">
+    <div class="sbox"><h4>Wild card ★ 1707 Influence</h4>A field from a different family that you probably hadn't considered. It still lands in your top ten.<h4 style="margin-top:10px">Discards</h4><div class="mrow"><span>3404 Financial Mgmt</span><span>41%</span></div><div class="mrow"><span>1702 Cyberspace</span><span>44%</span></div></div>
+    <div class="sbox"><h4>Preference worksheet</h4><div class="mrow"><span>1. 0402 Logistics</span><span>✎</span></div><div class="mrow"><span>2. 0302 Infantry</span><span>✎</span></div><div class="mrow"><span>3. 0602 Communications</span><span>✎</span></div><div class="mrow"><span>4. 0203 Ground Intel</span><span>✎</span></div><p class="small" style="margin:8px 0 0">Pre-filled, editable and printable, with five questions to ask your SPC.</p></div>
+   </div>
+   <div class="callout" style="margin-top:12px;margin-bottom:0"><b>3</b><span>A deliberate bottom of the list, plus a worksheet you can bring to your SPC.</span></div>
+   <p class="note" style="margin:10px 0 0">Sample report for a fictional lieutenant. Your hand is built from your own answers.</p>
+  </div>
+  <div>
+   <span class="free">✓ Free. Always.</span>
+   <h2 style="margin-top:12px">Your Butter Bar Compass report</h2>
+   <p class="lead">This is what you walk away with: a full, personalized career-fit report, generated the moment you finish. There's no paywall, no email gate and no account.</p>
+   <ul class="inc">
+    <li><span class="n">♠</span><div><b>Your five-card hand</b><span class="small muted">Best-fit fields with a match score and a plain-English reason for each</span></div></li>
+    <li><span class="n">♦</span><div><b>Realism read on every card</b><span class="small muted">Your standing set against how many seats the field has</span></div></li>
+    <li><span class="n">♣</span><div><b>Career path for each field</b><span class="small muted">Lieutenant to lieutenant colonel, with the PME gates along the way</span></div></li>
+    <li><span class="n">♥</span><div><b>Profile chart, wild card and discards</b><span class="small muted">So both the top and the bottom of your list are deliberate</span></div></li>
+    <li><span class="n">★</span><div><b>SPC-ready worksheet</b><span class="small muted">Pre-filled preferences, your evidence, and questions to carry</span></div></li>
+   </ul>
+   <div class="row"><a class="btn" href="#assess">Get my free report →</a><span class="small muted">About 10 minutes</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- ASSESSMENT -->
+<section class="band soft" id="assess">
+ <div class="wrap">
+  <div class="tool" id="tool" aria-live="polite"></div>
+  <p class="note" style="text-align:center;margin:14px auto 0">Your answers stay in this browser and are never sent anywhere. This is a self-reflection aid, not a validated psychometric test, and not a prediction of your assignment.</p>
+ </div>
+</section>
+
+<!-- RESULTS -->
+<section class="band" id="hand" hidden>
+ <div class="wrap" id="report"></div>
+</section>
+
+<!-- DECK -->
+<section class="band" id="deck">
+ <div class="wrap">
+  <div class="kicker">The deck</div>
+  <h2>24 entry fields, each written as a persona</h2>
+  <p class="muted">Suits group the families: ♠ ground combat, ♦ intelligence and information, ♣ sustainment and support, ♥ aviation ground. Tap a card for the persona, first two years, who thrives, who struggles, the career path and the outlook.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filter by family"></div>
+  <div class="deck" id="deckgrid"></div>
+  <h3 style="margin-top:40px">Cards you draw later</h3>
+  <p class="muted">You don't pick these at the basic course. You earn them, or arrive with them by contract. They're still worth knowing about, because they change what a "good first card" means.</p>
+  <div class="deck" id="latergrid"></div>
+ </div>
+</section>
+
+<dialog id="dlg" aria-labelledby="dlgt"><div id="dlgc"></div></dialog>
+
+<!-- CAREER MAP -->
+<section class="band soft" id="career">
+ <div class="wrap">
+  <div class="kicker">Career map</div>
+  <h2>The 30-year arc: company grade, field grade, and the flag-officer horizon</h2>
+  <p class="muted">Every field shares this spine. What differs by MOS is the first tour, the specialties inside the field, and the exits that open later. Years are approximate. Boards, schools and gates are what actually move you along.</p>
+  <div class="legend"><span><i style="background:var(--co)"></i>Company grade</span><span><i style="background:var(--fg)"></i>Field grade</span><span><i style="background:#14252D;border:1px solid #C6A46B"></i>General officer</span></div>
+  <div class="trackwrap"><div class="track" role="img" aria-label="Career track: ranks, professional military education and matching Colonel of Cards decks">
+   <div class="tier co" style="grid-column:1/4">Company grade<small>Years 0–10 · lead people directly</small></div>
+   <div class="tier fg" style="grid-column:4/7">Field grade<small>Years 10–30 · plan, command, integrate</small></div>
+   <div class="tier go" style="grid-column:7/8">Flag<small>30+ · enterprise</small></div>
+   <div class="rk" style="--c:var(--co)"><b>2ndLt</b><span>0–2 yrs</span></div>
+   <div class="rk" style="--c:var(--co)"><b>1stLt</b><span>2–4 yrs</span></div>
+   <div class="rk" style="--c:var(--co)"><b>Capt</b><span>4–10 yrs</span></div>
+   <div class="rk" style="--c:var(--fg)"><b>Maj</b><span>10–16 yrs</span></div>
+   <div class="rk" style="--c:var(--fg)"><b>LtCol</b><span>16–22 yrs</span></div>
+   <div class="rk" style="--c:var(--fg)"><b>Col</b><span>22–30 yrs</span></div>
+   <div class="rk" style="--c:#C6A46B"><b>BGen +</b><span>Selected from colonels</span></div>
+   <div class="pme" style="--c:var(--co);grid-column:1/3"><b>TBS → MOS school</b>Basic Officer Course (about 6 months), then your MOS pipeline</div>
+   <div class="pme" style="--c:var(--co)"><b>EWS</b>Expeditionary Warfare School. Career-level school, resident or distance</div>
+   <div class="pme" style="--c:var(--fg)"><b>CSC · ILS</b>Command and Staff College, the intermediate-level school. SAW optional (0505)</div>
+   <div class="pme" style="--c:var(--fg);grid-column:5/7"><b>War College · TLS</b>Top-level school: a senior service or war college, plus joint qualification</div>
+   <div class="pme" style="--c:#C6A46B"><b>Capstone</b>Flag-officer joint education</div>
+   <a class="deckc co" style="--c:var(--co);grid-column:1/3" href="https://colonelofcards.com"><span class="mini">A♠</span><span><b>First Hand</b>TBS-level decision games</span></a>
+   <a class="deckc co" style="--c:var(--co)" href="https://colonelofcards.com"><span class="mini">K♦</span><span><b>High Stakes</b>EWS-level</span></a>
+   <a class="deckc" style="--c:var(--fg)" href="https://colonelofcards.com"><span class="mini">Q♣</span><span><b>Full House</b>CSC / ILS-level</span></a>
+   <a class="deckc" style="--c:var(--fg);grid-column:5/8;background:linear-gradient(90deg,var(--fg),#14252D)" href="https://colonelofcards.com"><span class="mini">J♥</span><span><b>The Long Game</b>War College / TLS and beyond</span></a>
+  </div></div>
+  <p class="note">The Commission Series follows the same color code: one deck per PME level. The Drone Deck cuts across every grade. Scroll sideways on a phone.</p>
+  <div class="stats">
+   <div class="stat"><b>~95%</b><span>of lieutenants get one of their top five choices (2019 assignment handbook)</span></div>
+   <div class="stat"><b>24%</b><span>selection rate at the lieutenant colonel command screening board, FY2015 and FY2017–22 (NPS, 2023)</span></div>
+   <div class="stat"><b>+4 pts</b><span>higher command-selection odds associated with resident captain-level or major-level school</span></div>
+   <div class="stat"><b>−11 pts</b><span>lower command-selection odds associated with each adverse fitness report</span></div>
+  </div>
+  <div class="ladder" id="ladder"></div>
+  <div class="panel" style="margin-top:10px">
+   <h3>What matters more than your first card</h3>
+   <p>The research is consistent. Your first MOS matters less than lieutenants fear. Getting a preferred field shows a modest, statistically significant link to later fitness-report standing, and it doesn't reliably predict who stays in. What moves careers is performance, schooling and billet choices. In one long-running study, TBS <em>leadership</em> rank was the best single predictor of promotion to major. For combat-arms officers, a captain B-billet tied to the PMOS, instructor duty, recruiting station command and earning the operational planner MOS (0505) were all associated with command selection.</p>
+   <p class="note">Sources: NPS thesis on MOS match quality (2021); NPS command screening study (2023); NPS thesis on TBS performance and promotion (2004). Associations, not guarantees.</p>
+  </div>
+ </div>
+</section>
+
+<!-- THEN NOW NEXT -->
+<section class="band navyband" id="change">
+ <div class="wrap">
+  <div class="kicker">Then · Now · Next</div>
+  <h2>The deck keeps changing. Read today's cards, not your recruiter's.</h2>
+  <p class="muted">In the last decade one entry field was eliminated, new ones were created, intelligence was restructured, and drones went from niche to everywhere. The timeline below covers what's on the record. The outlook board after it is our read of where things are heading.</p>
+  <div class="tl" id="timeline" style="margin-top:20px"></div>
+  <h3 style="margin-top:36px;color:#fff">Outlook board (our read, not official guidance)</h3>
+  <div class="outlook" id="outlook"></div>
+  <p class="small muted" style="margin-top:18px">Don't take this lens too literally. Every field is being rewired by sensors, drones, data and contested logistics. An infantry or logistics officer in 2035 will lead more technology than a cyber officer did in 2015. Pick for the work you'll love, then learn the technology anyway.</p>
+ </div>
+</section>
+
+<!-- COMPETITIVENESS -->
+<section class="band" id="compete">
+ <div class="wrap">
+  <div class="kicker">Competitiveness</div>
+  <h2>How the cards actually get dealt</h2>
+  <div class="grid2" style="margin-top:16px">
+   <div>
+    <p>MOS seats for each basic-course company are split as evenly as possible across the <b>top, middle and bottom thirds</b> of the class. This is the <em>quality spread</em>, in place since 1977. Within each third, class standing is the main criterion. The process weighs, in order: the needs of the service and the quality spread, suitability, unique qualifications such as a technical degree or prior experience, and then your preference.</p>
+    <p>Your standing is a composite of three graded areas. The commonly cited split is <b>leadership 36%, academics 32%, military skills 32%</b>. Older studies cite 40/30/30, so confirm this year's weights with your company staff. Leadership is the tie-breaker, and it's the area most tied to how officers do later.</p>
+    <p><b>What that means for you:</b> a bottom-third lieutenant still gets bottom-third seats in nearly every field. Your realistic ceiling depends on how many seats a field has. A field with two seats per company is a long shot from any third, and a field with fifteen is in play from all three.</p>
+    <p class="note">Yesterday, today and tomorrow: weights and events at the basic course get revised between classes, and allocations change every year with the force design. Ask your SPC three things: this year's weights, your company's actual allocation matrix, and any screening, such as clearance or language, that applies before preferences are due.</p>
+   </div>
+   <div class="panel">
+    <h3>Standing estimator</h3>
+    <p class="small muted">Slide your estimated scores to see which area moves your composite most, then enter your rank to see your third. The math is illustrative.</p>
+    <div class="calc">
+     <div>
+      <div class="sl"><label for="sL">Leadership</label><input type="range" id="sL" min="70" max="100" value="88"><output id="oL">88</output></div>
+      <div class="sl"><label for="sA">Academics</label><input type="range" id="sA" min="70" max="100" value="86"><output id="oA">86</output></div>
+      <div class="sl"><label for="sM">Military skills</label><input type="range" id="sM" min="70" max="100" value="85"><output id="oM">85</output></div>
+      <div class="two">
+       <div class="field"><label for="rk">My rank in company</label><input id="rk" type="number" min="1" inputmode="numeric" value="60"></div>
+       <div class="field"><label for="sz">Ground-eligible lieutenants</label><input id="sz" type="number" min="3" inputmode="numeric" value="180"></div>
+      </div>
+     </div>
+     <div class="bigresult"><span class="small">Weighted composite</span><b id="comp">86.4</b><span class="small" id="lever">+1 in leadership is worth 1.13× a point in either other area</span>
+      <div class="thirds" id="thirds"><div>Top third</div><div>Middle third</div><div>Bottom third</div></div>
+     </div>
+    </div>
+    <p class="note">Assumes the 36/32/32 split. Aviation and law contracts are removed from the list before it's split into thirds.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- STORY -->
+<section class="band soft" id="story">
+ <div class="wrap story">
+  <div>
+   <svg class="compass" viewBox="0 0 320 320" role="img" aria-label="A compass whose needle is a gold bar">
+    <circle cx="160" cy="160" r="150" fill="#14252D"/>
+    <circle cx="160" cy="160" r="132" fill="none" stroke="#C6A46B" stroke-width="2"/>
+    <circle cx="160" cy="160" r="118" fill="none" stroke="#C6A46B55" stroke-width="1" stroke-dasharray="2 6"/>
+    <g font-family="Barlow Condensed" font-weight="700" font-size="26" fill="#F5F2EA" text-anchor="middle"><text x="160" y="58">N</text><text x="160" y="282">S</text><text x="270" y="169">E</text><text x="50" y="169">W</text></g>
+    <g transform="rotate(-28 160 160)">
+     <polygon points="160,62 176,160 144,160" fill="#C6A46B"/>
+     <polygon points="160,258 176,160 144,160" fill="#476F72"/>
+     <rect x="128" y="150" width="64" height="20" rx="3" fill="#C6A46B" stroke="#F5F2EA" stroke-width="2"/>
+    </g>
+    <circle cx="160" cy="160" r="6" fill="#F5F2EA"/>
+   </svg>
+  </div>
+  <div>
+   <div class="kicker">Why I built this</div>
+   <h2>I didn't put my MOS in my top ten. Someone who knew me better did.</h2>
+   <p class="lead">I'm Tim Gick, the Colonel of Cards. I built this page because I've sat in the seat you're sitting in now.</p>
+   <p>At the basic course I filled out my preference sheet the way most lieutenants do: confident, a little anxious, and mostly guessing from hallway rumors and a few sea stories. The MOS I ended up in wasn't anywhere in my top ten.</p>
+   <p>The person who changed that was my staff platoon commander, Captain Kogan, a Silver Star recipient. He'd spent months watching how I thought, how I led and how I made decisions under pressure, and he saw a fit I couldn't see yet. He's the one who pointed me toward it. Looking back, he gave me my true north, my butter bar compass. That's why the assessment on this site carries the name.</p>
+   <blockquote>The best MOS decision isn't the one that sounds best at the bar. It's the one that fits who you are, what you've done, and who you're becoming.</blockquote>
+   <p>From there my path was anything but linear. I served as an intelligence officer, then took detours and pivots no flowchart would have predicted, and each one taught me something the straight path wouldn't have. That's the point of the career map on this page. Your first card shapes your first tour, not your whole life.</p>
+   <p>Today I build tactical decision games, the Colonel of Cards Commission Series and the Drone Deck, because the best way to find out who you are as a leader is to make decisions, fast and often. This Compass is the same idea in a different form. I want every lieutenant to walk into that conversation with their SPC the way I wish I had: knowing themselves, knowing the fields, and holding evidence instead of hope.</p>
+   <p><b>And if no one has done for you what Captain Kogan did for me, keep reading. That's what the mentor link below is for.</b></p>
+  </div>
+ </div>
+</section>
+
+<!-- TRAIN / CTAs -->
+<section class="band" id="train">
+ <div class="wrap">
+  <div class="kicker">Train for it</div>
+  <h2>Practice the decisions your future billets will make</h2>
+  <p class="muted">The four scenarios in the Compass are short tactical decision games. The full sets follow your career: one deck for each level of professional military education.</p>
+  <div class="prods" style="margin-top:18px">
+   <div class="prod" style="--c:var(--co)"><div class="lvl">Basic course · lieutenant</div><h3>First Hand</h3><p class="small">Small-unit decision games for the platoon commander you're about to become. Best for lieutenants waiting on MOS school.</p><a class="btn sm" href="https://colonelofcards.com">Shop First Hand →</a></div>
+   <div class="prod" style="--c:#9b2f2f"><div class="lvl">Unmanned and counter-unmanned · Group 1–2</div><h3>Drone Deck</h3><p class="small">sUAS and cUAS problems, updated from a weekly drone tactics scrub. Every field now has to answer them.</p><a class="btn sm" href="https://colonelofcards.com">Shop the Drone Deck →</a></div>
+   <div class="prod" style="--c:var(--co)"><div class="lvl">Captain · career-level school</div><h3>High Stakes</h3><p class="small">Company-grade decisions with larger forces and longer timelines.</p><a class="btn sm ghost" href="https://colonelofcards.com">See the series</a></div>
+   <div class="prod" style="--c:var(--fg)"><div class="lvl">Major and above · staff college to war college</div><h3>Full House · The Long Game</h3><p class="small">Field-grade and strategic play for when your career map says "plan, command, compete".</p><a class="btn sm ghost" href="https://colonelofcards.com">See the series</a></div>
+  </div>
+
+  <div class="cta" style="margin-top:36px">
+   <div>
+    <h2 style="color:#fff">Looking for someone senior in your corner?</h2>
+    <p>Every lieutenant deserves a Captain Kogan. Through MilMentor you can book one-on-one calls with experienced officers and veterans. Ask them the questions on your report: what the field is really like, what they'd do differently, and what your hand is missing.</p>
+   </div>
+   <div><a class="btn" href="https://milmentor.com">Find a mentor on MilMentor</a><p class="small" style="margin-top:10px">MilMentor is free for the military community.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band final" id="final">
+ <div class="wrap">
+  <div class="minihand" id="minihand" aria-hidden="true"></div>
+  <h2>Draw your MOS. Don't leave it to chance.</h2>
+  <p class="lead">Your preference sheet is coming. Ten minutes now beats six months of hallway rumors. Take the Butter Bar Compass and get your free report: five best-fit fields, a realism read on each, a 30-year path, and a worksheet for your SPC.</p>
+  <div class="row"><a class="btn" href="#assess">Draw my free hand →</a><a class="btn ghost" href="https://milmentor.com">Talk to a mentor first</a></div>
+  <p class="micro">Free · no sign-up · answers stay on your device</p>
+ </div>
+</section>
+
+<div class="sticky" id="sticky"><span>Free Butter Bar Compass · 10 min</span><a class="btn sm" href="#assess">Draw my hand</a></div>
+
+<footer class="band">
+ <div class="wrap">
+  <div class="grid2">
+   <div>
+    <h3 style="color:#fff">Draw Your MOS · built by the Colonel of Cards</h3>
+    <p>Draw Your MOS and its Butter Bar Compass assessment are an independent professional-development resource from Colonel of Cards, a brand of Adigeni LLC. They're free and run entirely in your browser.</p>
+    <p><b>Independent and unofficial.</b> Not affiliated with, endorsed by, or sponsored by the Department of War or any military service. It isn't official guidance, a validated psychometric instrument, or a prediction of assignment. The needs of the service decide assignments. Allocations change every year, and the seat levels shown are qualitative planning estimates, not quotas. Reserve, aviation, law and special accessions differ. Data current as of 30 November 2026.</p>
+    <p><a href="https://drawyourmos.com">drawyourmos.com</a> · <a href="https://colonelofcards.com">colonelofcards.com</a></p>
+   </div>
+   <div>
+    <h3 style="color:#fff">Sources</h3>
+    <ul class="srcs">
+     <li><a href="https://www.marines.mil/Portals/1/Publications/NAVMC%201200.1M%20%28SECURED%29.pdf">FY2027 MOS Manual (NAVMC 1200.1M)</a></li>
+     <li><a href="https://www.usna.edu/USMC/_files/Marine_Officer_MOS_Assignment_Handbook_2019_HIGH_RES.pdf">2019 Officer MOS Assignment Handbook</a></li>
+     <li><a href="https://www.marines.mil/News/Messages/Messages-Display/Article/2390713/intelligence-officer-modernization/">Intelligence Officer Modernization (2020)</a></li>
+     <li><a href="https://apps.dtic.mil/sti/trecms/pdf/AD1150393.pdf">NPS: MOS assignments and match quality (2021)</a></li>
+     <li><a href="https://apps.dtic.mil/sti/tr/pdf/ADA424830.pdf">NPS: TBS performance and later success (2004)</a></li>
+     <li><a href="https://www.rand.org/content/dam/rand/pubs/technical_reports/2012/RAND_TR952.pdf">RAND TR-952: standardized scores in officer careers</a></li>
+     <li><a href="https://www.marines.mil/News/Messages/Messages-Display/Article/4532736/establishment-of-the-marine-corps-robotics-integration-group-mcrig-for-group-1/">MARADMIN 307/26: robotics integration group</a></li>
+     <li><a href="https://www.marines.mil/News/Messages/Messages-Display/Article/4539486/fiscal-year-2027-lateral-moves-to-1702-cyberspace-warfare-officer-1706-maritime/">MARADMIN 312/26: FY27 lateral moves to 1702/1706/1707</a></li>
+     <li><a href="https://www.marines.mil/News/Press-Releases/Press-Release-Display/Article/4530431/usmc-announces-0315-scout-mos/">0315 Scout MOS announcement (June 2026)</a></li>
+     <li><a href="https://militarytimes.com/news/your-military/2026/09/02/marine-corps-to-add-6500-billets-in-force-expansion">Military Times: 6,500-billet expansion (Sept 2026)</a></li>
+     <li><a href="https://www.marines.mil/News/Messages/Messages-Display/Article/2377486/update-to-mos-7315-and-creation-of-7318-pmos/">Update to 7315 and creation of 7318</a></li>
+     <li><a href="https://www.intelligence.marines.mil/Careers/">Intelligence careers</a></li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ---------- DATA ---------- */
+const DIMS=[
+ {k:0,n:'Environment',lo:'garrison and staff work',hi:'field and austere work'},
+ {k:1,n:'Technical pull',lo:'people-and-tactics problems',hi:'systems, networks and data'},
+ {k:2,n:'Tempo',lo:'deliberate, planned work',hi:'fast, fluid, incomplete information'},
+ {k:3,n:'Physical demand',lo:'moderate physical demand',hi:'physical hardship as part of the job'},
+ {k:4,n:'Leadership span',lo:'small expert teams',hi:'large platoons from day one'},
+ {k:5,n:'Decision style',lo:'analyze, advise and enable',hi:'decide, direct and close'},
+ {k:6,n:'Human domain',lo:'machines and terrain',hi:'people, culture and influence'},
+ {k:7,n:'Life weight',lo:'mission first, transferability secondary',hi:'civilian transferability and stability'}];
+const SUIT={G:'♠',I:'♦',S:'♣',A:'♥'};
+const FAM={G:'Ground combat',I:'Intel & information',S:'Sustainment & support',A:'Aviation ground'};
+const SEATS={B:'Broad seats',M:'Moderate seats',L:'Limited seats',V:'Very limited seats',P:'Special pathway'};
+const SEATV={B:3,M:2,L:1,V:0,P:0};
+const OUT={G:['Growing','g'],S:['Steady',''],T:['Transforming','t'],R:['Reduced','r']};
+// p = [Env,Tech,Tempo,Phys,Span,Decide,Human,Life]
+const M=[
+{c:'0302',t:'Infantry',f:'G',per:'The Vanguard',p:[95,25,90,95,95,95,60,20],s:'B',o:'T',on:'Infantry battalions are growing heavy-gun, precision-fires and drone capacity under the 2026 expansion. Expect to lead sensors and attack drones, not only rifles.',sch:'Infantry Officer Course, Quantico (about 84 training days)',first:'Rifle, weapons or mortar platoon commander; then company executive officer.',thr:'Thrives: competitors who like hardship, love leading 40+ people face to face, and decide fast.',str:'Struggles: people who need predictability, or who want deep technical mastery early.',path:['Rifle or weapons platoon; LAR, recon or JTAC specialties possible','Company command, instructor or recruiting B-billet; Raider screening (0370)','Battalion operations or executive officer; staff college; operational planner (0505)','Battalion command, regimental staff, joint headquarters']},
+{c:'0802',t:'Field Artillery',f:'G',per:'The Fires Integrator',p:[80,65,75,75,80,80,30,35],s:'M',o:'T',on:'Shifting from cannon toward long-range precision and rocket fires for maritime targets. The math and targeting skills transfer to everything that shoots.',sch:'Artillery Officer Basic Course, Fort Sill (about 125 training days)',first:'Forward observer with an infantry company, fire direction officer, or guns platoon.',thr:'Thrives: people who like applied math under pressure and integrating fires with maneuver.',str:'Struggles: people who want to command maneuver forces directly every day.',path:['Forward observer, FDO, guns or rocket platoon','Battery command, fire support officer, B-billet','Battalion staff, fires and targeting planner, staff college','Battalion command, fires and effects leadership']},
+{c:'1302',t:'Combat Engineer',f:'G',per:'The Builder-Breacher',p:[80,55,65,75,80,70,40,55],s:'M',o:'S',on:'Bridging companies were cut in 2020. Expeditionary basing, obstacles and counter-mobility for island and littoral fights keep engineers in demand.',sch:'Combat Engineer Officer Course, Camp Lejeune (about 112 training days)',first:'Engineer platoon commander in a combat engineer, support or wing support unit.',thr:'Thrives: problem-solvers who like building and breaking things in the field.',str:'Struggles: people who want pure maneuver, or pure desk work.',path:['Engineer platoon; demolition, breaching, construction','Company command, engineer staff, instructor B-billet','Engineer battalion staff, facilities, expeditionary basing planner','Engineer battalion command, installations leadership']},
+{c:'1803',t:'Assault Amphibian',f:'G',per:'The Shore Connector',p:[80,45,70,75,80,75,35,30],s:'L',o:'T',on:'The field is moving from the old amphibious vehicle to the amphibious combat vehicle. It’s small and specialized, and it’s closely tied to the service’s ship-to-shore identity.',sch:'Assault Amphibian Officer Course, Camp Pendleton (about 77 training days)',first:'Amphibious vehicle platoon commander attached to infantry.',thr:'Thrives: officers who like vehicles, water, crews and maintenance discipline.',str:'Struggles: people who dislike heavy maintenance cycles or want variety of unit types.',path:['Vehicle platoon; JTAC possible','Company command, B-billet, instructor','Battalion staff, mechanized and amphibious planner','Battalion command, amphibious operations leadership']},
+{c:'7204',t:'Low Altitude Air Defense',f:'A',per:'The Sky Shield',p:[75,60,75,70,65,75,30,40],s:'M',o:'G',on:'Counter-drone is now a top priority. LAAD fields MADIS and counter-sUAS systems, and the 2026 plan adds air-defense and installation counter-drone capacity.',sch:'LAAD Officer Course, Twentynine Palms (about 40 + 24 common days)',first:'Section leader or platoon commander in a LAAD battalion.',thr:'Thrives: people who want field leadership plus high-tech systems and fast engagements.',str:'Struggles: people who want large maneuver formations.',path:['LAAD section or platoon; counter-sUAS employment','Battery command, air-defense planner, WTI','Air-defense and C2 planner; command and control officer (7202)','Battalion command, integrated air and missile defense leadership']},
+{c:'0203',t:'Intelligence · Ground track',f:'I',per:'The Tactical Hunter',p:[85,40,80,90,60,70,55,35],s:'M',o:'G',on:'Intelligence officers enter as 0202 with a track. Ground intel goes through the Infantry Officer Course and supports maneuver up close. Sensing and ISR are growing across the force.',sch:'Infantry Officer Course + Tactical Intelligence Officer Course + Ground Intelligence Officer Course',first:'Battalion S-2, reconnaissance or sensor platoon.',thr:'Thrives: physically strong analysts who want to be near the fight and think like the enemy.',str:'Struggles: people who dread the infantry pipeline or want a pure desk analyst role.',path:['Battalion intelligence; recon or sensor platoon','Regimental intel, company leadership, ITI or WTI','MEU or division intelligence; MAGTF intelligence planner (0209)','Senior G-2, intelligence battalion command']},
+{c:'0204',t:'Intelligence · CI/HUMINT',f:'I',per:'The Human-Domain Specialist',p:[60,30,65,55,35,55,95,50],s:'V',o:'S',on:'Very few seats, with extra screening and suitability requirements. Pairs well with languages, foreign area and interagency work.',sch:'Tactical Intelligence Officer Course + CI/HUMINT officer course (about 139 days)',first:'Platoon or team leadership in an intelligence battalion CI/HUMINT company.',thr:'Thrives: discreet, mature, culturally fluent people who read others well.',str:'Struggles: people who want large-unit command or bristle at tight oversight rules.',path:['CI/HUMINT team or platoon','CI/HUMINT company leadership, interagency tour','CI/HUMINT planning, foreign area or regional affairs','Senior CI/HUMINT and intelligence leadership']},
+{c:'0206',t:'Intelligence · SIGINT / EW',f:'I',per:'The Signal Hunter',p:[55,85,60,45,55,45,35,75],s:'L',o:'G',on:'Electromagnetic warfare and spectrum sensing matter more every year as drones and networks multiply. This track leads cryptologic specialists. It isn’t cyber.',sch:'Tactical Intelligence Officer Course + Signals Intelligence Officer Course (about 133 days)',first:'Platoon commander in a radio battalion.',thr:'Thrives: systems thinkers with technical curiosity who still want to lead.',str:'Struggles: people expecting to code all day, or who want heavy field maneuver.',path:['Radio battalion platoon','Cryptologic or EW leadership; JOCCP possible','Joint technical intelligence planning, national agency tours','Radio battalion command, enterprise intelligence leadership']},
+{c:'0207',t:'Intelligence · Air track',f:'I',per:'The Air Mission Analyst',p:[35,60,55,35,30,40,45,60],s:'L',o:'S',on:'Supports aviation planning and targeting. The early billets are staff-heavy, and WTI is the big competitive qualifier.',sch:'Tactical Intelligence Officer Course + Air Intelligence Officer Course (about 74 days)',first:'Squadron S-2 or aircraft group intelligence.',thr:'Thrives: precise briefers who love aviation and targeting puzzles.',str:'Struggles: people who want to lead a large platoon right away.',path:['Squadron intelligence','Aircraft group intelligence; WTI','Wing or joint air operations intelligence','Senior aviation intelligence leadership']},
+{c:'0602',t:'Communications',f:'I',per:'The Network Commander',p:[55,85,60,50,70,55,35,85],s:'M',o:'T',on:'It’s becoming about contested networks, data and command-and-control under jamming. A new digital-operations specialty (0673) was announced in 2026, and cyber network operations (0605) opens at captain.',sch:'Basic Communications Officer Course, Twentynine Palms (about 129 days)',first:'Communications platoon commander or battalion S-6.',thr:'Thrives: technical leaders who like making many moving parts work together.',str:'Struggles: people who want to be the main effort rather than the enabler.',path:['Comm platoon or S-6','Company command, comm planner (0603), cyber network ops (0605)','MAGTF comm planner, space and data graduate tracks','Comm battalion command, information leadership']},
+{c:'1702',t:'Cyberspace Warfare',f:'I',per:'The Cyber Operator',p:[20,98,55,25,35,45,25,95],s:'L',o:'G',on:'A growing field with a long pipeline (about 259 days) and strong civilian transferability. Also reachable later through lateral moves.',sch:'Cyber Basic Officer Leadership Course, Fort Gordon (about 259 days)',first:'Defensive cyber company or cyber mission force team.',thr:'Thrives: deeply technical people who like hard, abstract problems.',str:'Struggles: people who want troops in the field or physical leadership.',path:['Defensive cyber or mission team','Cyber mission force leadership; capability development (1705)','Cyber planner, joint cyber headquarters','Senior cyber command and enterprise leadership']},
+{c:'1707',t:'Influence',f:'I',per:'The Influence Architect',p:[45,45,60,40,30,40,95,65],s:'P',o:'G',on:'Created in 2022 under the information maneuver field. Mostly entered by lateral move, so confirm whether your class offers it at the basic course.',sch:'Information maneuver training; confirm current pipeline',first:'Information or influence team in an information-related unit.',thr:'Thrives: people who understand audiences, narratives and behavior.',str:'Struggles: people who want concrete, kinetic, measurable effects.',path:['Influence team','Information planner; civil-military (1708) or info cell (1709)','Information maneuver planner at MEF or joint level','Senior information leadership']},
+{c:'4502',t:'Communication Strategy and Operations',f:'I',per:'The Storyteller-Strategist',p:[30,40,65,30,30,45,90,80],s:'L',o:'S',on:'Merged public affairs and combat camera in 2017. The information environment raises the stakes, but there are few seats.',sch:'Public Affairs Officer Qualification Course, Fort Meade (about 65 days)',first:'Communication strategy, media or community relations officer.',thr:'Thrives: writers and speakers who stay calm with media and senior leaders.',str:'Struggles: people who want field command or dislike public scrutiny.',path:['Unit communication strategy officer','Communication planner (4505), recruiting district staff','Senior communication strategist at MEF or headquarters','Director of communication']},
+{c:'0102',t:'Manpower',f:'S',per:'The Talent Steward',p:[15,40,35,25,40,45,70,80],s:'L',o:'S',on:'Talent management reform keeps manpower officers central to retention, assignments and policy.',sch:'Basic Manpower Officer Course, Camp Johnson (about 48 days)',first:'Battalion or squadron adjutant.',thr:'Thrives: organized people-people who like policy and fixing broken processes.',str:'Struggles: people who want field time or tactical command.',path:['Adjutant','Manpower staff, B-billet','Manpower management graduate track (8840), headquarters staff','Senior manpower and policy leadership']},
+{c:'0402',t:'Logistics',f:'S',per:'The Sustainer',p:[65,55,70,55,85,70,50,75],s:'B',o:'T',on:'Contested logistics is the central problem of the Pacific fight. It’s one of the most important and transferable fields going.',sch:'Logistics Officer Course, Camp Johnson (about 79 days)',first:'Battalion S-4, motor transport or landing support platoon.',thr:'Thrives: leaders of large teams who like solving many moving parts in the field.',str:'Struggles: people who want to be the trigger-puller.',path:['S-4 or motor transport platoon','Company command, mobility officer (0430), B-billet','Force deployment planner (0502), staff college','Logistics battalion or group command; acquisition']},
+{c:'3002',t:'Ground Supply',f:'S',per:'The Quartermaster',p:[35,55,40,35,45,45,40,80],s:'M',o:'S',on:'Steady demand. Operational contract support and expeditionary supply chains are growth areas.',sch:'Ground Supply Officer Course, Camp Johnson (about 82 days)',first:'Battalion supply officer.',thr:'Thrives: detail-oriented, accountable people with business sense.',str:'Struggles: people who want field leadership or loose rules.',path:['Battalion supply officer','Supply company leadership; operational contract support (3006)','Material management graduate track; acquisition','Senior supply and logistics leadership']},
+{c:'3404',t:'Financial Management',f:'S',per:'The Comptroller',p:[15,75,30,25,30,40,35,90],s:'L',o:'S',on:'Audits and budget pressure keep financial managers valued. It has some of the strongest civilian transferability.',sch:'Financial Management Officer Course, Camp Johnson (about 85 days)',first:'Budget or disbursing officer.',thr:'Thrives: analytical people who like numbers and stewardship.',str:'Struggles: people who want troops, the field or a fast tempo.',path:['Budget or disbursing officer','Comptroller billets; financial management graduate track (8844)','Programming and budgeting staff','Senior resource management leadership']},
+{c:'5803',t:'Military Police',f:'S',per:'The Guardian',p:[55,30,70,65,70,75,75,65],s:'L',o:'R',on:'Reduced under Force Design in 2020, when law enforcement battalions were cut. There are fewer seats, but installation security and counter-drone work keep it relevant.',sch:'Military Police Officer Basic Course, Fort Leonard Wood (about 9 weeks)',first:'MP platoon commander or provost marshal watch commander.',thr:'Thrives: steady, people-savvy leaders who like enforcement and protection.',str:'Struggles: people who want expeditionary maneuver or technical depth.',path:['MP platoon, watch commander','Company command, provost marshal staff','Installation protection and law enforcement leadership','Provost marshal, security battalion command']},
+{c:'6002',t:'Aircraft Maintenance',f:'A',per:'The Readiness Engineer',p:[35,80,55,40,75,60,40,85],s:'L',o:'S',on:'Aviation readiness is always under pressure. This field leads large technical teams and transfers well.',sch:'Aviation maintenance officer course, NAS Whiting Field (about 58 days)',first:'Division officer in an aviation logistics squadron.',thr:'Thrives: engineering-minded leaders of large maintenance teams.',str:'Struggles: people who want ground tactics or to fly the aircraft themselves.',path:['Maintenance division officer','Maintenance officer; WTI (6077); additive manufacturing (6044)','Aviation logistics squadron staff; acquisition','Aviation logistics squadron command']},
+{c:'6602',t:'Aviation Supply',f:'A',per:'The Parts Strategist',p:[25,70,40,30,45,45,35,85],s:'L',o:'S',on:'Keeps aircraft flying through the supply chain. It’s analytical and transferable.',sch:'Aviation Supply Officer Basic Course, NAS Whiting Field (about 92 days)',first:'Division officer in an aviation supply department.',thr:'Thrives: process optimizers who like data and logistics.',str:'Struggles: people who want field leadership.',path:['Aviation supply division officer','Aviation logistician (6607), AIRSpeed (6608)','Aviation logistics staff; acquisition','Senior aviation logistics leadership']},
+{c:'7208',t:'Air Support Control',f:'A',per:'The Air-Ground Integrator',p:[70,65,80,50,45,60,40,50],s:'L',o:'T',on:'The air command and control fields are consolidating. Recent lists show a single 7209, merging into 7202 at major. Confirm the current code at your company.',sch:'Air Support Control Officer Course, Twentynine Palms',first:'Platoon or liaison team in an air support squadron.',thr:'Thrives: people who like aviation and ground forces, and the fast tempo in between.',str:'Struggles: people who want to fly or to lead infantry.',path:['Air support squadron platoon','Detachment leadership; WTI (7277)','Command and control officer (7202)','C2 squadron or group command']},
+{c:'7210',t:'Air Defense Control',f:'A',per:'The Airspace Defender',p:[55,80,70,40,45,55,30,60],s:'L',o:'G',on:'Integrated air and missile defense plus counter-drone puts airspace control in high demand. It’s consolidating with the other air C2 tracks.',sch:'Air Defense Control Officer Course, Twentynine Palms',first:'Detachment in an air control squadron.',thr:'Thrives: technical, calm people who manage complex sensor pictures.',str:'Struggles: people who want hands-on field leadership of large units.',path:['Air control detachment','Tactical air command center crew; WTI','Command and control officer (7202)','C2 and air defense leadership']},
+{c:'7220',t:'Air Traffic Control',f:'A',per:'The Tower Commander',p:[30,70,75,30,40,65,30,80],s:'L',o:'S',on:'A steady field with expeditionary airfield and installation demand. Strong civilian transferability.',sch:'Air Traffic Control Course, NAS Pensacola',first:'Crew officer at an air traffic control facility.',thr:'Thrives: precise, decisive people who stay calm under high load.',str:'Struggles: people who want tactical ground command.',path:['ATC crew officer','ATC facility leadership; expeditionary airfield','Command and control officer (7202)','Senior air C2 leadership']},
+{c:'7315',t:'Unmanned Aircraft Systems',f:'A',per:'The Unmanned Pilot',p:[30,85,70,30,35,65,25,75],s:'P',o:'G',on:'Drones are the fastest-growing area in the force. Group 3 is 7315 and the MQ-9 is 7318. Confirm whether your class assigns it directly, or whether it comes through an aviation contract or a later board.',sch:'Remotely piloted aircraft pipeline (Air Force), then squadron training',first:'Officer in an unmanned aircraft squadron.',thr:'Thrives: aviation-minded technologists who like ISR and targeting.',str:'Struggles: people who want to lead troops on the ground.',path:['Unmanned aircraft squadron','Mission commander; WTI (7377)','Unmanned and ISR planner, joint tours','Squadron command, unmanned enterprise leadership']}];
+const LATER=[
+{c:'7599',t:'Pilot (contract)',f:'A',per:'The Aviator',n:'Set by an air contract before the basic course: flight school, then an aircraft MOS. Not part of the ground match.'},
+{c:'4402',t:'Judge Advocate (contract)',f:'S',per:'The Counsel',n:'Set by a law contract. Ground officers can reach it later through funded law programs.'},
+{c:'0370',t:'Raider Officer',f:'G',per:'The Special Operator',n:'Opens at captain, by selection and the individual training course.'},
+{c:'1706',t:'Maritime Space',f:'I',per:'The Orbit Planner',n:'Created in 2022. Opens at captain by lateral move. FY27 board results came out in July 2026.'},
+{c:'0505',t:'Operational Planner',f:'G',per:'The Campaign Designer',n:'Open to any field, from an advanced planning school or a year in a planner billet. Associated with command selection.'},
+{c:'8240',t:'Foreign Area Officer',f:'I',per:'The Regional Expert',n:'Open to any field through the International Affairs Program board. It involves language and in-region study.'},
+{c:'0315',t:'Scout (new 2026)',f:'G',per:'The Sensor Edge',n:'Created in June 2026 for infantry scout platoons with advanced sensors. Infantry officers will lead these new formations.'},
+{c:'8040+',t:'Colonel MOSs',f:'S',per:'The Enterprise Leader',n:'At colonel your field MOS is replaced by a broad one: sustainment, maneuver and fires, aviation fires, information and C2, or command element.'}];
+
+const LIKERT=[
+ [0,1,'I’d rather spend a week in the field than a week at a desk, even in bad weather.'],
+ [0,-1,'A predictable garrison schedule matters a lot to me.'],
+ [1,1,'I get curious about how systems, networks or machines actually work.'],
+ [1,1,'I’d rather master a technical system than a set of tactics.'],
+ [2,1,'I do my best work when the plan falls apart and I have to improvise.'],
+ [2,-1,'I prefer a clear plan and time to refine it before I act.'],
+ [3,1,'Physical hardship is part of the job I want, not a cost of it.'],
+ [3,1,'My physical fitness scores are among my strongest.'],
+ [4,1,'I want to lead 40+ people as early as possible.'],
+ [4,-1,'I’d rather lead a small team of experts than a large unit.'],
+ [5,1,'When it’s time to decide, I want to be the one who makes the call.'],
+ [5,-1,'I’m most valuable analyzing and advising the person who decides.'],
+ [6,1,'What motivates people, groups and cultures fascinates me.'],
+ [6,1,'I’d rather persuade an audience than out-think a machine.'],
+ [7,1,'Skills I can carry into a civilian career weigh heavily on my choice.'],
+ [7,1,'Location stability and family time will shape my preferences.']];
+const PAIRS=[
+ [['Leading a rifle platoon in the field',{0:95,3:90,4:95,5:90}],['Running a defensive cyber team protecting a network',{1:95,0:20,7:85,4:35}]],
+ [['Plotting fires for an artillery battery',{1:65,2:75,5:80}],['Building the brief that predicts what the enemy will do',{5:35,6:55,1:45}]],
+ [['Moving fuel, food and ammo across 200 miles of contested ground',{4:80,0:65,2:70,7:70}],['Running the unit’s budget and making every dollar count',{1:70,0:15,7:90,2:30}]],
+ [['Talking with local leaders to learn what’s really happening',{6:95,1:25}],['Hunting enemy signals across the spectrum',{1:90,6:25}]],
+ [['Controlling the airspace over a fight',{1:75,2:80,0:45}],['Leading engineers who breach obstacles and build bridges',{0:85,3:75,4:80}]],
+ [['Shaping how the unit’s story is told to the public',{6:90,7:80,5:45}],['Keeping a squadron’s aircraft ready to fly',{1:80,4:75,7:80}]],
+ [['Flying drones to find targets for the infantry',{1:85,2:75,0:40}],['Leading a vehicle platoon from ship to shore',{0:85,3:75,4:80,5:80}]],
+ [['Making sure every person is in the right job',{6:70,7:80,0:15}],['Protecting an installation and enforcing the law',{6:70,2:70,5:75,0:55}]]];
+const SCEN=[
+ ['Drone overhead','Your convoy is halted. A small drone has been overhead for ten minutes. What’s your first move?',
+  [['Push through fast and disperse. Speed is security.',{2:90,5:90,0:80}],['Get eyes on it: who’s flying it and why? Report up.',{5:35,1:60,6:40}],['Jam it or knock it down with what the convoy carries.',{1:85,5:75}],['Ask at the next village. Someone knows the operator.',{6:90,5:50}]]],
+ ['Comm failure','It’s the day before an exercise and half your radios won’t work.',
+  [['Troubleshoot them myself with the comm chief.',{1:90}],['Re-plan around runners and visual signals.',{2:80,0:70,5:70}],['Brief the commander on the risk and the options.',{5:35,6:45}],['Find the supply gap and fix the process so it never happens again.',{7:70,1:60,2:30}]]],
+ ['A struggling team member','One of your people is struggling at home and their performance is slipping.',
+  [['Sit down and listen first.',{6:90,4:60}],['Set clear standards and a plan, then hold the line.',{5:85,4:75}],['Connect them to the right resources and track the follow-up.',{6:65,7:65,2:30}],['Give them a demanding task to rebuild confidence.',{3:70,0:70,5:75}]]],
+ ['Incomplete picture','Reports say the enemy might move tonight. The information is incomplete.',
+  [['Act now on 70%. Waiting is a decision too.',{2:95,5:95}],['Collect more before committing.',{2:30,5:35,1:60}],['Build three branch plans and brief them.',{5:45,6:40,2:55}],['Reposition sensors and let the data decide.',{1:85,5:55}]]]];
+const PRIOR=[[4,'Lead a big team early'],[1,'Work with cutting-edge tech'],[0,'Be in the field, outdoors'],[7,'Skills that transfer to a civilian career'],[6,'Understand people and cultures'],[2,'Fast, high-stakes decisions'],[3,'Physical challenge'],[5,'Be the one who makes the call']];
+const EVID=[
+ ['ath','Competitive athlete (varsity, club or endurance)',{'0302':4,'0203':4,'0802':2,'1803':3,'1302':3}],
+ ['enl','Prior enlisted service',{'0302':2,'0402':2,'0802':2,'5803':2,'1302':2}],
+ ['lang','Second language, or lived abroad',{'0204':6,'1707':5,'4502':2,'0203':2}],
+ ['code','Coding, IT or cyber experience',{'1702':7,'0602':5,'0206':5,'7210':3,'7315':3,'6002':2}],
+ ['avn','Pilot license or serious aviation interest',{'0207':5,'7208':4,'7210':4,'7220':4,'7315':5,'6002':3,'6602':2}],
+ ['money','Managed money, a budget or a business',{'3404':6,'3002':4,'0402':3,'6602':3}],
+ ['team','Led a team of 20+ people',{'0302':3,'0402':3,'5803':2,'6002':3,'1302':2}],
+ ['write','Strong writer or public speaker',{'4502':5,'1707':4,'0207':3,'0204':2,'0102':3}]];
+const DEGREE=[['stem','STEM / engineering',{'1702':4,'0602':3,'0206':3,'0802':2,'6002':3,'7210':2,'7315':2}],['bus','Business / finance / economics',{'3404':4,'3002':3,'0402':2,'0102':2,'6602':2}],['hum','Humanities / social science',{'0204':3,'1707':3,'0203':1,'4502':2}],['com','Communications / media',{'4502':5,'1707':3}],['oth','Other',{}]];
+
+/* ---------- STATE ---------- */
+const KEY='bbc-v1';
+let S={step:0,stage:'',deg:'',ev:[],con:'none',third:'',best:'',lik:{},pair:{},scen:{},pri:[]};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)};
+
+/* ---------- STEPS ---------- */
+const STEPS=[{type:'intro'},{type:'stage'},{type:'degree'},{type:'evid'},{type:'contract'},{type:'third'}];
+LIKERT.forEach((q,i)=>STEPS.push({type:'lik',i}));
+PAIRS.forEach((q,i)=>STEPS.push({type:'pair',i}));
+SCEN.forEach((q,i)=>STEPS.push({type:'scen',i}));
+STEPS.push({type:'pri'});
+const TOTAL=STEPS.length-1;
+const block=st=>({stage:'About you',degree:'About you',evid:'About you',contract:'About you',third:'About you',lik:'Preferences',pair:'Would you rather',scen:'Decision games',pri:'What matters most'}[st.type]||'');
+
+function optBtns(list,sel,attr){return list.map((o,j)=>`<button class="opt" data-${attr}="${j}" aria-pressed="${sel===j}"><span class="k">${'ABCD'[j]}</span><span>${esc(o)}</span></button>`).join('')}
+
+function renderTool(){
+ const el=$('#tool');const st=STEPS[S.step];let h='';
+ if(st.type!=='intro'){h+=`<div class="qmeta"><span>${block(st)}</span><span>${S.step} of ${TOTAL}</span></div><div class="prog"><i style="width:${S.step/TOTAL*100}%"></i></div>`}
+ let ok=true;
+ switch(st.type){
+ case 'intro':
+  h+=`<div class="kicker">The Butter Bar Compass · free</div><h2>Find your true north before you draw a single card</h2><p>Answer honestly. The Compass rewards knowing yourself, not guessing what a board wants to hear. It takes about ten minutes, and you can go back at any point.</p>
+  <div class="intro-grid"><div><b>About you</b><span class="small muted">Stage, degree, experience, standing</span></div><div><b>How you’re wired</b><span class="small muted">16 preferences + 8 would-you-rather pairs</span></div><div><b>How you decide</b><span class="small muted">4 mini decision games + top priorities</span></div></div>
+  <div class="row"><button class="btn" id="go">${Object.keys(S.lik).length?'Resume where I left off':'Start the Compass'}</button>${Object.keys(S.lik).length?'<button class="btn ghost" id="reset">Start over</button>':''}</div>`;break;
+ case 'stage':{const L=['Pre-OCS','At OCS','Commissioned, before TBS','At TBS'];h+=`<div class="qtext">Where are you on the path?</div><div class="opts">${optBtns(L,L.indexOf(S.stage),'stage')}</div>`;ok=!!S.stage;break}
+ case 'degree':h+=`<div class="qtext">What did you study?</div><div class="opts">${optBtns(DEGREE.map(d=>d[1]),DEGREE.findIndex(d=>d[0]===S.deg),'deg')}</div>`;ok=!!S.deg;break;
+ case 'evid':h+=`<div class="qtext">What’s in your kit already? Pick all that apply.</div><p class="small muted">These are your discriminators. They shift the matches a little and go onto your worksheet as evidence.</p><div class="checks">${EVID.map(e=>`<button class="opt" data-ev="${e[0]}" aria-pressed="${S.ev.includes(e[0])}"><span class="k">✓</span><span>${esc(e[1])}</span></button>`).join('')}</div>`;break;
+ case 'contract':{const L=['No contract: I compete for a ground MOS','Air contract (pilot or flight officer)','Law contract (judge advocate)'];const v=['none','air','law'];h+=`<div class="qtext">Do you have a guaranteed contract?</div><div class="opts">${optBtns(L,v.indexOf(S.con),'con')}</div><p class="small muted" style="margin-top:10px">With a contract you’ll still get a full profile. It’s useful for knowing the community you’ll serve beside and the fields you might move into later.</p>`;break}
+ case 'third':{const L=['Top third','Middle third','Bottom third','Not sure yet, or not at TBS yet'];const v=['top','mid','bot','unk'];h+=`<div class="qtext">Where do you stand, or expect to stand, in your company?</div><p class="small muted">Be honest. This only drives the realism read on each card, never the fit.</p><div class="opts">${optBtns(L,v.indexOf(S.third),'third')}</div>`;ok=!!S.third;break}
+ case 'lik':{const q=LIKERT[st.i];const lab=['Strongly disagree','Disagree','Neutral','Agree','Strongly agree'];h+=`<div class="qtext">${esc(q[2])}</div><div class="likert">${lab.map((l,j)=>`<button class="opt" data-lik="${j+1}" aria-pressed="${S.lik[st.i]===j+1}"><b>${j+1}</b><span>${l}</span></button>`).join('')}</div>`;ok=!!S.lik[st.i];break}
+ case 'pair':{const q=PAIRS[st.i];h+=`<div class="qtext">Which would you rather own for a year?</div><div class="opts">${optBtns(q.map(x=>x[0]),S.pair[st.i],'pair')}</div>`;ok=S.pair[st.i]!==undefined;break}
+ case 'scen':{const q=SCEN[st.i];h+=`<div class="scen"><b>Decision game ${st.i+1} · ${esc(q[0])}</b>${esc(q[1])} You have 60 seconds. Every answer is defensible.</div><div class="opts">${optBtns(q[2].map(x=>x[0]),S.scen[st.i],'scen')}</div>`;ok=S.scen[st.i]!==undefined;break}
+ case 'pri':h+=`<div class="qtext">Pick the three that matter most to you over the next ten years.</div><div class="checks">${PRIOR.map((p,j)=>`<button class="opt" data-pri="${j}" aria-pressed="${S.pri.includes(j)}"><span class="k">${S.pri.includes(j)?S.pri.indexOf(j)+1:'·'}</span><span>${esc(p[1])}</span></button>`).join('')}</div>`;ok=S.pri.length===3;break;
+ }
+ if(st.type!=='intro'){h+=`<div class="navq"><button class="btn ghost" id="back">Back</button><button class="btn" id="next" ${ok?'':'disabled style="opacity:.5"'}>${S.step===TOTAL?'Deal my hand':'Next'}</button></div>`}
+ el.innerHTML=h;
+}
+function autoNext(){save();setTimeout(()=>{if(S.step<TOTAL){S.step++;renderTool()}else renderTool()},180);renderTool()}
+$('#tool').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const st=STEPS[S.step];const d=b.dataset;
+ if(b.id==='go'){S.step=Math.max(1,S.step||1);renderTool();return}
+ if(b.id==='reset'){S={step:1,stage:'',deg:'',ev:[],con:'none',third:'',best:'',lik:{},pair:{},scen:{},pri:[]};save();renderTool();return}
+ if(b.id==='back'){S.step=Math.max(0,S.step-1);save();renderTool();return}
+ if(b.id==='next'){if(S.step===TOTAL){save();deal()}else{S.step++;save();renderTool()}return}
+ if(d.stage!==undefined){S.stage=['Pre-OCS','At OCS','Commissioned, before TBS','At TBS'][+d.stage];autoNext()}
+ else if(d.deg!==undefined){S.deg=DEGREE[+d.deg][0];autoNext()}
+ else if(d.ev!==undefined){const i=S.ev.indexOf(d.ev);i<0?S.ev.push(d.ev):S.ev.splice(i,1);save();renderTool()}
+ else if(d.con!==undefined){S.con=['none','air','law'][+d.con];autoNext()}
+ else if(d.third!==undefined){S.third=['top','mid','bot','unk'][+d.third];autoNext()}
+ else if(d.lik!==undefined){S.lik[st.i]=+d.lik;autoNext()}
+ else if(d.pair!==undefined){S.pair[st.i]=+d.pair;autoNext()}
+ else if(d.scen!==undefined){S.scen[st.i]=+d.scen;autoNext()}
+ else if(d.pri!==undefined){const j=+d.pri;const i=S.pri.indexOf(j);if(i>=0)S.pri.splice(i,1);else if(S.pri.length<3)S.pri.push(j);save();renderTool()}
+});
+
+/* ---------- SCORING ---------- */
+function profile(){
+ const acc=DIMS.map(()=>[]);
+ LIKERT.forEach((q,i)=>{const v=S.lik[i];if(v){let x=(v-1)*25;if(q[1]<0)x=100-x;acc[q[0]].push(x,x)}});
+ PAIRS.forEach((q,i)=>{const c=S.pair[i];if(c!==undefined)for(const[k,v]of Object.entries(q[c][1]))acc[k].push(v)});
+ SCEN.forEach((q,i)=>{const c=S.scen[i];if(c!==undefined)for(const[k,v]of Object.entries(q[2][c][1]))acc[k].push(v)});
+ S.pri.forEach(j=>acc[PRIOR[j][0]].push(85));
+ return acc.map(a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):50);
+}
+function bonusFor(code){let b=0;S.ev.forEach(k=>{const e=EVID.find(x=>x[0]===k);if(e&&e[2][code])b+=e[2][code]});const d=DEGREE.find(x=>x[0]===S.deg);if(d&&d[2][code])b+=d[2][code];return Math.min(b,10)}
+function evidenceFor(code){const out=[];S.ev.forEach(k=>{const e=EVID.find(x=>x[0]===k);if(e&&e[2][code])out.push(e[1])});const d=DEGREE.find(x=>x[0]===S.deg);if(d&&d[2][code])out.push(d[1]+' degree');return out}
+function realism(m){
+ const tv={top:2,mid:1,bot:0,unk:1}[S.third]??1;const ev=evidenceFor(m.c).length?1:0;const sc=SEATV[m.s]+tv+ev;
+ if(m.s==='P')return['Special pathway: confirm it’s offered','t','This one is often entered by lateral move or a separate board. Ask your SPC whether your company has a seat.'];
+ if(sc>=4)return['Strong draw','g','There are enough seats, and your standing puts it realistically in reach. Keep earning it.'];
+ if(sc>=2)return['In play: build your case','t','It’s realistic, but you’ll be competing for it. Evidence and standing in your third decide it.'];
+ return['Long shot: keep it, but hedge','r','There are few seats per company. Rank it if you love it, and make sure the cards below it are fields you’d also be glad to get.'];
+}
+function score(u){
+ const w=DIMS.map((d,i)=>S.pri.some(j=>PRIOR[j][0]===i)?2:1);const sw=w.reduce((a,b)=>a+b,0);
+ return M.map(m=>{let dist=0;m.p.forEach((v,i)=>dist+=w[i]*Math.abs(v-u[i]));dist/=sw;let pct=Math.round(100-dist*1.6)+bonusFor(m.c);pct=Math.max(30,Math.min(98,pct));
+  const gaps=m.p.map((v,i)=>({i,g:Math.abs(v-u[i]),v,u:u[i],w:w[i]}));
+  return{m,pct,gaps}}).sort((a,b)=>b.pct-a.pct);
+}
+const side=(v,i)=>v>=55?DIMS[i].hi:v<=45?DIMS[i].lo:null;
+function why(r){
+ const fit=r.gaps.filter(g=>side(g.v,g.i)&&g.g<=20).sort((a,b)=>(b.w-a.w)||(Math.abs(b.v-50)-Math.abs(a.v-50))).slice(0,2);
+ let s=fit.map(g=>`you lean toward ${side(g.u,g.i)||side(g.v,g.i)}, and so does this work`).join('; ');
+ if(!s)s='your profile sits close to this field across most dimensions';
+ const miss=[...r.gaps].sort((a,b)=>b.g*b.w-a.g*a.w)[0];
+ const ev=evidenceFor(r.m.c);
+ return{fit:s.charAt(0).toUpperCase()+s.slice(1)+'.',miss:miss.g>25?`Watch this: the work leans toward ${side(miss.v,miss.i)||DIMS[miss.i].n.toLowerCase()}, and you lean toward ${side(miss.u,miss.i)||'the middle'}.`:'',ev}
+}
+
+/* ---------- CARD RENDER ---------- */
+function pcard(m,rank,extra=''){const red=m.f==='I'||m.f==='A';const st=SUIT[m.f];return `<div class="corner ${red?'red':''}">${rank}<br>${st}</div><div class="code">${m.c}</div><div class="ttl">${esc(m.t)}</div><div class="per">${esc(m.per)}</div>${extra}<div class="corner br ${red?'red':''}">${rank}<br>${st}</div>`}
+
+/* ---------- DEAL ---------- */
+function deal(quiet){
+ const u=profile();const res=score(u);S.done=true;save();
+ const hand=res.slice(0,5),RK=['A','K','Q','J','10'];
+ const topF=new Set(hand.slice(0,3).map(r=>r.m.f));
+ const wild=res.slice(5,10).find(r=>!topF.has(r.m.f))||res[5];
+ const discards=res.slice(-3).reverse();
+ const strong=u.map((v,i)=>({v,i})).sort((a,b)=>Math.abs(b.v-50)-Math.abs(a.v-50)).slice(0,3);
+ const contractNote=S.con!=='none'?`<div class="panel" style="margin-bottom:18px;border-color:var(--gold)"><b>You hold ${S.con==='air'?'an air':'a law'} contract.</b> Your field is set. Read this hand as the communities you’ll work closest with, and the fields worth knowing if your plans ever change.</div>`:'';
+ const tl={top:'top third',mid:'middle third',bot:'bottom third',unk:'unknown standing'}[S.third];
+ let h=`<div class="kicker">Butter Bar Compass report · ${esc(S.stage)} · ${tl}</div><h2>Your hand: here’s what you drew</h2>${contractNote}
+ <p class="muted">Match shows how closely your profile fits each field’s profile, on a 0–100 scale. It measures fit, not your odds of getting the field. The realism tag adds your standing and the seat count.</p>
+ <div class="handrow" id="handrow">${hand.map((r,i)=>{const rl=realism(r.m);return `<div class="pc">${pcard(r.m,RK[i],`<div class="pct">${r.pct}%<small>match</small></div><span class="tag ${rl[1]}">${esc(rl[0].split(':')[0])}</span>`)}</div>`}).join('')}</div>
+ <div class="row noprint" style="margin-bottom:24px"><button class="btn" id="print">Print / save as PDF</button><button class="btn ghost" id="copy">Copy my hand</button><button class="btn ghost" id="retake">Retake the Compass</button></div>
+ <div class="detail">${hand.map((r,i)=>{const w=why(r),rl=realism(r.m);return `<div class="dcard"><div class="r">${RK[i]}${SUIT[r.m.f]}<small>${r.pct}%</small></div><div><h3>${r.m.c} · ${esc(r.m.t)} <span class="small muted">· ${esc(r.m.per)}</span></h3>
+ <p><b>Why it fits:</b> ${esc(w.fit)} ${w.ev.length?'<b>Your evidence:</b> '+esc(w.ev.join(', '))+'.':''}</p>${w.miss?`<p class="small">${esc(w.miss)}</p>`:''}
+ <p class="small"><span class="tag ${rl[1]}">${esc(rl[0])}</span> ${esc(rl[2])} <span class="muted">(${SEATS[r.m.s]}; outlook: ${OUT[r.m.o][0].toLowerCase()})</span></p>
+ <div class="path">${r.m.path.map((p,k)=>`<div><b>${['Lieutenant','Captain','Major','Lt Col +'][k]}</b>${esc(p)}</div>`).join('')}</div></div></div>`}).join('')}</div>
+ <div class="grid2" style="margin-top:22px">
+  <div class="panel"><h3>Your profile</h3><p class="small muted">Gold shows you. Teal shows your Ace, ${hand[0].m.c}.</p><div class="fig" id="radar" role="img" aria-label="Radar chart of your eight dimension scores"><svg></svg></div>
+   <p class="small"><b>Your strongest signals:</b> ${strong.map(s=>esc(s.v>=50?DIMS[s.i].hi:DIMS[s.i].lo)).join('; ')}.</p></div>
+  <div class="panel"><h3>Wild card</h3><div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:14px;align-items:center"><div class="pc wild">${pcard(wild.m,'★',`<div class="pct">${wild.pct}%</div>`)}</div><div><p><b>${wild.m.c} ${esc(wild.m.t)}</b>: a field from a different family that still scores in your top ten. ${esc(why(wild).fit)}</p><p class="small muted">${esc(wild.m.on)}</p></div></div>
+   <h3 style="margin-top:18px">Discards</h3><p class="small muted">Make the bottom of your list a deliberate choice too.</p>${discards.map(r=>{const g=[...r.gaps].sort((a,b)=>b.g*b.w-a.g*a.w)[0];return `<div class="discard"><b>${r.m.c}</b><div><b>${esc(r.m.t)}</b> · ${r.pct}%<br><span class="small">The work leans toward ${esc(side(g.v,g.i)||DIMS[g.i].n.toLowerCase())}; you lean toward ${esc(side(g.u,g.i)||'the middle')}.</span></div></div>`}).join('')}</div>
+ </div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="panel"><h3>Reality check</h3><p>About 95% of lieutenants get one of their top five, so a list of ten fields you’d be content with beats fixating on one. Seats are split across thirds, so standing within your third decides close calls. Leadership carries the most weight and breaks ties. ${S.third==='bot'?'From the bottom third, broad-seat fields are your safest high cards. Raise your leadership scores and you raise every card.':S.third==='top'?'From the top third, most cards are realistic. Spend your energy confirming fit, not chasing scarcity.':'Ask your SPC for this year’s allocation matrix before you finalize.'}</p>
+   <h3>Questions to carry</h3><ol class="small"><li>What does a normal week look like for a lieutenant in ${hand[0].m.c}, and what does a bad week look like?</li><li>Who struggles in this field, and why?</li><li>What screening (clearance, language, physical) applies before preferences are due?</li><li>How many ${hand[0].m.c} and ${hand[1].m.c} seats does our company have this year, by third?</li><li>Looking at my evidence, which of my top five would you push me toward, and why?</li></ol></div>
+  <div class="panel"><h3>Preference worksheet</h3><p class="small muted">Pre-filled from your hand. Edit freely, then print or copy it for your SPC conversation.</p>
+   <table class="worksheet"><tbody>${hand.concat([wild]).map((r,i)=>`<tr><td style="width:2.5em"><b>${i+1}</b></td><td><input aria-label="Preference ${i+1}" value="${esc(r.m.c+' '+r.m.t)}"></td></tr><tr><td></td><td><input aria-label="Evidence for preference ${i+1}" placeholder="Evidence: a TBS event, experience or score" value="${esc(evidenceFor(r.m.c).join('; '))}"></td></tr>`).join('')}</tbody></table>
+   <p class="small" style="margin-top:12px"><em>Closing line many SPCs like to hear: "I recognize the needs of the service come first, and I’ll excel in any MOS I’m assigned."</em></p></div>
+ </div>
+ <div class="cta" style="margin-top:22px"><div><h3 style="color:#fff">Train for your Ace</h3><p>You just played four decision games. ${hand[0].m.f==='A'||hand.some(r=>['7204','7315','0206'].includes(r.m.c))?'Your hand leans toward the unmanned and counter-unmanned fight, so the Drone Deck is the natural next draw.':'First Hand puts you in the platoon commander’s seat with dozens more, before MOS school does.'}</p></div><div class="row"><a class="btn" href="https://colonelofcards.com">${hand.some(r=>['7204','7315','0206'].includes(r.m.c))?'Get the Drone Deck':'Get First Hand'}</a><a class="btn ghost" href="https://milmentor.com">Find a mentor</a></div></div>
+ <p class="note" style="margin-top:14px">Draw Your MOS and the Butter Bar Compass are independent and unofficial. Your hand is a self-reflection aid, not an assignment prediction. Field profiles are an expert draft and are being calibrated with officers from each field.</p>`;
+ const sec=$('#hand');sec.hidden=false;$('#report').innerHTML=h;
+ const cards=[...document.querySelectorAll('#handrow .pc')];cards.forEach((c,i)=>setTimeout(()=>c.classList.add('in'),120+i*160));
+ drawRadar(u,hand[0].m.p);
+ if(!quiet)sec.scrollIntoView({behavior:'smooth'});
+ $('#print').onclick=()=>{try{window.print()}catch(e){}toast('If nothing opened, use Copy. Printing works on the live site.')};
+ $('#retake').onclick=()=>{S.step=1;save();renderTool();$('#assess').scrollIntoView({behavior:'smooth'})};
+ $('#copy').onclick=async()=>{const txt=`MY HAND · Butter Bar Compass report · drawyourmos.com\n`+hand.map((r,i)=>`${RK[i]}: ${r.m.c} ${r.m.t} (${r.pct}% match, ${realism(r.m)[0]})`).join('\n')+`\nWild card: ${wild.m.c} ${wild.m.t}\nDiscards: ${discards.map(r=>r.m.c+' '+r.m.t).join(', ')}`;try{await navigator.clipboard.writeText(txt);toast('Hand copied')}catch(e){toast('Copy was blocked. Select the text and copy it manually.')}};
+}
+
+/* ---------- RADAR ---------- */
+const ROS={};
+function drawRadar(u,m,sel='#radar'){
+ const box=$(sel),s=box.querySelector('svg');
+ const draw=()=>{const W=box.clientWidth,H=box.clientHeight;const cx=W/2,cy=H/2,R=Math.min(W,H)/2-(W<420?34:58);const n=8;
+  const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(a)*R*v/100,cy+Math.sin(a)*R*v/100]};
+  let g='';[25,50,75,100].forEach(r=>{g+=`<polygon points="${[...Array(n)].map((_,i)=>pt(i,r).join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-opacity=".15"/>`});
+  for(let i=0;i<n;i++){const[x,y]=pt(i,100);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="currentColor" stroke-opacity=".15"/>`;const[lx,ly]=pt(i,W<420?118:122);const lab=W<420?DIMS[i].n.split(' ')[0]:DIMS[i].n;g+=`<text x="${lx}" y="${ly}" font-size="12" fill="currentColor" text-anchor="${lx<cx-5?'end':lx>cx+5?'start':'middle'}" dominant-baseline="middle">${lab}</text>`}
+  g+=`<polygon points="${m.map((v,i)=>pt(i,v).join(',')).join(' ')}" fill="#476F72" fill-opacity=".25" stroke="#476F72" stroke-width="2"/>`;
+  g+=`<polygon points="${u.map((v,i)=>pt(i,v).join(',')).join(' ')}" fill="#C6A46B" fill-opacity=".3" stroke="#C6A46B" stroke-width="2.5"/>`;
+  u.forEach((v,i)=>{const[x,y]=pt(i,v);g+=`<circle cx="${x}" cy="${y}" r="3.5" fill="#C6A46B"/>`});
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=g};
+ if(ROS[sel])ROS[sel].disconnect();ROS[sel]=new ResizeObserver(draw);ROS[sel].observe(box);draw();
+}
+
+/* ---------- DECK ---------- */
+let filt='all';
+function renderDeck(){
+ $('#filters').innerHTML=[['all','All 24'],...Object.entries(FAM)].map(([k,v])=>`<button class="chip" data-f="${k}" aria-pressed="${filt===k}">${k==='all'?'':SUIT[k]+' '}${v}</button>`).join('');
+ const list=M.filter(m=>filt==='all'||m.f===filt);
+ $('#deckgrid').innerHTML=list.map(m=>`<button class="pc" data-c="${m.c}" aria-label="${esc(m.c+' '+m.t)}">${pcard(m,m.c.slice(0,2),`<span class="tag ${OUT[m.o][1]}">${OUT[m.o][0]}</span>`)}</button>`).join('');
+ $('#latergrid').innerHTML=LATER.map(m=>`<button class="pc" data-l="${m.c}" aria-label="${esc(m.c+' '+m.t)}">${pcard(m,'+',`<span class="tag t">Later card</span>`)}</button>`).join('');
+}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filt=b.dataset.f;renderDeck()}});
+function openMOS(m){
+ const d=$('#dlg');
+ $('#dlgc').innerHTML=`<div class="mhead"><div class="bigcode">${m.c}</div><div><div style="color:var(--gold);font-size:14px">${SUIT[m.f]} ${FAM[m.f]}</div><h3 id="dlgt" style="color:#fff;margin:0">${esc(m.t)}</h3><div>${esc(m.per)}</div></div><button class="close" aria-label="Close">×</button></div>
+ <div class="mbody">${m.p?`<p><span class="tag ${OUT[m.o][1]}">${OUT[m.o][0]}</span> <span class="tag">${SEATS[m.s]}</span></p><p>${esc(m.on)}</p>
+ <div class="two"><div><h4>First two years</h4><p class="small">${esc(m.first)}</p><p class="small"><b>School:</b> ${esc(m.sch)}</p></div><div><h4>Who it fits</h4><p class="small">${esc(m.thr)}</p><p class="small">${esc(m.str)}</p></div></div>
+ <h4>Career path</h4><div class="path">${m.path.map((p,k)=>`<div><b>${['Lieutenant','Captain','Major','Lt Col +'][k]}</b>${esc(p)}</div>`).join('')}</div>
+ <h4>Field profile</h4><div class="bars">${m.p.map((v,i)=>`<div class="bar"><span>${DIMS[i].n}</span><div class="tr"><i style="width:${v}%"></i>${S.done?`<em style="left:calc(${profile()[i]}% - 2px)"></em>`:''}</div></div>`).join('')}</div>
+ <p class="note" style="margin-top:8px">${S.done?'The gold tick shows your score on each dimension. ':''}Profiles are an expert draft, being calibrated with officers from each field. Seat levels are qualitative estimates, not quotas.</p>`:`<p>${esc(m.n)}</p>`}</div>`;
+ d.showModal();d.querySelector('.close').onclick=()=>d.close();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c],[data-l]');if(!b||!b.closest('.deck'))return;const m=b.dataset.c?M.find(x=>x.c===b.dataset.c):LATER.find(x=>x.c===b.dataset.l);if(m)openMOS(m)});
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')e.target.close()});
+
+/* ---------- HERO FAN ---------- */
+{const fanM=[M[0],M[5],M[10],M[14],M[23]];const RK=['A','K','Q','J','10'];
+ $('#fan').innerHTML=fanM.map((m,i)=>`<div class="pc" style="transform:translateX(-50%) rotate(${(i-2)*11}deg) translateY(${Math.abs(i-2)*8}px)">${pcard(m,RK[i])}</div>`).join('');}
+
+/* ---------- CAREER LADDER ---------- */
+const LAD=[
+ ['Second Lieutenant','years 0–2','Basic course (about 6 months), then MOS school','Platoon commander or section officer','MOS assignment, released late in the basic course','First Hand'],
+ ['First Lieutenant','years 2–4','Self-study; may start captain-level school by distance','Executive officer, staff officer, second platoon','Career designation by retention board','First Hand · Drone Deck'],
+ ['Captain','years 4–10','Expeditionary Warfare School (EWS), the career-level school, resident or distance','First B-billet (recruiting, instructor, staff), then company command or key staff','Promotion with two years as first lieutenant','High Stakes'],
+ ['Major','years 10–16','Command and Staff College (CSC), the intermediate-level school (ILS); an optional second year at the School of Advanced Warfighting earns 0505','Battalion operations or executive officer, higher staff, second B-billet','Selection board; resident schooling helps','Full House'],
+ ['Lieutenant Colonel','years 16–22','Top-level school (TLS): war college or senior service college, resident or by board','Battalion or squadron command, senior staff','Command screening board (about 24% selected)','Full House · The Long Game'],
+ ['Colonel','years 22–30','War college (TLS) if not completed; joint qualification','Regimental or group command, major staff; your field MOS becomes a colonel MOS','Selection and command screening','The Long Game'],
+ ['General officer','30 years and beyond','Capstone and flag-level joint education','Command of large formations, service and joint leadership','Selected from colonels by board; no single MOS owns this path','The Long Game']];
+$('#ladder').innerHTML=LAD.map((r,i)=>`<div class="rung ${i<3?'co':i<6?'fg':'go'}"><h3>${r[0]} <span>${r[1]}</span></h3><div class="rgrid"><div><b>Schooling</b>${r[2]}</div><div><b>Typical work</b>${r[3]}</div><div><b>Gate</b>${r[4]}</div><div><b>Practice deck</b>${r[5]}</div></div></div>`).join('');
+
+/* ---------- TIMELINE + OUTLOOK ---------- */
+const TL=[
+ ['1977','The quality spread replaces assignment by class standing alone. Seats are split across thirds.'],
+ ['2017','Public affairs and combat camera merge into Communication Strategy and Operations (4502).'],
+ ['2018','The cyberspace field (17) is established.'],
+ ['Mar 2020','Force Design 2030: tank battalions, law enforcement battalions and bridging companies are cut. Tank officers move mostly into intelligence, logistics and cyber.'],
+ ['Oct 2020','Intelligence modernization: 0202 becomes the entry PMOS, with ground, CI/HUMINT, SIGINT and air as tracks. 7318 is created for MQ-9 officers.'],
+ ['Mar 2022','Field 17 becomes Information Maneuver, and Maritime Space (1706) and Influence (1707) are created.'],
+ ['2025','"Drone dominance" becomes department-wide policy, and attack-drone teams start training units across the force.'],
+ ['Jun 2026','A new 0315 Scout MOS is announced for sensor-heavy infantry scout platoons, effective 1 Oct 2026.'],
+ ['Jul 2026','The Robotics Integration Group stands up at Twentynine Palms to lead Group 1–2 sUAS and counter-sUAS training. FY27 lateral-move results come out for 1702, 1706 and 1707.'],
+ ['Sep 2026','A 6,500-billet expansion is announced: more infantry fires and ISR, a robotics company in each MEF, a second sUAS schoolhouse, installation counter-drone units, and digital operations (0673) as a PMOS.'],
+ ['Oct 2026','The FY27 MOS Manual takes effect, with new officer MOSs in several fields and colonel-level MOSs.']];
+$('#timeline').innerHTML=TL.map(t=>`<div class="tli"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+const OL=[['Growing',M.filter(m=>m.o==='G')],['Transforming',M.filter(m=>m.o==='T')],['Steady',M.filter(m=>m.o==='S')],['Reduced',M.filter(m=>m.o==='R').concat([{c:'1802',t:'Tank (eliminated 2021)'}])]];
+$('#outlook').innerHTML=OL.map(([n,l])=>`<div class="ocol"><h4>${n}</h4><ul>${l.map(m=>`<li>${m.c} ${esc(m.t)}</li>`).join('')}</ul></div>`).join('');
+
+/* ---------- STANDING CALC ---------- */
+function calc(){const L=+$('#sL').value,A=+$('#sA').value,Mi=+$('#sM').value;$('#oL').textContent=L;$('#oA').textContent=A;$('#oM').textContent=Mi;
+ $('#comp').textContent=(.36*L+.32*A+.32*Mi).toFixed(1);
+ const rk=Math.max(1,+$('#rk').value||1),sz=Math.max(3,+$('#sz').value||3);const p=Math.min(rk,sz)/sz;const t=p<=1/3?0:p<=2/3?1:2;
+ [...$('#thirds').children].forEach((d,i)=>d.classList.toggle('on',i===t))}
+['sL','sA','sM','rk','sz'].forEach(id=>$('#'+id).addEventListener('input',calc));calc();
+
+S.step=Math.min(Math.max(0,S.step|0),TOTAL);
+/* sample report */
+{const pick=[['0402',91,'Strong draw','g'],['0302',88,'Strong draw','g'],['0602',85,'In play','t'],['0203',83,'In play','t'],['7204',81,'In play','t']];const RK=['A','K','Q','J','10'];
+ $('#samplehand').innerHTML=pick.map((p,i)=>{const m=M.find(x=>x.c===p[0]);return `<div class="pc">${pcard(m,RK[i],`<div class="pct">${p[1]}%<small>match</small></div><span class="tag ${p[3]}">${p[2]}</span>`)}</div>`}).join('');
+ drawRadar([72,48,74,62,82,70,58,64],M.find(x=>x.c==='0402').p,'#sampleradar');
+ $('#minihand').innerHTML=[M[0],M[5],M[14],M[9],M[23]].map((m,i)=>`<div class="pc" style="transform:rotate(${(i-2)*9}deg) translateY(${Math.abs(i-2)*6}px)">${pcard(m,['A','K','Q','J','10'][i])}</div>`).join('');}
+/* sticky CTA hides when the tool or report is on screen */
+{const st=$('#sticky');const vis=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target.id):vis.delete(e.target.id));st.classList.toggle('hide',vis.size>0)},{threshold:.15});['top','assess','hand','final'].forEach(id=>io.observe(document.getElementById(id)))}
+renderDeck();renderTool();
+if(S.done&&S.pri.length===3)deal(true);
+}
+</script>
+</body>
+</html>
