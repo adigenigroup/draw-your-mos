@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="3.1">
+<meta name="version" content="3.2">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Draw Your MOS</title>
 <meta name="description" content="Draw your MOS. Don't leave it to chance. Take the free Butter Bar Compass and get your hand: five best-fit officer career fields, a realism read on each, and a 30-year career map.">
@@ -296,6 +296,51 @@ footer a{color:var(--gold)}
 .navyband .legend2{color:#c9d1d3}
 .btn{border-radius:6px}
 h1,h2{letter-spacing:.005em}
+
+/* ===== OPS SYMBOL LAYER ===== */
+.pc .symw{position:absolute;top:8%;right:8%;width:27%;max-width:46px;display:flex;flex-direction:column;align-items:flex-end;gap:3px}.pc .sym{width:100%;color:#151D21;line-height:0}
+.pc .sym svg{width:100%;height:auto;display:block}
+.pc .occ{font:600 9px var(--mono);color:#52636A;letter-spacing:.04em;white-space:nowrap}.deck .pc .occ{display:none}
+.sh .pc .occ,.minihand .pc .occ,.pr .card5 .pc .occ{display:none}
+.minihand .pc .symw{width:30%}
+.wfchip{display:inline-flex;align-items:center;gap:6px;font:600 11.5px var(--mono);letter-spacing:.03em;padding:3px 8px;border-radius:4px;background:#477C8022;color:var(--tealt);white-space:nowrap}
+.symlg{width:72px;color:#EDF0E9;flex:none}.symlg svg{width:100%;height:auto;display:block}
+/* spectrum */
+.spec{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;min-width:1080px}
+.specw{overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px;margin:18px 0}
+.specw>.spec>div{scroll-snap-align:start}
+.wfcol{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:10px}
+.wfcol h4{font-size:18px;margin:0 0 2px}.wfcol .d{font:500 11px var(--mono);color:var(--muted);margin-bottom:8px;min-height:2.6em}
+.wfi{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:center;padding:6px 0;border-top:1px dashed var(--line);color:var(--ink);text-decoration:none}
+.wfi svg{width:40px;height:auto;display:block}.wfi b{font:700 16px "Barlow Condensed",Inter,sans-serif;display:block;line-height:1}.wfi span{font-size:12px;color:var(--muted);line-height:1.2;display:block}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.gloss b{font:700 18px "Barlow Condensed",Inter,sans-serif;display:block}.gloss i{font:500 11px var(--mono);color:var(--goldt);font-style:normal}
+/* mobile menu */
+.menubtn{display:none;background:transparent;border:1px solid #C4AB7088;color:#EDF0E9;border-radius:6px;min-height:40px;padding:6px 12px;font:600 14px Inter;cursor:pointer;margin-left:auto}
+.mmenu{display:none;background:#151D21;border-top:1px solid #C4AB7055;padding:8px max(5vw,16px) 16px}
+.mmenu.open{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
+.mmenu a{color:#EDF0E9;text-decoration:none;padding:11px 4px;border-bottom:1px solid #ffffff14;font-size:15px}
+@media(max-width:1180px){.menubtn{display:inline-block}.mtrk{display:none!important}}
+@media(max-width:760px){nav.top .btn.sm{display:none}}
+#filters{display:grid;gap:8px}.frow{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){.frow{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}.frow .chip{flex:none}
+ .deck{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.deck .pc .code{font-size:30px}.deck .pc .ttl{font-size:12px}.deck .pc .per{font-size:10.5px}
+ .stages{gap:8px}.handrow{gap:8px}}
+/* footer + legal */
+footer.site{background:#0f1518;color:#b7c2c4;font-size:14px;padding:0}
+footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover{color:#C4AB70}
+.fcta{background:#151D21 var(--topoD) center/1200px 800px;border-bottom:1px solid #C4AB7044;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+.fcta .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:760px){.fcta .wrap{grid-template-columns:minmax(0,1fr)}}
+.fbrand{display:flex;align-items:center;gap:14px}.fbrand b{font:700 clamp(30px,4vw,44px) "Barlow Condensed",Inter,sans-serif;color:#EDF0E9}
+.fmap{padding:36px max(5vw,16px) 20px}.fmap .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+@media(max-width:760px){.fmap .wrap{grid-template-columns:1fr 1fr}}
+.fmap h4{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#C4AB70;margin:0 0 10px}
+.fmap ul{list-style:none;margin:0;padding:0}.fmap li{padding:5px 0}
+.fbar{border-top:1px solid #ffffff14;padding:16px max(5vw,16px) 26px;font:500 12px var(--mono);color:#8b979b}
+.fbar .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.legal h2{margin-top:34px}.legal p,.legal li{max-width:78ch}
 /* email gate */
 .gate .backs{display:flex;justify-content:center;gap:10px;margin:8px 0 22px;flex-wrap:wrap}
 .cardback{width:clamp(56px,11vw,88px);aspect-ratio:5/7;border-radius:10px;background:repeating-linear-gradient(45deg,#151D21 0 6px,#1c333d 6px 12px);border:3px solid #C4AB70;box-shadow:0 8px 18px #0004;display:grid;place-items:center;color:#C4AB70;font:700 22px "Barlow Condensed",Inter,sans-serif}
@@ -391,8 +436,8 @@ h1,h2{letter-spacing:.005em}
 .pr .rail .you{position:absolute;top:-2px;width:16px;height:16px;border-radius:50%;background:#C4AB70;border:2px solid #151D21;transform:translateX(-50%)}
 .pr .rail .ace{position:absolute;top:-4px;width:4px;height:20px;border-radius:2px;background:#477C80;transform:translateX(-50%)}
 .pr .rail .mid{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#c9bfa8}
-.pr .card5{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid #d5dbd2}
-.pr .card5 .pc{height:124px;aspect-ratio:auto}
+.pr .card5{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:6px 0;border-bottom:1px solid #d5dbd2}.pr .card5 .pc .symw{display:none}.pr .card5 p{line-height:1.35}
+.pr .card5 .pc{height:112px;aspect-ratio:auto}
 .pr .card5 .pc .code{font-size:22px}.pr .card5 .pc .per,.pr .card5 .pc .corner.br{display:none}.pr .card5 .pc .ttl{font-size:9px}.pr .card5 .pc .pct{font-size:18px;margin-top:2px}
 .pr .card5 h3{font-size:16px;display:flex;justify-content:space-between;gap:8px}
 .pr .card5 h3 span{font:600 10px Inter;color:#477C80}
@@ -419,6 +464,8 @@ h1,h2{letter-spacing:.005em}
 .pr .cta3 b{display:block;font:700 15px "Barlow Condensed",Inter;color:#C4AB70}
 .pr .cta3 .u{font-weight:700;margin-top:4px;color:#fff}
 .pr .foot{position:absolute;left:.45in;right:.45in;bottom:.25in;display:flex;justify-content:space-between;font-size:8px;font-family:'IBM Plex Mono',monospace;color:#7b878b;border-top:1px solid #d5dbd2;padding-top:5px}
+.pr .tsym{width:46px;color:#151D21}.pr .tsym svg{width:40px;height:auto;display:block}
+.pr .wfs{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}.pr .wfs div{border:1px solid #d5dbd2;border-radius:6px;padding:6px 5px;font-size:8.5px;min-height:62px;background:#f6f8f3}.pr .wfs div.on{background:#151D21;color:#EDF0E9;border-color:#151D21}.pr .wfs b{display:block;font:700 10.5px 'Barlow Condensed',Inter;margin-bottom:3px}.pr .wfs div.on b{color:#C4AB70}
 .pr .note{font-size:8.5px;color:#6b787d;font-family:'IBM Plex Mono',monospace}
 .pr .r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 .pr a.cta3{text-decoration:none;display:block}.pr a{color:#3c6265}
@@ -460,10 +507,11 @@ h1,h2{letter-spacing:.005em}
    <span>DrawYour<span style="color:#C4AB70">MOS</span></span>
   </a>
   <div class="navlinks">
-   <a href="#sample">The Report</a><a href="#assess">Compass</a><a href="#deck">The Deck</a><a href="#career">Career Map</a><a href="#change">Outlook</a><a href="#compete">Standing</a><a href="#tracker">Path Tracker</a><a href="#story">My Story</a><a href="#train">Train</a>
+   <a href="#sample">The Report</a><a href="#assess">Compass</a><a href="#deck">The Deck</a><a href="#career">Career Map</a><a href="#ops">Ops Terms</a><a href="#tracker">Path Tracker</a><a href="#story">My Story</a><a href="#train">Train</a>
   </div>
-  <a class="mtrk" href="#tracker">Path Tracker</a><a class="btn sm" href="#assess">Draw my free hand</a>
+  <a class="mtrk" href="#tracker">Path Tracker</a><button class="menubtn" id="menubtn" aria-expanded="false" aria-controls="mmenu">Menu</button><a class="btn sm" href="#assess">Draw my free hand</a>
  </div>
+ <div class="mmenu" id="mmenu"><a href="#assess">Take the Compass</a><a href="#sample">The Report</a><a href="#deck">The Deck</a><a href="#career">Career Map</a><a href="#ops">Ops Terms</a><a href="#change">Outlook</a><a href="#compete">Standing</a><a href="#tracker">Path Tracker</a><a href="#story">My Story</a><a href="#train">Train</a><a href="#legal">Terms &amp; sources</a><a href="https://colonelofcards.com">Colonel of Cards</a></div>
 </nav>
 <div id="landing">
 
@@ -639,6 +687,21 @@ h1,h2{letter-spacing:.005em}
  </div>
 </section>
 
+<!-- OPS TERMS & GRAPHICS -->
+<section class="band" id="ops">
+ <div class="wrap">
+  <div class="kicker">Ops terms &amp; graphics · the spectrum</div>
+  <h2>Every MOS, on one overlay: seven warfighting functions</h2>
+  <p class="muted">Marine Corps doctrine groups all military activity into seven warfighting functions: command and control, maneuver, fires, intelligence, logistics, force protection and information. Each MOS card carries its occupational field (OccFld) and a representative unit-function symbol drawn to the joint military symbol standard. Tap any field to open its card.</p>
+  <div class="legend2"><span><svg width="30" height="20" viewBox="0 0 100 68"><rect x="4" y="4" width="92" height="60" fill="none" stroke="currentColor" stroke-width="5"/></svg>Friendly land-unit frame</span><span><svg width="30" height="20" viewBox="0 0 100 68"><rect x="4" y="4" width="92" height="60" fill="none" stroke="currentColor" stroke-width="5"/><path d="M4 4 L96 64 M4 64 L96 4" stroke="currentColor" stroke-width="5"/></svg>Main icon = function</span><span><svg width="30" height="20" viewBox="0 0 100 68"><path d="M38 13 q6 -6 12 0 q6 6 12 0 q-6 -6 -12 0 q-6 6 -12 0z" fill="none" stroke="currentColor" stroke-width="4"/><rect x="4" y="4" width="92" height="60" fill="none" stroke="currentColor" stroke-width="5"/></svg>Modifier (e.g. aviation)</span><span>OF 04 = occupational field</span></div>
+  <div class="specw"><div class="spec" id="spec"></div></div>
+  <p class="note">Symbols are representative and monochrome: an MOS is an individual qualification, not a unit, and no echelon or rank marks are shown. Frames and main icons follow MIL-STD-2525 and FM 1-02.2 conventions, with entity codes from the public 2525 code tables. They're pending formal symbology review. Route graphics elsewhere on this site (solid, dashed, diamonds, squares) are our own conventions, not doctrinal control measures.</p>
+  <h3 style="margin-top:30px">Terms you'll see on this site</h3>
+  <div class="gloss" id="gloss"></div>
+  <p class="note" style="margin-top:12px">Plain-language paraphrases. Authoritative definitions: DOD Dictionary of Military and Associated Terms and MCRP 1-10.2, Marine Corps Supplement to the DOD Dictionary. Full list in <a href="#legal">Terms &amp; sources</a>.</p>
+ </div>
+</section>
+
 <!-- THEN NOW NEXT -->
 <section class="band navyband" id="change">
  <div class="wrap">
@@ -788,19 +851,20 @@ h1,h2{letter-spacing:.005em}
  </section>
 </main>
 
-<footer class="band">
- <div class="wrap">
-  <div class="grid2">
-   <div>
-    <h3 style="color:#fff">Draw Your MOS · built by the Colonel of Cards</h3>
-    <p>Draw Your MOS and its Butter Bar Compass assessment are an independent professional-development resource from Colonel of Cards, a brand of Adigeni LLC. They're free. Scoring runs in your browser.</p>
-    <p><b>Privacy.</b> To unlock the report you give us your email. We store your email, optional first name, stage, standing and your top five fields, and we send you your report plus occasional Colonel of Cards and Adigeni community updates. Unsubscribe anytime, and we never sell your information. Your individual answers stay on your device.</p>
-    <p><b>Independent and unofficial.</b> Not affiliated with, endorsed by, or sponsored by the Department of War or any military service. It isn't official guidance, a validated psychometric instrument, or a prediction of assignment. The needs of the service decide assignments. Allocations change every year, and the seat levels shown are qualitative planning estimates, not quotas. Reserve, aviation, law and special accessions differ. Data current as of 30 November 2026.</p>
-    <p><a href="https://drawyourmos.com">drawyourmos.com</a> · <a href="https://colonelofcards.com">colonelofcards.com</a> · <span class="small">v3.1 · 30 Nov 2026</span></p>
-   </div>
-   <div>
-    <h3 style="color:#fff">Sources</h3>
-    <ul class="srcs">
+<main id="legalview" hidden class="legal">
+ <section class="band navyband"><div class="wrap"><div class="kicker">Terms &amp; sources</div><h1 style="font-size:clamp(34px,5vw,52px)">Terms, privacy, disclaimers and sources</h1><p class="lead">The fine print for DrawYourMOS and the Butter Bar Compass, in one place.</p></div></section>
+ <section class="band"><div class="wrap">
+  <h2>Terms of use</h2>
+  <p>DrawYourMOS (drawyourmos.com) and the Butter Bar Compass are provided by Adigeni LLC, through its Colonel of Cards brand, as a free educational and professional-development resource. By using the site you agree to these terms. If you don't agree, please don't use it.</p>
+  <ul><li><b>Educational use only.</b> Content is general information for reflection and planning. It isn't career, legal, financial or official military advice.</li><li><b>No guarantee.</b> Results, fit scores, realism tags and career paths are estimates. They don't predict or guarantee any assignment, promotion, school seat or outcome.</li><li><b>Your responsibility.</b> Confirm everything with official sources and your chain of command before you act on it.</li><li><b>Provided "as is".</b> The site is provided without warranties of any kind. To the extent the law allows, Adigeni LLC isn't liable for decisions made or losses arising from use of the site.</li><li><b>Content and marks.</b> Site design, text, assessment logic and Colonel of Cards product names belong to Adigeni LLC. Government publications cited here are public works, and third-party marks belong to their owners.</li><li><b>Changes.</b> We may update the site and these terms at any time. The version and date in the footer show the current release.</li></ul>
+  <h2>Privacy</h2>
+  <p>Your answers are scored in your browser and are never sent to us. To unlock your report, you give us your email and confirm it with a one-time code. We store your email, optional first name, stage, standing, contract type and top five fields, and we use them to send your report and occasional Colonel of Cards and Adigeni community updates. You can unsubscribe at any time. We don't sell your information. To ask us to delete your data, email info@adigenigroup.com.</p>
+  <h2>Independent and unofficial</h2>
+  <p>DrawYourMOS is not affiliated with, endorsed by, or sponsored by the Department of War or any military service. It isn't official guidance or a validated psychometric instrument. The needs of the service decide assignments. Allocations change every year, and the seat levels shown are qualitative planning estimates, not quotas. Reserve, aviation, law and special accessions differ. Data is current as of 30 November 2026.</p>
+  <h2>Symbols and operational terms</h2>
+  <p>Unit-function symbols on MOS cards are representative, monochrome drawings that follow MIL-STD-2525 and FM 1-02.2 frame and icon conventions. Entity codes come from the public 2525 code tables. An MOS is an individual qualification, so no symbol depicts a real unit, rank or echelon, and all symbols are pending formal symbology review. Operational terms are plain-language paraphrases. For authoritative definitions, see the DOD Dictionary and MCRP 1-10.2. FM 1-02/MCRP 5-12A, Operational Terms and Graphics, is cited for history only. Route graphics on this site are our own conventions, not doctrinal control measures.</p>
+  <h2>Sources</h2>
+  <ul class="srcs">
      <li><a href="https://www.marines.mil/Portals/1/Publications/NAVMC%201200.1M%20%28SECURED%29.pdf">FY2027 MOS Manual (NAVMC 1200.1M)</a></li>
      <li><a href="https://www.usna.edu/USMC/_files/Marine_Officer_MOS_Assignment_Handbook_2019_HIGH_RES.pdf">2019 Officer MOS Assignment Handbook</a></li>
      <li><a href="https://www.marines.mil/News/Messages/Messages-Display/Article/2390713/intelligence-officer-modernization/">Intelligence Officer Modernization (2020)</a></li>
@@ -813,10 +877,30 @@ h1,h2{letter-spacing:.005em}
      <li><a href="https://militarytimes.com/news/your-military/2026/09/02/marine-corps-to-add-6500-billets-in-force-expansion">Military Times: 6,500-billet expansion (Sept 2026)</a></li>
      <li><a href="https://www.marines.mil/News/Messages/Messages-Display/Article/2377486/update-to-mos-7315-and-creation-of-7318-pmos/">Update to 7315 and creation of 7318</a></li>
      <li><a href="https://www.intelligence.marines.mil/Careers/">Intelligence careers</a></li>
+    <li><a href="https://irp.fas.org/doddir/army/fm1-02-2.pdf">FM 1-02.2, Military Symbols (Army)</a></li>
+     <li><a href="https://standards.globalspec.com/std/14616887/mil-std-2525e">MIL-STD-2525E, Joint Military Symbology (2022)</a></li>
+     <li><a href="https://github.com/Esri/joint-military-symbology-xml">Joint Military Symbology XML (2525 code tables)</a></li>
+     <li><a href="https://irp.fas.org/doddir/army/fm1-02.pdf">FM 1-02 / MCRP 5-12A, Operational Terms and Graphics (2004, historical)</a></li>
+     <li><a href="https://www.marines.mil/News/Publications/MCPEL/Electronic-Library-Display/Article/2163616/1-102">MCRP 1-10.2, Marine Corps Supplement to the DOD Dictionary</a></li>
+     <li><a href="https://www.usmcu.edu/Portals/218/MCPP/8908%20IMI%20Module%201/24/index.html">Marine Corps Planning Process: warfighting functions</a></li>
+     <li><a href="https://www.marines.mil/Portals/1/Publications/MCDP%208.pdf">MCDP 8, Information</a></li>
     </ul>
-   </div>
-  </div>
- </div>
+  <p class="note" style="margin-top:20px">Questions about these terms: info@adigenigroup.com</p>
+ </div></section>
+</main>
+
+<footer class="site" id="sitefoot">
+ <div class="fcta"><div class="wrap">
+  <div><div class="fbrand"><svg width="54" height="54" viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="3" width="24" height="34" rx="4" fill="none" stroke="#C4AB70" stroke-width="2.2"/><rect x="13.5" y="16.5" width="13" height="7" rx="1.2" fill="#C4AB70"/><g stroke="#EDF0E9" stroke-width="1.6" stroke-linecap="round"><line x1="20" y1="8" x2="20" y2="12"/><line x1="20" y1="28" x2="20" y2="32"/><line x1="1" y1="20" x2="6" y2="20"/><line x1="34" y1="20" x2="39" y2="20"/></g></svg><b>DrawYour<span style="color:#C4AB70">MOS</span></b></div><p style="margin:10px 0 0;color:#c9d1d3">Draw your MOS. Map your mission. A free career pathway report for future and new officers, from the Colonel of Cards.</p></div>
+  <div class="row" style="justify-content:flex-start"><a class="btn" href="#assess" style="color:#151D21">Take the Butter Bar Compass →</a><a class="btn ghost" href="https://colonelofcards.com" style="color:#EDF0E9">Shop Colonel of Cards</a></div>
+ </div></div>
+ <div class="fmap"><div class="wrap">
+  <nav aria-label="Sitemap: explore"><h4>Explore</h4><ul><li><a href="#assess">Butter Bar Compass</a></li><li><a href="#sample">The report</a></li><li><a href="#deck">The deck</a></li><li><a href="#career">Career map</a></li><li><a href="#tracker">Path tracker</a></li></ul></nav>
+  <nav aria-label="Sitemap: understand"><h4>Understand</h4><ul><li><a href="#ops">Ops terms &amp; graphics</a></li><li><a href="#change">Outlook</a></li><li><a href="#compete">Standing &amp; competitiveness</a></li><li><a href="#story">My story</a></li><li><a href="#how">How it works</a></li></ul></nav>
+  <nav aria-label="Sitemap: Colonel of Cards"><h4>Colonel of Cards</h4><ul><li><a href="https://colonelofcards.com">First Hand</a></li><li><a href="https://colonelofcards.com">Drone Deck</a></li><li><a href="https://colonelofcards.com">Commission Series</a></li><li><a href="https://milmentor.com">Find a mentor (MilMentor)</a></li></ul></nav>
+  <nav aria-label="Sitemap: legal"><h4>Legal</h4><ul><li><a href="#legal">Terms of use</a></li><li><a href="#legal">Privacy</a></li><li><a href="#legal">Disclaimers</a></li><li><a href="#legal">Sources</a></li></ul></nav>
+ </div></div>
+ <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v3.2 · 30 Nov 2026</span></div></div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 <form name="compass-report" data-netlify="true" netlify-honeypot="bot-field" hidden>
@@ -835,6 +919,9 @@ const DIMS=[
  {k:5,n:'Decision style',lo:'analyze, advise and enable',hi:'decide, direct and close'},
  {k:6,n:'Human domain',lo:'machines and terrain',hi:'people, culture and influence'},
  {k:7,n:'Life weight',lo:'mission first, transferability secondary',hi:'civilian transferability and stability'}];
+const SYM={"0302":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><path d=\"M4 4 L96 64 M4 64 L96 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","sidc":"10031000001211000000","ent":"Infantry","of":"03","ofn":"Infantry","wf":"Maneuver"},"0802":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"50\" cy=\"34\" r=\"8\" fill=\"currentColor\"/></svg>","sidc":"10031000001303000000","ent":"Field Artillery","of":"08","ofn":"Field Artillery","wf":"Fires"},"1302":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><path d=\"M30 46 V24 H70 V46 M50 24 V46\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","sidc":"10031000001407000000","ent":"Engineer","of":"13","ofn":"Engineer, Construction, Facilities and Equipment","wf":"Maneuver"},"1803":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><rect x=\"28\" y=\"20\" width=\"44\" height=\"22\" rx=\"11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M28 52 q5 -5 11 0 t11 0 t11 0 t11 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","sidc":"10031000001205020000","ent":"Armor/Mechanized: Amphibious","of":"18","ofn":"Tank and Assault Amphibious Vehicle","wf":"Maneuver"},"7204":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><path d=\"M12 64 Q50 24 88 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M50 50 V16 M44 22 L50 14 L56 22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","sidc":"10031000001301020000","ent":"Air Defense: Missile","of":"72","ofn":"Air Control, Air Support, Anti-Air Warfare and Air Traffic Control","wf":"Force protection"},"0203":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"50\" y=\"42\" text-anchor=\"middle\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"22\" fill=\"currentColor\">MI</text></svg>","sidc":"10031000001510000000","ent":"Military Intelligence","of":"02","ofn":"Intelligence","wf":"Intelligence"},"0204":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"50\" y=\"42\" text-anchor=\"middle\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"22\" fill=\"currentColor\">MI</text></svg>","sidc":"10031000001510000000","ent":"Military Intelligence","of":"02","ofn":"Intelligence","wf":"Intelligence"},"0206":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"50\" y=\"42\" text-anchor=\"middle\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"22\" fill=\"currentColor\">EW</text></svg>","sidc":"10031000001505005700","ent":"Electronic Warfare (Signals Intelligence modifier)","of":"02","ofn":"Intelligence","wf":"Intelligence"},"0207":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"50\" y=\"42\" text-anchor=\"middle\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"22\" fill=\"currentColor\">MI</text><path d=\"M38 13 q6 -6 12 0 q6 6 12 0 q-6 -6 -12 0 q-6 6 -12 0z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","sidc":"10031000001510007800","ent":"Military Intelligence (Aviation modifier)","of":"02","ofn":"Intelligence","wf":"Intelligence"},"0602":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><path d=\"M8 8 L46 42 L54 26 L92 60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","sidc":"10031000001110000000","ent":"Signal","of":"06","ofn":"Communications","wf":"Command and control"},"1702":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"50\" y=\"42\" text-anchor=\"middle\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"22\" fill=\"currentColor\">IO</text></svg>","sidc":"10031000001104000000","ent":"Information Operations","of":"17","ofn":"Information Maneuver","wf":"Information"},"1707":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"50\" y=\"40\" text-anchor=\"middle\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"18\" fill=\"currentColor\">MISO</text></svg>","sidc":"10031000001106000000","ent":"Military Information Support","of":"17","ofn":"Information Maneuver","wf":"Information"},"4502":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"50\" y=\"42\" text-anchor=\"middle\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"22\" fill=\"currentColor\">PA</text></svg>","sidc":"10031000001628000000","ent":"Public Affairs","of":"45","ofn":"Communication Strategy and Operations","wf":"Information"},"0102":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"50\" y=\"42\" text-anchor=\"middle\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"22\" fill=\"currentColor\">PS</text></svg>","sidc":"10031000001624000000","ent":"Personnel Services","of":"01","ofn":"Personnel and Administration","wf":"Logistics"},"0402":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"50\" y=\"41\" text-anchor=\"middle\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"20\" fill=\"currentColor\">CSS</text></svg>","sidc":"10031000001606000000","ent":"Combat Service Support","of":"04","ofn":"Logistics","wf":"Logistics"},"3002":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><path d=\"M4 50 H96\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","sidc":"10031000001634000000","ent":"Supply","of":"30","ofn":"Supply Administration and Operations","wf":"Logistics"},"3404":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"50\" y=\"43\" text-anchor=\"middle\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"26\" fill=\"currentColor\">$</text></svg>","sidc":"10031000001607000000","ent":"Finance","of":"34","ofn":"Financial Management","wf":"Logistics"},"5803":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"50\" y=\"42\" text-anchor=\"middle\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"22\" fill=\"currentColor\">MP</text></svg>","sidc":"10031000001412000000","ent":"Military Police","of":"58","ofn":"Military Police and Corrections","wf":"Force protection"},"6002":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><path d=\"M34 34 H66 M34 25 A9 9 0 0 0 34 43 M66 25 A9 9 0 0 1 66 43\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M38 13 q6 -6 12 0 q6 6 12 0 q-6 -6 -12 0 q-6 6 -12 0z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","sidc":"10031000001611007800","ent":"Maintenance (Aviation modifier)","of":"60","ofn":"Aircraft Maintenance","wf":"Logistics"},"6602":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><path d=\"M4 50 H96\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M38 13 q6 -6 12 0 q6 6 12 0 q-6 -6 -12 0 q-6 6 -12 0z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","sidc":"10031000001634007800","ent":"Supply (Aviation modifier)","of":"66","ofn":"Aviation Logistics","wf":"Logistics"},"7208":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"50\" y=\"42\" text-anchor=\"middle\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"22\" fill=\"currentColor\">C2</text><path d=\"M38 13 q6 -6 12 0 q6 6 12 0 q-6 -6 -12 0 q-6 6 -12 0z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","sidc":"10031000001100007800","ent":"Command and Control (Aviation modifier)","of":"72","ofn":"Air Control, Air Support, Anti-Air Warfare and Air Traffic Control","wf":"Command and control"},"7210":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><path d=\"M12 64 Q50 24 88 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","sidc":"10031000001301000000","ent":"Air Defense","of":"72","ofn":"Air Control, Air Support, Anti-Air Warfare and Air Traffic Control","wf":"Command and control"},"7220":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"50\" y=\"41\" text-anchor=\"middle\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"20\" fill=\"currentColor\">ATS</text></svg>","sidc":"10031000001202000000","ent":"Air Traffic Services/Airfield Operations","of":"72","ofn":"Air Control, Air Support, Anti-Air Warfare and Air Traffic Control","wf":"Command and control"},"7315":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><path d=\"M20 26 L50 44 L80 26 L50 36 Z\" fill=\"currentColor\"/></svg>","sidc":"10031000001219000000","ent":"Unmanned Aerial Systems","of":"73","ofn":"Navigation Officer and Enlisted Flight Crews","wf":"Intelligence"},"7599":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><path d=\"M50 34 C40 20 22 20 22 34 C22 48 40 48 50 34 C60 20 78 20 78 34 C78 48 60 48 50 34Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","sidc":"10031000001208000000","ent":"Aviation Fixed Wing","of":"75","ofn":"Pilots and Naval Flight Officers","wf":"Maneuver"},"4402":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"50\" y=\"41\" text-anchor=\"middle\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"20\" fill=\"currentColor\">JAG</text></svg>","sidc":"10031000001608000000","ent":"Judge Advocate General","of":"44","ofn":"Legal Services","wf":"Command and control"},"0370":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><path d=\"M4 4 L96 64 M4 64 L96 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","sidc":"10031000001211000000","ent":"Infantry","of":"03","ofn":"Infantry","wf":"Maneuver"},"1706":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"50\" y=\"42\" text-anchor=\"middle\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"22\" fill=\"currentColor\">C2</text></svg>","sidc":"10031000001100000000","ent":"Command and Control","of":"17","ofn":"Information Maneuver","wf":"Information"},"0505":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"50\" y=\"42\" text-anchor=\"middle\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"22\" fill=\"currentColor\">C2</text></svg>","sidc":"10031000001100000000","ent":"Command and Control","of":"05","ofn":"MAGTF Plans","wf":"Command and control"},"8240":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"50\" y=\"42\" text-anchor=\"middle\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"22\" fill=\"currentColor\">LO</text></svg>","sidc":"10031000001105000000","ent":"Liaison","of":"82","ofn":"Foreign Area Officer","wf":"Information"},"0315":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><path d=\"M4 64 L96 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","sidc":"10031000001213000000","ent":"Reconnaissance/Cavalry/Scout","of":"03","ofn":"Infantry","wf":"Maneuver"},"8040+":{"svg":"<svg viewBox=\"0 0 100 68\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"50\" y=\"42\" text-anchor=\"middle\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"22\" fill=\"currentColor\">C2</text></svg>","sidc":"10031000001100000000","ent":"Command and Control","of":"80","ofn":"Colonel MOSs","wf":"Command and control"}};
+const WFS=['Command and control','Maneuver','Fires','Intelligence','Logistics','Force protection','Information'];
+const symOf=c=>SYM[c]||null;
 const SUIT={G:'♠',I:'♦',S:'♣',A:'♥'};
 const FAM={G:'Ground combat',I:'Intel & information',S:'Sustainment & support',A:'Aviation ground'};
 const SEATS={B:'Broad seats',M:'Moderate seats',L:'Limited seats',V:'Very limited seats',P:'Special pathway'};
@@ -1020,7 +1107,7 @@ function why(r){
 }
 
 /* ---------- CARD RENDER ---------- */
-function pcard(m,rank,extra=''){const red=m.f==='I'||m.f==='A';const st=SUIT[m.f];return `<div class="corner ${red?'red':''}">${rank}<br>${st}</div><div class="code">${m.c}</div><div class="ttl">${esc(m.t)}</div><div class="per">${esc(m.per)}</div>${extra}<div class="corner br ${red?'red':''}">${rank}<br>${st}</div>`}
+function pcard(m,rank,extra=''){const red=m.f==='I'||m.f==='A';const st=SUIT[m.f];const y=symOf(m.c);return `<div class="corner ${red?'red':''}">${rank}<br>${st}</div>${y?`<div class="symw"><div class="sym" title="${esc(y.ent)} (representative)">${y.svg}</div><div class="occ">OF ${y.of}</div></div>`:''}<div class="code">${m.c}</div><div class="ttl">${esc(m.t)}</div><div class="per">${esc(m.per)}</div>${extra}<div class="corner br ${red?'red':''}">${rank}<br>${st}</div>`}
 
 /* ---------- DEAL ---------- */
 function finish(){S.gate=true;save();if(S.unlocked){deal()}else{renderTool();$('#assess').scrollIntoView({behavior:'smooth'})}}
@@ -1052,7 +1139,7 @@ function renderGate(){
   if($('#ghp').value)return;
   err.textContent='';const btn=$('#gbtn');btn.disabled=true;btn.textContent='Sending your code…';S.name=$('#gname').value.trim();save();
   let r=null;try{r=await fetch('/api/send-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,name:S.name})})}catch(x){r=null}
-  if(!r||r.status===404||r.status===405){console.log('[compass] verification service not deployed; unlocking without code');return unlock(em,'no')}
+  if(!r||r.status===404||r.status===405||r.status===503){console.log('[compass] verification service not deployed; unlocking without code');return unlock(em,'no')}
   const d=await r.json().catch(()=>({}));
   if(!r.ok||!d.token){btn.disabled=false;btn.textContent='Email me my code →';err.textContent=d.error||'We couldn’t send the code. Try again in a minute.';return}
   renderCode(em,d.token);
@@ -1132,9 +1219,9 @@ function buildReport(mode){
  <div class="sec"><h2>Your five cards</h2><span>RANKED ACE TO TEN</span></div>
  <div class="hand">${hand.map((r,i)=>`<div class="pc">${pcard(r.m,RK[i],`<div class="pct">${r.pct}%<small>fit</small></div>${tag(r.m)}`)}</div>`).join('')}</div>
  <div class="sec"><h2>Hand at a glance</h2><span>FIT · REALISM · OUTLOOK</span></div>
- <div class="tblw"><table><thead><tr><th>Card</th><th>Field</th><th style="width:30%">Fit</th><th>Realism</th><th>Seats</th><th>Outlook</th></tr></thead><tbody>
- ${hand.map((r,i)=>`<tr><td><b style="font:700 15px 'Barlow Condensed'">${RK[i]}${SUIT[r.m.f]}</b></td><td><b>${r.m.c}</b> ${esc(r.m.t)}<div class="note">${esc(r.m.per)}</div></td><td><div style="display:flex;gap:6px;align-items:center"><div class="fitbar"><i style="width:${r.pct}%"></i></div><b>${r.pct}%</b></div></td><td>${tag(r.m)}</td><td>${SEATS[r.m.s].replace(' seats','')}</td><td>${OUT[r.m.o][0]}</td></tr>`).join('')}
- <tr><td><b style="font:700 15px 'Barlow Condensed'">★</b></td><td><b>${wild.m.c}</b> ${esc(wild.m.t)} <span class="note">wild card</span></td><td><div style="display:flex;gap:6px;align-items:center"><div class="fitbar"><i style="width:${wild.pct}%;background:#C4AB70"></i></div><b>${wild.pct}%</b></div></td><td>${tag(wild.m)}</td><td>${SEATS[wild.m.s].replace(' seats','')}</td><td>${OUT[wild.m.o][0]}</td></tr></tbody></table></div>
+ <div class="tblw"><table><thead><tr><th>Card</th><th>Symbol</th><th>Field</th><th style="width:26%">Fit</th><th>Realism</th><th>Seats</th><th>Outlook</th></tr></thead><tbody>
+ ${hand.map((r,i)=>`<tr><td><b style="font:700 15px 'Barlow Condensed'">${RK[i]}${SUIT[r.m.f]}</b></td><td class="tsym">${symOf(r.m.c).svg}</td><td><b>${r.m.c}</b> ${esc(r.m.t)}<div class="note">OF ${symOf(r.m.c).of} · ${esc(symOf(r.m.c).wf)}</div></td><td><div style="display:flex;gap:6px;align-items:center"><div class="fitbar"><i style="width:${r.pct}%"></i></div><b>${r.pct}%</b></div></td><td>${tag(r.m)}</td><td>${SEATS[r.m.s].replace(' seats','')}</td><td>${OUT[r.m.o][0]}</td></tr>`).join('')}
+ <tr><td><b style="font:700 15px 'Barlow Condensed'">★</b></td><td class="tsym">${symOf(wild.m.c).svg}</td><td><b>${wild.m.c}</b> ${esc(wild.m.t)} <span class="note">wild card</span></td><td><div style="display:flex;gap:6px;align-items:center"><div class="fitbar"><i style="width:${wild.pct}%;background:#C4AB70"></i></div><b>${wild.pct}%</b></div></td><td>${tag(wild.m)}</td><td>${SEATS[wild.m.s].replace(' seats','')}</td><td>${OUT[wild.m.o][0]}</td></tr></tbody></table></div>
  <p class="note" style="margin-top:8px">Fit (0–100) compares your eight-dimension profile with each field's profile. Realism adds your standing and the field's seat count. Neither is an assignment prediction.</p>${foot(1)}</section>`;
  // page 2
  const xs=[...hand,wild];const fmin=Math.min(...xs.map(r=>r.pct))-3,fmax=Math.max(...xs.map(r=>r.pct))+3;
@@ -1154,7 +1241,7 @@ function buildReport(mode){
  ${foot(2)}</section>`;
  // page 3
  const p3=`<section class="pg"><div class="sec" style="margin-top:4px"><h2>Your hand in detail</h2><span>WHY IT FITS · WHAT TO WATCH · 30-YEAR PATH</span></div>
- ${hand.map((r,i)=>{const w=why(r),rl=realism(r.m);return `<div class="card5"><div class="pc">${pcard(r.m,RK[i],`<div class="pct">${r.pct}%</div>`)}</div><div><h3>${r.m.c} · ${esc(r.m.t)} <span>${esc(r.m.per)} · ${SEATS[r.m.s]} · ${OUT[r.m.o][0]}</span></h3>
+ ${hand.map((r,i)=>{const w=why(r),rl=realism(r.m);return `<div class="card5"><div class="pc">${pcard(r.m,RK[i],`<div class="pct">${r.pct}%</div>`)}</div><div><h3><span style="display:inline-flex;align-items:center;gap:8px;font:inherit;color:inherit"><span class="tsym" style="width:34px;display:inline-block">${symOf(r.m.c).svg}</span>${r.m.c} · ${esc(r.m.t)}</span> <span>OF ${symOf(r.m.c).of} · ${esc(symOf(r.m.c).wf)} · ${SEATS[r.m.s]} · ${OUT[r.m.o][0]}</span></h3>
   <p><b>Why it fits:</b> ${esc(w.fit)}${w.ev.length?` <b>Evidence:</b> ${esc(w.ev.join(', '))}.`:''}</p>${w.miss?`<p style="color:#5c686d">${esc(w.miss)}</p>`:''}
   <p><span class="tg ${rl[1]}">${esc(rl[0])}</span> <span class="note">${esc(rl[2])}</span></p>
   <div class="chev">${r.m.path.map((p,k)=>`<div><b>${['Lieutenant','Captain','Major','Lt Col +'][k]}</b>${esc(p)}</div>`).join('')}</div></div></div>`}).join('')}
@@ -1171,7 +1258,9 @@ function buildReport(mode){
   <div class="box soft"><b>What your standing is made of</b><div class="stack"><div style="width:36%;background:#151D21">Leadership 36</div><div style="width:32%;background:#477C80">Acad 32</div><div style="width:32%;background:#C4AB70;color:#151D21">Mil skills 32</div></div><p class="note" style="margin:0">Commonly cited split; confirm this year's weights. Leadership breaks ties.</p></div>
  </div>
  <div class="box" style="margin-top:12px;border-left:5px solid #C4AB70"><b>Your read:</b> ${S.third==='bot'?'From the bottom third, broad-seat fields are your safest high cards. Every point of leadership you add raises every card.':S.third==='top'?'From the top third, most cards are realistic. Spend your effort confirming fit, not chasing scarce seats.':S.third==='mid'?'From the middle third, broad and moderate-seat fields are solid. Limited-seat fields need evidence and a strong finish.':'Once you know your standing, revisit the realism tags. Until then, build evidence for your top three.'}</div>
- <div class="sec" style="margin-top:16px"><h2>Your 30-year track</h2><span>COMPANY GRADE · FIELD GRADE · PME</span></div>
+ <div class="sec" style="margin-top:14px"><h2>Your hand across the warfighting functions</h2><span>WHERE YOUR CARDS FIGHT</span></div>
+ <div class="wfs">${WFS.map(w=>{const cs=[...hand,wild].filter(r=>symOf(r.m.c).wf===w);return `<div class="${cs.length?'on':''}"><b>${w}</b>${cs.map(r=>r.m.c).join(' · ')||'—'}</div>`}).join('')}</div>
+ <div class="sec" style="margin-top:14px"><h2>Your 30-year track</h2><span>COMPANY GRADE · FIELD GRADE · PME</span></div>
  <div class="trkw"><div class="trk">${['2ndLt','1stLt','Capt','Maj','LtCol','Col'].map((g,i)=>`<div class="t" style="background:${i<3?'#C4AB70;color:#151D21':'#477C80'}">${g}</div>`).join('')}
   <div class="p" style="grid-column:1/3;border-color:#C4AB70;background:#f4f1e6"><b>TBS → MOS school</b>${esc(ace.m.sch.split(',')[0])}</div><div class="p" style="border-color:#C4AB70;background:#f4f1e6"><b>EWS</b>Career-level school</div><div class="p" style="border-color:#477C80;background:#e8f0ef"><b>CSC · ILS</b>Intermediate-level school</div><div class="p" style="grid-column:5/7;border-color:#477C80;background:#e8f0ef"><b>War College · TLS</b>Top-level school</div>
   ${ace.m.path.map((p,k)=>`<div class="p" style="grid-column:${[1,3,4,5][k]}/${[3,4,5,7][k]};border-color:#d5dbd2;font-size:8.5px"><b style="color:#7d6a3a">${ace.m.c} · ${['Lt','Capt','Maj','LtCol+'][k]}</b>${esc(p)}</div>`).join('')}</div></div>
@@ -1215,18 +1304,19 @@ function drawRadar(u,m,sel='#radar'){
 }
 
 /* ---------- DECK ---------- */
-let filt='all';
+let filt='all',wff='all';
 function renderDeck(){
- $('#filters').innerHTML=[['all','All 24'],...Object.entries(FAM)].map(([k,v])=>`<button class="chip" data-f="${k}" aria-pressed="${filt===k}">${k==='all'?'':SUIT[k]+' '}${v}</button>`).join('');
- const list=M.filter(m=>filt==='all'||m.f===filt);
+ $('#filters').innerHTML='<div class="frow">'+[['all','All 24'],...Object.entries(FAM)].map(([k,v])=>`<button class="chip" data-f="${k}" aria-pressed="${filt===k}">${k==='all'?'':SUIT[k]+' '}${v}</button>`).join('')+'</div>';
+ $('#filters').innerHTML+='<div class="frow">'+[['all','All functions'],...WFS.map(w=>[w,w])].map(([k,v])=>`<button class="chip" data-wf="${k}" aria-pressed="${wff===k}">${v}</button>`).join('')+'</div>';
+ const list=M.filter(m=>(filt==='all'||m.f===filt)&&(wff==='all'||(symOf(m.c)||{}).wf===wff));
  $('#deckgrid').innerHTML=list.map(m=>`<button class="pc" data-c="${m.c}" aria-label="${esc(m.c+' '+m.t)}">${pcard(m,m.c.slice(0,2),`<span class="tag ${OUT[m.o][1]}">${OUT[m.o][0]}</span>`)}</button>`).join('');
  $('#latergrid').innerHTML=LATER.map(m=>`<button class="pc" data-l="${m.c}" aria-label="${esc(m.c+' '+m.t)}">${pcard(m,'+',`<span class="tag t">Later card</span>`)}</button>`).join('');
 }
-$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filt=b.dataset.f;renderDeck()}});
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filt=b.dataset.f;renderDeck()}const w=e.target.closest('[data-wf]');if(w){wff=w.dataset.wf;renderDeck()}});
 function openMOS(m){
  const d=$('#dlg');
- $('#dlgc').innerHTML=`<div class="mhead"><div class="bigcode">${m.c}</div><div><div style="color:var(--gold);font-size:14px">${SUIT[m.f]} ${FAM[m.f]}</div><h3 id="dlgt" style="color:#fff;margin:0">${esc(m.t)}</h3><div>${esc(m.per)}</div></div><button class="close" aria-label="Close">×</button></div>
- <div class="mbody">${m.p?`<p><span class="tag ${OUT[m.o][1]}">${OUT[m.o][0]}</span> <span class="tag">${SEATS[m.s]}</span></p><p>${esc(m.on)}</p>
+ const y=symOf(m.c);$('#dlgc').innerHTML=`<div class="mhead">${y?`<div class="symlg">${y.svg}</div>`:''}<div class="bigcode">${m.c}</div><div><div style="color:var(--gold);font-size:14px">${SUIT[m.f]} ${FAM[m.f]}</div><h3 id="dlgt" style="color:#fff;margin:0">${esc(m.t)}</h3><div>${esc(m.per)}</div></div><button class="close" aria-label="Close">×</button></div>
+ <div class="mbody">${y?`<p style="display:flex;gap:8px;flex-wrap:wrap"><span class="wfchip">OccFld ${y.of} · ${esc(y.ofn)}</span><span class="wfchip">WF · ${esc(y.wf)}</span></p><p class="note">Representative symbol: ${esc(y.ent)} · 2525 code ${y.sidc} (friendly land unit, no echelon). Pending formal symbology review.</p>`:''}${m.p?`<p><span class="tag ${OUT[m.o][1]}">${OUT[m.o][0]}</span> <span class="tag">${SEATS[m.s]}</span></p><p>${esc(m.on)}</p>
  <div class="two"><div><h4>First two years</h4><p class="small">${esc(m.first)}</p><p class="small"><b>School:</b> ${esc(m.sch)}</p></div><div><h4>Who it fits</h4><p class="small">${esc(m.thr)}</p><p class="small">${esc(m.str)}</p></div></div>
  <h4>Career path</h4><div class="path">${m.path.map((p,k)=>`<div><b>${['Lieutenant','Captain','Major','Lt Col +'][k]}</b>${esc(p)}</div>`).join('')}</div>
  <h4>Field profile</h4><div class="bars">${m.p.map((v,i)=>`<div class="bar"><span>${DIMS[i].n}</span><div class="tr"><i style="width:${v}%"></i>${S.done?`<em style="left:calc(${profile()[i]}% - 2px)"></em>`:''}</div></div>`).join('')}</div>
@@ -1333,9 +1423,18 @@ function renderTracker(){
  $('#tCopy').onclick=async()=>{const ms=milestones(T.mos),m=M.find(x=>x.c===T.mos);const txt=`MY PATHWAY · Draw Your MOS Pathway Tracker\n${m.c} ${m.t} · ${GR[T.grade][1]} · commissioned ${T.year}\n`+GR.slice(0,6).map((g,i)=>`\n${g[1]}:\n`+ms.filter(x=>x.g===i).map(x=>`  [${T.done[x.id]?'x':' '}] ${x.t}`).join('\n')).join('')+'\n\ndrawyourmos.com/#tracker';try{await navigator.clipboard.writeText(txt);toast('Pathway copied')}catch(e){toast('Copy was blocked. Select and copy manually.')}};
  document.addEventListener('click',e=>{const a=e.target.closest('[data-trk]');if(a){T.mos=a.dataset.trk;tsave()}});
 }
+/* ---------- SPECTRUM + GLOSSARY ---------- */
+{const WFD={'Command and control':'Lead, decide, communicate','Maneuver':'Move to gain advantage','Fires':'Lethal and nonlethal effects','Intelligence':'Understand the enemy and environment','Logistics':'Sustain the force','Force protection':'Preserve the force','Information':'Shape perception and behavior'};
+ const WFC={'Command and control':'#477C80','Maneuver':'#C4AB70','Fires':'#9b2f2f','Intelligence':'#52636A','Logistics':'#7d6a3a','Force protection':'#151D21','Information':'#5f8f6a'};
+ $('#spec').innerHTML=WFS.map(w=>`<div class="wfcol" style="--c:${WFC[w]}"><h4>${w}</h4><div class="d">${WFD[w]}</div>${M.filter(m=>symOf(m.c).wf===w).map(m=>`<a class="wfi" href="#deck" data-open="${m.c}">${symOf(m.c).svg}<div><b>${m.c}</b><span>${esc(m.t)} · OF ${symOf(m.c).of}</span></div></a>`).join('')}</div>`).join('');
+ $('#spec').addEventListener('click',e=>{const a=e.target.closest('[data-open]');if(a){e.preventDefault();const m=M.find(x=>x.c===a.dataset.open);if(m)openMOS(m)}});
+ const G=[['OPORD','Operation order','A directive from a commander to subordinates for executing an operation.'],['Concept of operations','CONOPS','A statement of how the commander intends to accomplish the mission, in broad terms.'],["Commander's intent",'Intent','A clear statement of what the force must do and the conditions it must establish.'],['Overlay','Graphic','A transparent sheet or digital layer showing operational graphics at the same scale as the map beneath it.'],['Start point','SP','A clearly defined point on a route where a movement begins.'],['Objective','OBJ','The clearly defined, decisive and attainable goal toward which an operation is directed.'],['Phase line','PL','A line used to control and coordinate operations, often on a recognizable terrain feature.'],['Decision point','DP','A point in space or time where a commander or staff expects to make a key decision.'],['Running estimate','Estimate','A staff section’s continuous assessment of the situation, used to judge whether the operation is going as planned.'],['Rehearsal','Rehearsal','A session in which leaders and units practice expected actions to improve performance during execution.'],['Warfighting functions','WF','The seven groupings of related activities that the Marine Corps integrates to accomplish missions.'],['Military symbol','2525','A graphic representation of units, equipment, installations, activities and control measures, built from a frame, an icon and modifiers.']];
+ $('#gloss').innerHTML=G.map(g=>`<div><i>${esc(g[1])}</i><b>${esc(g[0])}</b><span class="small">${esc(g[2])}</span></div>`).join('');}
+/* mobile menu */
+{const b=$('#menubtn'),mm=$('#mmenu');b.onclick=()=>{const o=mm.classList.toggle('open');b.setAttribute('aria-expanded',o)};mm.addEventListener('click',e=>{if(e.target.closest('a')){mm.classList.remove('open');b.setAttribute('aria-expanded','false')}})}
 /* ---------- VIEW ROUTING ---------- */
-function route(){const t=location.hash==='#tracker';$('#landing').hidden=t;$('#trackerview').hidden=!t;
- if(t){renderTracker();window.scrollTo(0,0)}else if(location.hash.length>1){const el=document.getElementById(location.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView(),0)}}
+function route(){const h=location.hash,t=h==='#tracker',lg=h==='#legal';$('#landing').hidden=t||lg;$('#trackerview').hidden=!t;$('#legalview').hidden=!lg;
+ if(lg){window.scrollTo(0,0)}else if(t){renderTracker();window.scrollTo(0,0)}else if(location.hash.length>1){const el=document.getElementById(location.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView(),0)}}
 window.addEventListener('hashchange',route);
 /* sample report */
 {const pick=[['0402',91,'Strong draw','g'],['0302',88,'Strong draw','g'],['0602',85,'In play','t'],['0203',83,'In play','t'],['7204',81,'In play','t']];const RK=['A','K','Q','J','10'];
@@ -1343,7 +1442,7 @@ window.addEventListener('hashchange',route);
  drawRadar([72,48,74,62,82,70,58,64],M.find(x=>x.c==='0402').p,'#sampleradar');
  $('#minihand').innerHTML=[M[0],M[5],M[14],M[9],M[23]].map((m,i)=>`<div class="pc" style="transform:rotate(${(i-2)*9}deg) translateY(${Math.abs(i-2)*6}px)">${pcard(m,['A','K','Q','J','10'][i])}</div>`).join('');}
 /* sticky CTA hides when the tool or report is on screen */
-{const st=$('#sticky');const vis=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target.id):vis.delete(e.target.id));st.classList.toggle('hide',vis.size>0)},{threshold:.15});['top','assess','hand','final'].forEach(id=>io.observe(document.getElementById(id)))}
+{const st=$('#sticky');const vis=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target.id):vis.delete(e.target.id));st.classList.toggle('hide',vis.size>0)},{threshold:.15});['top','assess','hand','final','sitefoot'].forEach(id=>io.observe(document.getElementById(id)))}
 renderDeck();renderTool();route();
 if(S.unlocked&&S.done&&S.pri.length===3)deal(true);
 }
