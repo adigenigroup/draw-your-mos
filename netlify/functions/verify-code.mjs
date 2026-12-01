@@ -27,7 +27,7 @@ export default async (req) => {
   const key = process.env.RESEND_API_KEY, to = process.env.NOTIFY_EMAIL;
   if (key && to) {
     const L = lead || {};
-    const rows = [['Email', em], ['First name', L['first-name']], ['Stage', L.stage], ['Standing', L.standing], ['Contract', L.contract], ['Top five', L.hand], ['Consent', L.consent]]
+    const rows = [['Email', em], ['First name', L['first-name']], ['Stage', L.stage], ['Standing', L.standing], ['Contract', L.contract], ['Top five', L.hand], ['Report consent', L.consent], ['Marketing opt-in', L.marketing || 'no']]
       .map(([k, v]) => `<tr><td style="padding:4px 10px;color:#4d5a60">${k}</td><td style="padding:4px 10px"><b>${esc(v)}</b></td></tr>`).join('');
     await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -35,7 +35,7 @@ export default async (req) => {
       body: JSON.stringify({
         from: process.env.FROM_EMAIL || 'Draw Your MOS <report@drawyourmos.com>',
         to: to.split(',').map((s) => s.trim()),
-        subject: `New verified Draw Your MOS signup: ${em}`,
+        subject: `New verified Draw Your MOS signup: ${em}${L.marketing === 'yes' ? ' (opted in to updates)' : ''}`,
         html: `<p>A user verified their email and unlocked their Butter Bar Compass report.</p><table>${rows}</table>`,
       }),
     }).catch(() => {});
