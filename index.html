@@ -1007,7 +1007,7 @@ footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover{color:#C4AB
   <p>DrawYourMOS (drawyourmos.com) and the Butter Bar Compass are provided by Adigeni LLC, through its Colonel of Cards brand, as a free educational and professional-development resource. By using the site you agree to these terms. If you don't agree, please don't use it.</p>
   <ul><li><b>Educational use only.</b> Content is general information for reflection and planning. It isn't career, legal, financial or official military advice.</li><li><b>No guarantee.</b> Results, fit scores, realism tags and career paths are estimates. They don't predict or guarantee any assignment, promotion, school seat or outcome.</li><li><b>Your responsibility.</b> Confirm everything with official sources and your chain of command before you act on it.</li><li><b>Provided "as is".</b> The site is provided without warranties of any kind. To the extent the law allows, Adigeni LLC isn't liable for decisions made or losses arising from use of the site.</li><li><b>Content and marks.</b> Site design, text, assessment logic and Colonel of Cards product names belong to Adigeni LLC. Government publications cited here are public works, and third-party marks belong to their owners.</li><li><b>Changes.</b> We may update the site and these terms at any time. The version and date in the footer show the current release.</li></ul>
   <h2>Privacy</h2>
-  <p>Your answers are scored in your browser and are never sent to us. To unlock your report, you give us your email and confirm it with a one-time code. We store your email, optional first name, stage, standing, contract type and top five fields, and we use them to send your report and occasional Colonel of Cards and Adigeni community updates. You can unsubscribe at any time. We don't sell your information. To ask us to delete your data, email info@adigenigroup.com.</p>
+  <p>Your answers are scored in your browser and are never sent to us. To unlock your report, you give us your email and confirm it with a one-time code. We store your email, optional first name, stage, standing, contract type and top five fields, and we use them to send your report. If you tick the optional updates box, we also send occasional Colonel of Cards and Adigeni updates: new decision games, mentoring and career resources. You can unsubscribe at any time. We don't sell your information. To ask us to delete your data, email info@adigenigroup.com.</p>
   <h3 id="analytics">Analytics</h3>
   <p>We use Google Analytics to see how the site is used: pages viewed, how far people get through the Compass, and which buttons and links they click, along with general location, device and how you found us. It uses cookies. We never send your answers, name or email to Google Analytics. We honor Global Privacy Control. <button class="btn sm ghost" id="gaopt" type="button" onclick="dymOptToggle()">Turn off analytics on this device</button></p>
   <script>(function(){var b=document.getElementById('gaopt');if(b&&window.dymAnalyticsOff&&dymAnalyticsOff())b.textContent=navigator.globalPrivacyControl?'Analytics off (Global Privacy Control)':'Turn analytics back on';if(b&&navigator.globalPrivacyControl)b.disabled=true})();</script>
@@ -1052,11 +1052,11 @@ footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover{color:#C4AB
   <nav aria-label="Sitemap: Colonel of Cards"><h4>Colonel of Cards</h4><ul><li><a href="https://colonelofcards.com">First Hand</a></li><li><a href="https://colonelofcards.com">Drone Deck</a></li><li><a href="https://colonelofcards.com">Commission Series</a></li><li><a href="https://milmentor.com">Find a mentor (MilMentor)</a></li></ul></nav>
   <nav aria-label="Sitemap: legal"><h4>Legal</h4><ul><li><a href="#legal">Terms of use</a></li><li><a href="#legal">Privacy</a></li><li><a href="#legal">Analytics settings</a></li><li><a href="#legal">Disclaimers</a></li><li><a href="#legal">Sources</a></li></ul></nav>
  </div></div>
- <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v3.6 · 1 Dec 2026</span></div></div>
+ <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v3.7 · 1 Dec 2026</span></div></div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 <form name="compass-report" data-netlify="true" netlify-honeypot="bot-field" hidden>
- <input name="bot-field"><input name="first-name"><input name="email" type="email"><input name="stage"><input name="standing"><input name="contract"><input name="hand"><input name="consent"><input name="verified">
+ <input name="bot-field"><input name="first-name"><input name="email" type="email"><input name="stage"><input name="standing"><input name="contract"><input name="hand"><input name="consent"><input name="marketing"><input name="verified">
 </form>
 
 <script>
@@ -1275,21 +1275,23 @@ function renderGate(){
   <div><label for="gmail">Email</label><input type="email" id="gmail" autocomplete="email" required inputmode="email"></div>
   <div><label for="gmail2">Confirm email</label><input type="email" id="gmail2" autocomplete="off" required inputmode="email"></div>
   <input class="hp" tabindex="-1" autocomplete="off" id="ghp" aria-hidden="true">
-  <label class="consent"><input type="checkbox" id="gok"><span>Send me my report, and add me to Colonel of Cards and Adigeni community updates: new decision games, mentoring and career resources. Unsubscribe anytime. We never sell your email.</span></label>
+  <label class="consent"><input type="checkbox" id="gok"><span>Email me my report. I agree to the <a href="#legal">terms and privacy policy</a>.</span></label>
+  <label class="consent"><input type="checkbox" id="gmkt"><span><b>Yes, keep me posted</b> on Colonel of Cards tactical decision games: new decks, free scenarios, mentoring and career resources. Optional. Unsubscribe anytime. We never sell your email.</span></label>
   <p class="err" id="gerr" role="alert"></p>
   <button class="btn" type="submit" id="gbtn">Email me my code →</button>
   <button class="btn ghost" type="button" id="gback">Back to my answers</button>
  </form></div>`;
  $('#gback').onclick=()=>{S.gate=false;save();renderTool()};
- const lead=(em,verified)=>{const hand=score(profile()).slice(0,5).map(r=>r.m.c+' '+r.m.t).join(' | ');return{'first-name':$('#gname')?.value.trim()||S.name||'',email:em,stage:S.stage,standing:S.third,contract:S.con,hand,consent:'yes',verified}};
+ const lead=(em,verified)=>{const hand=score(profile()).slice(0,5).map(r=>r.m.c+' '+r.m.t).join(' | ');return{'first-name':$('#gname')?.value.trim()||S.name||'',email:em,stage:S.stage,standing:S.third,contract:S.con,hand,consent:'yes',marketing:S.mkt?'yes':'no',verified}};
  const unlock=async(em,verified)=>{const body=new URLSearchParams({'form-name':'compass-report',...lead(em,verified)});
   try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()})}catch(x){console.log('[compass] form submit failed',x)}
-  trk('generate_lead',{verified:verified,lead_source:'compass_report'});S.unlocked=true;S.email=em;save();deal();renderTool()};
+  trk('generate_lead',{verified:verified,lead_source:'compass_report',marketing_opt_in:S.mkt?'yes':'no'});S.unlocked=true;S.email=em;save();deal();renderTool()};
  $('#gateform').addEventListener('submit',async e=>{
   e.preventDefault();const em=$('#gmail').value.trim().toLowerCase(),em2=$('#gmail2').value.trim().toLowerCase(),err=$('#gerr');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){err.textContent='Enter a valid email address.';$('#gmail').focus();return}
   if(em!==em2){err.textContent='Those two emails don’t match. Check for a typo.';$('#gmail2').focus();return}
-  if(!$('#gok').checked){err.textContent='Tick the box to get your report and updates.';return}
+  if(!$('#gok').checked){err.textContent='Tick the first box so we can email your report.';return}
+  S.mkt=$('#gmkt').checked;
   if($('#ghp').value)return;
   err.textContent='';const btn=$('#gbtn');btn.disabled=true;btn.textContent='Sending your code…';S.name=$('#gname').value.trim();save();
   let r=null;try{r=await fetch('/api/send-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,name:S.name})})}catch(x){r=null}
