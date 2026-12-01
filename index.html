@@ -579,6 +579,38 @@ footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover{color:#C4AB
 .ofread p{margin:0;font-size:13.5px;color:#c9d1d3;line-height:1.4}.ofread p b{color:#8FC3C6;font-weight:600}
 .cnote{text-align:center;font:500 12.5px var(--mono);color:#c9d1d3;margin-top:4px}
 </style>
+<!-- Google Analytics 4 · property "Draw Your MOS" · stream drawyourmos.com
+     Loads only on drawyourmos.com (or any host with ?ga_debug=1, which also turns on DebugView).
+     Skipped when the visitor turned analytics off (#legal) or sends Global Privacy Control.
+     Never send answers, names or emails to GA. Events: see README "Analytics". -->
+<script>
+(function(){
+ var ID='G-T56W5H905L',KEY='dym-ga-optout';
+ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+ var prod=/(^|\.)drawyourmos\.com$/.test(location.hostname),dbg=/[?&]ga_debug=1/.test(location.search),off=false;
+ try{off=localStorage.getItem(KEY)==='1'}catch(e){}
+ if(navigator.globalPrivacyControl)off=true;
+ window.dymAnalyticsOff=function(){return off};
+ window.trk=function(name,params){if(!window.__gaOn)return;try{gtag('event',name,params||{})}catch(e){}};
+ window.dymView=function(v){if(v===window.__dymView)return;window.__dymView=v;var path=v==='home'?'/':'/'+v;
+  trk('page_view',{page_location:location.origin+path+location.search,page_path:path,page_title:v==='home'?document.title:document.title+' · '+v})};
+ window.dymOptToggle=function(){off=!off;try{off?localStorage.setItem(KEY,'1'):localStorage.removeItem(KEY)}catch(e){}
+  if(off)window['ga-disable-'+ID]=true;location.reload()};
+ if(off||!(prod||dbg))return;
+ window.__gaOn=true;gtag('js',new Date());
+ var cfg={send_page_view:false};if(dbg)cfg.debug_mode=true;gtag('config',ID,cfg);
+ var sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(sc);
+ /* site-wide clicks: shop and mentor CTAs, Track my Ace */
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;
+  var sec=(a.closest('section[id],main[id],footer[id],header,nav[aria-label]')||{});var where=sec.id||(sec.getAttribute&&sec.getAttribute('aria-label'))||(sec.tagName||'').toLowerCase();
+  var h=a.getAttribute('href')||'';
+  if(/colonelofcards\.com/.test(h))trk('shop_click',{link_text:a.textContent.trim().slice(0,80),section:where});
+  else if(/milmentor\.com/.test(h))trk('mentor_click',{link_text:a.textContent.trim().slice(0,80),section:where});
+  else if(a.dataset.trk)trk('track_my_ace',{mos_code:a.dataset.trk});
+  else if(h==='#assess')trk('compass_cta_click',{link_text:a.textContent.trim().slice(0,80),section:where});
+ },true);
+})();
+</script>
 </head>
 <body>
 
@@ -976,6 +1008,9 @@ footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover{color:#C4AB
   <ul><li><b>Educational use only.</b> Content is general information for reflection and planning. It isn't career, legal, financial or official military advice.</li><li><b>No guarantee.</b> Results, fit scores, realism tags and career paths are estimates. They don't predict or guarantee any assignment, promotion, school seat or outcome.</li><li><b>Your responsibility.</b> Confirm everything with official sources and your chain of command before you act on it.</li><li><b>Provided "as is".</b> The site is provided without warranties of any kind. To the extent the law allows, Adigeni LLC isn't liable for decisions made or losses arising from use of the site.</li><li><b>Content and marks.</b> Site design, text, assessment logic and Colonel of Cards product names belong to Adigeni LLC. Government publications cited here are public works, and third-party marks belong to their owners.</li><li><b>Changes.</b> We may update the site and these terms at any time. The version and date in the footer show the current release.</li></ul>
   <h2>Privacy</h2>
   <p>Your answers are scored in your browser and are never sent to us. To unlock your report, you give us your email and confirm it with a one-time code. We store your email, optional first name, stage, standing, contract type and top five fields, and we use them to send your report and occasional Colonel of Cards and Adigeni community updates. You can unsubscribe at any time. We don't sell your information. To ask us to delete your data, email info@adigenigroup.com.</p>
+  <h3 id="analytics">Analytics</h3>
+  <p>We use Google Analytics to see how the site is used: pages viewed, how far people get through the Compass, and which buttons and links they click, along with general location, device and how you found us. It uses cookies. We never send your answers, name or email to Google Analytics. We honor Global Privacy Control. <button class="btn sm ghost" id="gaopt" type="button" onclick="dymOptToggle()">Turn off analytics on this device</button></p>
+  <script>(function(){var b=document.getElementById('gaopt');if(b&&window.dymAnalyticsOff&&dymAnalyticsOff())b.textContent=navigator.globalPrivacyControl?'Analytics off (Global Privacy Control)':'Turn analytics back on';if(b&&navigator.globalPrivacyControl)b.disabled=true})();</script>
   <h2>Independent and unofficial</h2>
   <p>DrawYourMOS is not affiliated with, endorsed by, or sponsored by the Department of War or any military service. It isn't official guidance or a validated psychometric instrument. The needs of the service decide assignments. Allocations change every year, and the seat levels shown are qualitative planning estimates, not quotas. Reserve, aviation, law and special accessions differ. Data is current as of 30 November 2026.</p>
   <h2>Symbols and operational terms</h2>
@@ -1015,9 +1050,9 @@ footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover{color:#C4AB
   <nav aria-label="Sitemap: explore"><h4>Explore</h4><ul><li><a href="#assess">Butter Bar Compass</a></li><li><a href="#sample">The report</a></li><li><a href="#explore">Field guide</a></li><li><a href="#deck">The deck</a></li><li><a href="#career">Career map</a></li><li><a href="#tracker">Path tracker</a></li></ul></nav>
   <nav aria-label="Sitemap: understand"><h4>Understand</h4><ul><li><a href="#ops">Ops terms &amp; graphics</a></li><li><a href="#change">Outlook</a></li><li><a href="#compete">Standing &amp; competitiveness</a></li><li><a href="#story">My story</a></li><li><a href="#how">How it works</a></li><li><a href="https://milmentor.com">Find a mentor</a></li></ul></nav>
   <nav aria-label="Sitemap: Colonel of Cards"><h4>Colonel of Cards</h4><ul><li><a href="https://colonelofcards.com">First Hand</a></li><li><a href="https://colonelofcards.com">Drone Deck</a></li><li><a href="https://colonelofcards.com">Commission Series</a></li><li><a href="https://milmentor.com">Find a mentor (MilMentor)</a></li></ul></nav>
-  <nav aria-label="Sitemap: legal"><h4>Legal</h4><ul><li><a href="#legal">Terms of use</a></li><li><a href="#legal">Privacy</a></li><li><a href="#legal">Disclaimers</a></li><li><a href="#legal">Sources</a></li></ul></nav>
+  <nav aria-label="Sitemap: legal"><h4>Legal</h4><ul><li><a href="#legal">Terms of use</a></li><li><a href="#legal">Privacy</a></li><li><a href="#legal">Analytics settings</a></li><li><a href="#legal">Disclaimers</a></li><li><a href="#legal">Sources</a></li></ul></nav>
  </div></div>
- <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v3.5 · 1 Dec 2026</span></div></div>
+ <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v3.6 · 1 Dec 2026</span></div></div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 <form name="compass-report" data-netlify="true" netlify-honeypot="bot-field" hidden>
@@ -1151,6 +1186,7 @@ function renderTool(){
  if(S.gate&&!S.unlocked){renderGate();return}
  if(S.gate&&S.unlocked){$('#tool').innerHTML=`<div style="text-align:center"><div class="kicker">Report unlocked</div><h2>Your hand is below</h2><p style="margin-inline:auto">Want a different read? Retake the Butter Bar Compass anytime.</p><div class="row" style="justify-content:center"><a class="btn" href="#hand">See my hand</a><button class="btn ghost" id="retake2">Retake</button></div></div>`;$('#retake2').onclick=()=>{S.gate=false;S.step=1;save();renderTool()};return}
  const el=$('#tool');const st=STEPS[S.step];let h='';
+ if(window.__dymMax===undefined)window.__dymMax=S.step;else if(S.step>window.__dymMax){window.__dymMax=S.step;trk('compass_step',{step_number:S.step,step_type:st.type,total_steps:TOTAL})}
  if(st.type!=='intro'){h+=`<div class="qmeta"><span>${block(st)}</span><span>${S.step} of ${TOTAL}</span></div><div class="prog"><i style="width:${S.step/TOTAL*100}%"></i></div>`}
  let ok=true;
  switch(st.type){
@@ -1174,8 +1210,8 @@ function renderTool(){
 function autoNext(){save();setTimeout(()=>{if(S.step<TOTAL){S.step++;renderTool()}else renderTool()},180);renderTool()}
 $('#tool').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const st=STEPS[S.step];const d=b.dataset;
- if(b.id==='go'){S.step=Math.max(1,S.step||1);renderTool();return}
- if(b.id==='reset'){S={unlocked:S.unlocked,email:S.email,step:1,stage:'',deg:'',ev:[],con:'none',third:'',best:'',lik:{},pair:{},scen:{},pri:[]};save();renderTool();return}
+ if(b.id==='go'){trk(Object.keys(S.lik).length?'compass_resume':'compass_start');S.step=Math.max(1,S.step||1);renderTool();return}
+ if(b.id==='reset'){trk('compass_restart');S={unlocked:S.unlocked,email:S.email,step:1,stage:'',deg:'',ev:[],con:'none',third:'',best:'',lik:{},pair:{},scen:{},pri:[]};save();renderTool();return}
  if(b.id==='back'){S.step=Math.max(0,S.step-1);save();renderTool();return}
  if(b.id==='next'){if(S.step===TOTAL){finish()}else{S.step++;save();renderTool()}return}
  if(d.stage!==undefined){S.stage=['Pre-OCS','At OCS','Commissioned, before TBS','At TBS'][+d.stage];autoNext()}
@@ -1227,8 +1263,9 @@ function why(r){
 function pcard(m,rank,extra=''){const red=m.f==='I'||m.f==='A';const st=SUIT[m.f];const y=symOf(m.c);return `<div class="corner ${red?'red':''}">${rank}<br>${st}</div>${y?`<div class="symw"><div class="sym" title="${esc(y.ent)} (representative)">${y.svg}</div><div class="occ">OF ${y.of}</div></div>`:''}<div class="code">${m.c}</div><div class="ttl">${esc(m.t)}</div><div class="per">${esc(m.per)}</div>${extra}<div class="corner br ${red?'red':''}">${rank}<br>${st}</div>`}
 
 /* ---------- DEAL ---------- */
-function finish(){S.gate=true;save();if(S.unlocked){deal()}else{renderTool();$('#assess').scrollIntoView({behavior:'smooth'})}}
+function finish(){trk('compass_complete',{already_unlocked:!!S.unlocked});S.gate=true;save();if(S.unlocked){deal()}else{renderTool();$('#assess').scrollIntoView({behavior:'smooth'})}}
 function renderGate(){
+ trk('report_gate_view');
  $('#tool').innerHTML=`<div class="gate"><div class="kicker" style="text-align:center">Your hand is dealt</div>
  <h2 style="text-align:center">Unlock your Butter Bar Compass</h2><p style="text-align:center;margin:-6px auto 10px;font:600 13px var(--mono);color:var(--goldt);letter-spacing:.06em">CAREER PATHWAY REPORT</p>
  <p style="text-align:center;margin-inline:auto">Five cards are face down. Confirm your email with a one-time code to turn them over and get your full report: fit scores, realism reads, career paths and your SPC worksheet. It's free.</p>
@@ -1247,7 +1284,7 @@ function renderGate(){
  const lead=(em,verified)=>{const hand=score(profile()).slice(0,5).map(r=>r.m.c+' '+r.m.t).join(' | ');return{'first-name':$('#gname')?.value.trim()||S.name||'',email:em,stage:S.stage,standing:S.third,contract:S.con,hand,consent:'yes',verified}};
  const unlock=async(em,verified)=>{const body=new URLSearchParams({'form-name':'compass-report',...lead(em,verified)});
   try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()})}catch(x){console.log('[compass] form submit failed',x)}
-  S.unlocked=true;S.email=em;save();deal();renderTool()};
+  trk('generate_lead',{verified:verified,lead_source:'compass_report'});S.unlocked=true;S.email=em;save();deal();renderTool()};
  $('#gateform').addEventListener('submit',async e=>{
   e.preventDefault();const em=$('#gmail').value.trim().toLowerCase(),em2=$('#gmail2').value.trim().toLowerCase(),err=$('#gerr');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){err.textContent='Enter a valid email address.';$('#gmail').focus();return}
@@ -1258,8 +1295,8 @@ function renderGate(){
   let r=null;try{r=await fetch('/api/send-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,name:S.name})})}catch(x){r=null}
   if(!r||r.status===404||r.status===405||r.status===503){console.log('[compass] verification service not deployed; unlocking without code');return unlock(em,'no')}
   const d=await r.json().catch(()=>({}));
-  if(!r.ok||!d.token){btn.disabled=false;btn.textContent='Email me my code →';err.textContent=d.error||'We couldn’t send the code. Try again in a minute.';return}
-  renderCode(em,d.token);
+  if(!r.ok||!d.token){trk('email_code_error',{status:r.status});btn.disabled=false;btn.textContent='Email me my code →';err.textContent=d.error||'We couldn’t send the code. Try again in a minute.';return}
+  trk('email_code_sent');renderCode(em,d.token);
  });
  function renderCode(em,token){
   $('#tool').innerHTML=`<div class="gate"><div class="kicker" style="text-align:center">Check your inbox</div><h2 style="text-align:center">Enter your 6-digit code</h2>
@@ -1270,13 +1307,13 @@ function renderGate(){
   <div class="row" style="justify-content:center"><button class="btn ghost sm" type="button" id="cresend">Resend code</button><button class="btn ghost sm" type="button" id="cchange">Use a different email</button></div></form></div>`;
   $('#gcode').focus();
   $('#cchange').onclick=()=>renderGate();
-  $('#cresend').onclick=async()=>{const r=await fetch('/api/send-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,name:S.name})}).catch(()=>null);const d=r?await r.json().catch(()=>({})):{};if(r&&r.ok&&d.token){token=d.token;toast('New code sent')}else $('#cerr').textContent=d.error||'Couldn’t resend. Try again shortly.'};
+  $('#cresend').onclick=async()=>{const r=await fetch('/api/send-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,name:S.name})}).catch(()=>null);const d=r?await r.json().catch(()=>({})):{};if(r&&r.ok&&d.token){token=d.token;trk('email_code_resend');toast('New code sent')}else $('#cerr').textContent=d.error||'Couldn’t resend. Try again shortly.'};
   $('#codeform').addEventListener('submit',async e=>{e.preventDefault();const code=$('#gcode').value.replace(/\D/g,''),err=$('#cerr');
    if(code.length!==6){err.textContent='Enter the 6 digits from the email.';return}
    const btn=$('#cbtn');btn.disabled=true;btn.textContent='Checking…';
    const r=await fetch('/api/verify-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,code,token,lead:lead(em,'yes')})}).catch(()=>null);
    const d=r?await r.json().catch(()=>({})):{};
-   if(r&&r.ok&&d.ok){unlock(em,'yes')}else{btn.disabled=false;btn.textContent='Verify and turn over my cards →';err.textContent=d.error||'That code didn’t work. Check it, or resend a new one.'}});
+   if(r&&r.ok&&d.ok){unlock(em,'yes')}else{trk('email_code_invalid');btn.disabled=false;btn.textContent='Verify and turn over my cards →';err.textContent=d.error||'That code didn’t work. Check it, or resend a new one.'}});
  }
 }
 function deal(quiet){
@@ -1293,10 +1330,10 @@ function deal(quiet){
  $('#report').innerHTML=`<div class="rtool noprint"><div><div class="kicker">Career pathway report</div><h2 style="margin:0">Your Butter Bar Compass is ready</h2></div><div class="row"><button class="btn" id="print">Download PDF</button><button class="btn ghost" id="copy">Copy my hand</button><a class="btn ghost" href="#tracker" data-trk="${hand[0].m.c}">Track my Ace</a><button class="btn ghost" id="retake">Retake</button></div></div>
  <div class="pr screen" id="prscreen">${buildReport('screen')}</div>
  <p class="note" style="margin-top:14px">Edit the worksheet on the last page, then download the PDF to bring it to your SPC.</p>`;
- if(!quiet)sec.scrollIntoView({behavior:'smooth'});
- $('#print').onclick=()=>{buildPrint();try{window.print()}catch(e){}toast('If nothing opened, use Copy. Printing works on the live site.')};
- $('#retake').onclick=()=>{S.gate=false;S.step=1;save();renderTool();$('#assess').scrollIntoView({behavior:'smooth'})};
- $('#copy').onclick=async()=>{const txt=`BUTTER BAR COMPASS · Career Pathway Report · drawyourmos.com\n`+hand.map((r,i)=>`${RK[i]}: ${r.m.c} ${r.m.t} (${r.pct}% match, ${realism(r.m)[0]})`).join('\n')+`\nWild card: ${wild.m.c} ${wild.m.t}\nDiscards: ${discards.map(r=>r.m.c+' '+r.m.t).join(', ')}`;try{await navigator.clipboard.writeText(txt);toast('Hand copied')}catch(e){toast('Copy was blocked. Select the text and copy it manually.')}};
+ if(!quiet){trk('report_view');sec.scrollIntoView({behavior:'smooth'})}
+ $('#print').onclick=()=>{trk('report_download');buildPrint();try{window.print()}catch(e){}toast('If nothing opened, use Copy. Printing works on the live site.')};
+ $('#retake').onclick=()=>{trk('compass_retake');S.gate=false;S.step=1;save();renderTool();$('#assess').scrollIntoView({behavior:'smooth'})};
+ $('#copy').onclick=async()=>{trk('report_copy');const txt=`BUTTER BAR COMPASS · Career Pathway Report · drawyourmos.com\n`+hand.map((r,i)=>`${RK[i]}: ${r.m.c} ${r.m.t} (${r.pct}% match, ${realism(r.m)[0]})`).join('\n')+`\nWild card: ${wild.m.c} ${wild.m.t}\nDiscards: ${discards.map(r=>r.m.c+' '+r.m.t).join(', ')}`;try{await navigator.clipboard.writeText(txt);toast('Hand copied')}catch(e){toast('Copy was blocked. Select the text and copy it manually.')}};
 }
 
 /* ---------- PRINT REPORT ---------- */
@@ -1429,9 +1466,9 @@ function renderDeck(){
  $('#deckgrid').innerHTML=list.map(m=>`<button class="pc" data-c="${m.c}" aria-label="${esc(m.c+' '+m.t)}">${pcard(m,m.c.slice(0,2),`<span class="tag ${OUT[m.o][1]}">${OUT[m.o][0]}</span>`)}</button>`).join('');
  $('#latergrid').innerHTML=LATER.map(m=>`<button class="pc" data-l="${m.c}" aria-label="${esc(m.c+' '+m.t)}">${pcard(m,'+',`<span class="tag t">Later card</span>`)}</button>`).join('');
 }
-$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filt=b.dataset.f;renderDeck()}const w=e.target.closest('[data-wf]');if(w){wff=w.dataset.wf;renderDeck()}});
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filt=b.dataset.f;trk('deck_filter',{filter_type:'field',filter_value:b.textContent.trim()});renderDeck()}const w=e.target.closest('[data-wf]');if(w){wff=w.dataset.wf;trk('deck_filter',{filter_type:'function',filter_value:wff});renderDeck()}});
 function openMOS(m){
- const d=$('#dlg');
+ trk('mos_view',{mos_code:m.c,mos_title:m.t});const d=$('#dlg');
  const y=symOf(m.c);$('#dlgc').innerHTML=`<div class="mhead">${y?`<div class="symlg">${y.svg}</div>`:''}<div class="bigcode">${m.c}</div><div><div style="color:var(--gold);font-size:14px">${SUIT[m.f]} ${FAM[m.f]}</div><h3 id="dlgt" style="color:#fff;margin:0">${esc(m.t)}</h3><div>${esc(m.per)}</div></div><button class="close" aria-label="Close">×</button></div>
  <div class="mbody">${y?`<p style="display:flex;gap:8px;flex-wrap:wrap"><span class="wfchip">OccFld ${y.of} · ${esc(y.ofn)}</span><span class="wfchip">WF · ${esc(y.wf)}</span></p><p class="note">Representative symbol: ${esc(y.ent)} · 2525 code ${y.sidc} (friendly land unit, no echelon). Pending formal symbology review.</p>`:''}${m.p?`<p><span class="tag ${OUT[m.o][1]}">${OUT[m.o][0]}</span> <span class="tag">${SEATS[m.s]}</span></p><p>${esc(m.on)}</p>
  <div class="two"><div><h4>First two years</h4><p class="small">${esc(m.first)}</p><p class="small"><b>School:</b> ${esc(m.sch)}</p></div><div><h4>Who it fits</h4><p class="small">${esc(m.thr)}</p><p class="small">${esc(m.str)}</p></div></div>
@@ -1480,7 +1517,7 @@ function calc(){const L=+$('#sL').value,A=+$('#sA').value,Mi=+$('#sM').value;$('
  $('#comp').textContent=(.36*L+.32*A+.32*Mi).toFixed(1);
  const rk=Math.max(1,+$('#rk').value||1),sz=Math.max(3,+$('#sz').value||3);const p=Math.min(rk,sz)/sz;const t=p<=1/3?0:p<=2/3?1:2;
  [...$('#thirds').children].forEach((d,i)=>d.classList.toggle('on',i===t))}
-['sL','sA','sM','rk','sz'].forEach(id=>$('#'+id).addEventListener('input',calc));calc();
+['sL','sA','sM','rk','sz'].forEach(id=>$('#'+id).addEventListener('input',calc));{let u=0;['sL','sA','sM','rk','sz'].forEach(id=>$('#'+id).addEventListener('input',()=>{if(!u){u=1;trk('standing_calc_use')}}))}calc();
 
 S.step=Math.min(Math.max(0,S.step|0),TOTAL);
 /* ---------- PATHWAY TRACKER ---------- */
@@ -1531,13 +1568,13 @@ function renderTracker(){
 }
 {$('#tMos').innerHTML=Object.entries(FAM).map(([k,v])=>`<optgroup label="${SUIT[k]} ${v}">${M.filter(m=>m.f===k).map(m=>`<option value="${m.c}">${m.c} ${esc(m.t)}</option>`).join('')}</optgroup>`).join('');
  $('#tGrade').innerHTML=GR.slice(0,6).map((g,i)=>`<option value="${i}">${g[1]}</option>`).join('');
- $('#tMos').onchange=e=>{T.mos=e.target.value;tsave();renderTracker()};
- $('#tGrade').onchange=e=>{T.grade=+e.target.value;tsave();renderTracker()};
+ $('#tMos').onchange=e=>{T.mos=e.target.value;trk('tracker_mos_change',{mos_code:T.mos});tsave();renderTracker()};
+ $('#tGrade').onchange=e=>{T.grade=+e.target.value;trk('tracker_grade_change',{grade:GR[T.grade][0]});tsave();renderTracker()};
  $('#tYear').oninput=e=>{const v=+e.target.value;if(v>1979&&v<2036){T.year=v;tsave();renderTracker()}};
- $('#tLists').addEventListener('change',e=>{const id=e.target.dataset.mid;if(!id)return;if(e.target.checked)T.done[id]=1;else delete T.done[id];tsave();renderTracker()});
- $('#tFill').onclick=()=>{milestones(T.mos).forEach(x=>{if(x.g<T.grade)T.done[x.id]=1});tsave();renderTracker();toast('Earlier grades marked done')};
- $('#tClear').onclick=()=>{milestones(T.mos).forEach(x=>delete T.done[x.id]);tsave();renderTracker();toast('Checklist cleared')};
- $('#tCopy').onclick=async()=>{const ms=milestones(T.mos),m=M.find(x=>x.c===T.mos);const txt=`MY PATHWAY · Draw Your MOS Pathway Tracker\n${m.c} ${m.t} · ${GR[T.grade][1]} · commissioned ${T.year}\n`+GR.slice(0,6).map((g,i)=>`\n${g[1]}:\n`+ms.filter(x=>x.g===i).map(x=>`  [${T.done[x.id]?'x':' '}] ${x.t}`).join('\n')).join('')+'\n\ndrawyourmos.com/#tracker';try{await navigator.clipboard.writeText(txt);toast('Pathway copied')}catch(e){toast('Copy was blocked. Select and copy manually.')}};
+ $('#tLists').addEventListener('change',e=>{const id=e.target.dataset.mid;if(!id)return;if(e.target.checked)T.done[id]=1;else delete T.done[id];trk('tracker_milestone',{checked:e.target.checked,mos_code:T.mos});tsave();renderTracker()});
+ $('#tFill').onclick=()=>{trk('tracker_fill');milestones(T.mos).forEach(x=>{if(x.g<T.grade)T.done[x.id]=1});tsave();renderTracker();toast('Earlier grades marked done')};
+ $('#tClear').onclick=()=>{trk('tracker_clear');milestones(T.mos).forEach(x=>delete T.done[x.id]);tsave();renderTracker();toast('Checklist cleared')};
+ $('#tCopy').onclick=async()=>{trk('tracker_copy');const ms=milestones(T.mos),m=M.find(x=>x.c===T.mos);const txt=`MY PATHWAY · Draw Your MOS Pathway Tracker\n${m.c} ${m.t} · ${GR[T.grade][1]} · commissioned ${T.year}\n`+GR.slice(0,6).map((g,i)=>`\n${g[1]}:\n`+ms.filter(x=>x.g===i).map(x=>`  [${T.done[x.id]?'x':' '}] ${x.t}`).join('\n')).join('')+'\n\ndrawyourmos.com/#tracker';try{await navigator.clipboard.writeText(txt);toast('Pathway copied')}catch(e){toast('Copy was blocked. Select and copy manually.')}};
  document.addEventListener('click',e=>{const a=e.target.closest('[data-trk]');if(a){T.mos=a.dataset.trk;tsave()}});
 }
 /* ---------- SPECTRUM + GLOSSARY ---------- */
@@ -1551,7 +1588,7 @@ function renderTracker(){
 {const b=$('#menubtn'),mm=$('#mmenu');b.onclick=()=>{const o=mm.classList.toggle('open');b.setAttribute('aria-expanded',o)};mm.addEventListener('click',e=>{if(e.target.closest('a')){mm.classList.remove('open');b.setAttribute('aria-expanded','false')}})}
 /* ---------- VIEW ROUTING ---------- */
 const XV=['explore','deck','career','ops','change','compete','story','train'];
-function route(){const h=location.hash.slice(1),t=h==='tracker',lg=h==='legal',x=XV.includes(h);$('#landing').hidden=t||lg||x;$('#trackerview').hidden=!t;$('#legalview').hidden=!lg;$('#explore').hidden=!x;
+function route(){const h=location.hash.slice(1),t=h==='tracker',lg=h==='legal',x=XV.includes(h);dymView(t||lg||x?h:'home');$('#landing').hidden=t||lg||x;$('#trackerview').hidden=!t;$('#legalview').hidden=!lg;$('#explore').hidden=!x;
  if(lg||h==='explore'){window.scrollTo(0,0)}else if(t){renderTracker();window.scrollTo(0,0)}else if(h){const el=document.getElementById(h);if(el)setTimeout(()=>el.scrollIntoView(),0)}}
 window.addEventListener('hashchange',route);
 /* sample report */
@@ -1584,7 +1621,7 @@ if(S.unlocked&&S.done&&S.pri.length===3)deal(true);
  const hero=document.getElementById('top');
  hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;hover=true;const r=svg.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;const a=Math.atan2(e.clientX-cx,cy-e.clientY)*180/Math.PI;go(cur+norm(a-cur));idx=hit(a)});
  hero.addEventListener('pointerleave',()=>{hover=false});
- ring.addEventListener('click',e=>{const b=e.target.closest('.ofn');if(b){to(+b.dataset.i);pause=Date.now()+9000}});
+ ring.addEventListener('click',e=>{const b=e.target.closest('.ofn');if(b){to(+b.dataset.i);pause=Date.now()+9000;trk('compass_field_click',{occfld:F[+b.dataset.i].of})}});
   if(!matchMedia('(hover:hover)').matches)document.getElementById('cnote').textContent='Tap a field on the compass to see its unit symbol and warfighting function.';
 })();
 }

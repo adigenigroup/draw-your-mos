@@ -15,3 +15,32 @@ Source for **drawyourmos.com**: the free Butter Bar Compass officer career-fit a
 3. Merge to `main` and it goes live.
 
 Data in the page (MOS profiles, timeline, sources) is dated "current as of" in the footer. Update that line when data changes.
+
+## Analytics (v3.6+)
+
+Google Analytics 4, property **Draw Your MOS** (account NAVGT Analytics), web stream `drawyourmos.com`, Measurement ID `G-T56W5H905L`. The tag is the first script in `<head>`.
+
+- Loads only on `drawyourmos.com`. On a deploy preview or localhost, add `?ga_debug=1` to the URL to load it in DebugView mode.
+- Off when the visitor turns it off (Privacy section on `#legal`, saved as `dym-ga-optout`) or sends Global Privacy Control.
+- Hash views (`#tracker`, `#legal`, `#deck`, etc.) are sent as virtual page views (`/tracker`, `/deck`...). Enhanced measurement's history-based page views are turned off in GA so they don't double count.
+- Never send answers, names or emails to GA. Add events with `trk('event_name',{...})`.
+
+| Event | When |
+|---|---|
+| `compass_start` / `compass_resume` / `compass_restart` | Start, resume or start over the Compass |
+| `compass_step` | Each new step reached (`step_number`, `step_type`, `total_steps`): the drop-off funnel |
+| `compass_complete` | "Deal my hand" |
+| `report_gate_view` | Email gate shown |
+| `email_code_sent` / `email_code_resend` / `email_code_invalid` / `email_code_error` | Verification flow |
+| `generate_lead` | Report unlocked, email captured (`verified`) **key event** |
+| `report_view` / `report_download` / `report_copy` / `compass_retake` | Report actions |
+| `mos_view` | MOS card opened (`mos_code`, `mos_title`) |
+| `deck_filter` | Deck filter chip |
+| `compass_field_click` | Hero compass field clicked |
+| `standing_calc_use` | Standing calculator first used |
+| `track_my_ace`, `tracker_mos_change`, `tracker_grade_change`, `tracker_milestone`, `tracker_fill`, `tracker_clear`, `tracker_copy` | Pathway Tracker |
+| `shop_click` | Any colonelofcards.com link (`section`, `link_text`) **key event** |
+| `mentor_click` | Any milmentor.com link **key event** |
+| `compass_cta_click` | Any "Take the Compass" link |
+
+Enhanced measurement also records scrolls, outbound clicks, file downloads and form interactions automatically.
