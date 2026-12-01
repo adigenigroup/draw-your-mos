@@ -12,7 +12,8 @@ export default async (req) => {
   const em = String(email || '').trim().toLowerCase();
   if (!EMAIL_RE.test(em) || em.length > 254) return json({ error: 'Enter a valid email address.' }, 400);
 
-  const secret = process.env.CODE_SECRET;
+  // CODE_SECRET is optional: without it, a signing key is derived from RESEND_API_KEY.
+  const secret = process.env.CODE_SECRET || (process.env.RESEND_API_KEY && crypto.createHash('sha256').update('dym-code|' + process.env.RESEND_API_KEY).digest('hex'));
   const key = process.env.RESEND_API_KEY;
   const from = process.env.FROM_EMAIL || 'Draw Your MOS <report@drawyourmos.com>';
   if (!secret || !key) return json({ error: 'Email confirmation is not configured yet.' }, 503);

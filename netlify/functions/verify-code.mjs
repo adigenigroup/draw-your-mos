@@ -13,7 +13,8 @@ export default async (req) => {
   const c = String(code || '').replace(/\D/g, '');
   const [expStr, sig] = String(token || '').split('.');
   const exp = Number(expStr);
-  const secret = process.env.CODE_SECRET;
+  // CODE_SECRET is optional: without it, a signing key is derived from RESEND_API_KEY.
+  const secret = process.env.CODE_SECRET || (process.env.RESEND_API_KEY && crypto.createHash('sha256').update('dym-code|' + process.env.RESEND_API_KEY).digest('hex'));
   if (!secret) return json({ error: 'Email confirmation is not configured yet.' }, 503);
   if (!em || c.length !== 6 || !exp || !sig) return json({ error: 'Enter the 6 digits from the email.' }, 400);
   if (Date.now() > exp) return json({ error: 'That code has expired. Send a new one.' }, 400);
