@@ -16,7 +16,7 @@ If the functions are missing (for example, a drag-and-drop deploy), the site sti
 3. In Resend, create an **API key** with sending access.
 4. In **Netlify → Site configuration → Environment variables**, add:
    - `RESEND_API_KEY`: the key from step 3
-   - `CODE_SECRET`: any long random string (32+ characters). Keep it private.
+   - `CODE_SECRET` (optional): any long random string. If left out, the functions derive one from `RESEND_API_KEY`.
    - `FROM_EMAIL`: `Draw Your MOS <report@drawyourmos.com>`
    - `NOTIFY_EMAIL`: `info@adigenigroup.com` (comma-separate to add more people)
 5. **Deploy with functions.** Drag-and-drop (Netlify Drop) does **not** run functions. Use one of these:
