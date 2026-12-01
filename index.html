@@ -572,7 +572,7 @@ footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover{color:#C4AB
 .ofn .sy{display:none;width:92%}.ofn .sy svg{width:100%;height:auto;display:block}
 .ofn.on{background:transparent;color:#C4AB70;border-color:transparent;transform:translate(-50%,-50%) scale(1.32);z-index:3;filter:drop-shadow(0 0 6px #C4AB7066)}
 .ofn.on b{display:none}.ofn.on .sy{display:block}
-.ofread{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;align-items:center;max-width:460px;margin:14px auto 0;padding:4px 0;min-height:96px}
+.ofread{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;align-items:start;align-content:start;overflow:hidden;box-sizing:border-box;max-width:460px;margin:14px auto 0;padding:4px 0;min-height:96px}
 .ofread .bs{color:#C4AB70}.ofread .bs svg{width:100%;height:auto;display:block}
 .ofread .k{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#C4AB70}
 .ofread h4{color:#fff;font-size:24px;margin:2px 0 4px}
@@ -1612,14 +1612,16 @@ if(S.unlocked&&S.done&&S.pri.length===3)deal(true);
  const nodes=[...ring.children];
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=0,tgt=0,vel=0,raf=0,act=-1,hover=false,idx=0,pause=0;
  const norm=a=>((a%360)+540)%360-180;
- function show(i){if(i===act)return;act=i;nodes.forEach((b,k)=>b.classList.toggle('on',k===i));const f=F[i];
-  rd.innerHTML=`<div class="bs">${f.svg}</div><div><div class="k">OccFld ${f.of} · ${esc(f.wf)}</div><h4>${esc(f.ofn)}</h4><p><b>${esc(WFT[f.wf]||'')}.</b> Officer entry: ${f.ms.map(m=>m.c+' '+esc(m.t.replace(/^Intelligence · /,''))).join(', ')}</p></div>`}
+ const tpl=i=>{const f=F[i];return `<div class="bs">${f.svg}</div><div><div class="k">OccFld ${f.of} · ${esc(f.wf)}</div><h4>${esc(f.ofn)}</h4><p><b>${esc(WFT[f.wf]||'')}.</b> Officer entry: ${f.ms.map(m=>m.c+' '+esc(m.t.replace(/^Intelligence · /,''))).join(', ')}</p></div>`};
+ /* Fixed-height readout: size it to the tallest field so the hero never jumps as the needle moves */
+ function lock(){rd.style.height='auto';let h=0;const keep=rd.innerHTML;F.forEach((f,i)=>{rd.innerHTML=tpl(i);h=Math.max(h,rd.offsetHeight)});rd.innerHTML=keep;rd.style.height=h+'px'}
+ function show(i){if(i===act)return;act=i;nodes.forEach((b,k)=>b.classList.toggle('on',k===i));rd.innerHTML=tpl(i)}
  function hit(a){return ((Math.round((((a%360)+360)%360)/step))%n)}
  function tick(){const d=norm(tgt-cur);vel=vel*0.8+d*0.07;cur+=vel;nd.setAttribute('transform',`rotate(${cur.toFixed(2)} 230 230)`);show(hit(cur));
   if(Math.abs(d)>0.05||Math.abs(vel)>0.05){raf=requestAnimationFrame(tick)}else raf=0}
  function go(a){tgt=a;if(rm){cur=a;nd.setAttribute('transform',`rotate(${a} 230 230)`);show(hit(a));return}if(!raf)raf=requestAnimationFrame(tick)}
  function to(i){idx=i;go(cur+norm(i*step-cur))}
- show(0);
+ show(0);lock();let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(lock,150)});if(document.fonts)document.fonts.ready.then(lock);
  const hero=document.getElementById('top');
  hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;hover=true;const r=svg.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;const a=Math.atan2(e.clientX-cx,cy-e.clientY)*180/Math.PI;go(cur+norm(a-cur));idx=hit(a)});
  hero.addEventListener('pointerleave',()=>{hover=false});
