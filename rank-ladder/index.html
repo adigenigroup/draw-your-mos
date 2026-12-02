@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="version" content="4.0">
+<link rel="canonical" href="https://drawyourmos.com/rank-ladder/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rank Ladder MOS Explorer | Draw Your MOS</title>
+<meta name="description" content="Pick your officer contract and a rank to see every Marine officer MOS open at that grade, and how officers get there.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23151D21'/%3E%3Crect x='10' y='5' width='20' height='30' rx='3.5' fill='none' stroke='%23C4AB70' stroke-width='2.4'/%3E%3Crect x='14' y='17' width='12' height='6' rx='1' fill='%23C4AB70'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-to-work: a career reference a lieutenant actually uses
+   IDEA a promotion ladder laid over a 1:50,000 map sheet; each MOS is a playing card dealt at the rank you can draw it
+   PICTURE the rank rail: seven large insignia on a gridded map band, the selected grade lit gold, counts on each
+   COLOUR Colonel of Cards, same tokens as drawyourmos.com: paper #EDF0E9, navy #151D21, gold #C4AB70, teal #477C80
+   TYPE Barlow Condensed display + Inter text (matches the main site)
+   LAYOUT title + contract toggle; full-width rank rail; card table below with a pathway panel (sticky right on laptop, bottom sheet on phone) */
+:root{color-scheme:light dark;--bg:light-dark(#EDF0E9,#0f1518);--ink:light-dark(#151D21,#ECE7DC);--soft:light-dark(#4d5a60,#a9b3b6);--card:light-dark(#f8faf6,#172026);--line:light-dark(#cdd4ca,#2c3a40);--gold:#C4AB70;--goldd:light-dark(#6f5d2f,#C4AB70);--teal:light-dark(#3c6265,#8db8bb);--navy:#151D21;--p-ground:light-dark(#33444C,#8FA7B1);--p-air:light-dark(#C0503A,#E07A63);--p-law:light-dark(#2F6B4A,#5FAE82);--p-res:light-dark(#2F5FC8,#7C9CF0);--p-any:light-dark(#9C7A3C,#C4AB70);--grid:light-dark(rgba(71,124,128,.14),rgba(196,171,112,.10))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(32px,4.6vw,48px);text-wrap:balance}
+h2{font-size:24px}
+h3{font-size:20px}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.back{display:inline-block;margin:0 0 10px;font-weight:700;color:var(--teal);text-decoration:none;min-height:24px}.back:hover{text-decoration:underline}
+.lede{margin:8px 0 0;max-width:62ch;color:var(--soft)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:600 16px Inter,system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.seglab{font-size:14px;color:var(--soft);margin:0 0 6px}
+.rail{background-color:var(--navy);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px}
+.rail .wrap{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;position:relative}
+.rail .wrap::before{content:"";position:absolute;left:4%;right:4%;top:58px;height:2px;background:rgba(196,171,112,.45)}
+.rk{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 12px;border-radius:14px;border:1.5px solid transparent;background:none;color:#ECE7DC;cursor:pointer;font:inherit}
+.rk .ins{display:grid;place-items:center;width:clamp(60px,10vw,120px);height:clamp(48px,7vw,84px)}
+.rk .ins svg{width:clamp(48px,7vw,84px);height:clamp(48px,7vw,84px);filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.rk .ins img{display:block;height:clamp(44px,6.4vw,78px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.rk .ins img.o6{height:auto;width:clamp(60px,10vw,120px)}
+.rk b{font:700 clamp(16px,2vw,22px) "Barlow Condensed",Inter,sans-serif}
+.rk small{font-size:13px;color:#a9b3b6;white-space:nowrap}
+.rk .n{position:absolute;top:6px;right:8px;font:700 13px Inter,system-ui,sans-serif;background:#22323a;color:#ECE7DC;border-radius:999px;padding:1px 8px}
+.rk[aria-pressed=true]{background:rgba(196,171,112,.16);border-color:var(--gold)}
+.rk[aria-pressed=true] .n{background:var(--gold);color:var(--navy)}
+.rk:focus-visible,.seg button:focus-visible,.cd:focus-visible,.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
+.now{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-bottom:12px}
+.now p{margin:0;color:var(--soft)}
+.grp{margin:22px 0 8px;display:flex;gap:10px;align-items:baseline}
+.grp span{color:var(--soft);font-size:14px}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.cd{position:relative;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 12px 14px;min-height:132px;cursor:pointer;display:flex;flex-direction:column;gap:4px;box-shadow:0 2px 0 var(--line)}
+.cd .c{font:700 26px "Barlow Condensed",Inter,sans-serif;color:var(--goldd);line-height:1}
+.cd .t{font-weight:700;line-height:1.25}
+.cd .h{font-size:14px;color:var(--soft);line-height:1.35;margin-top:auto}
+.cd .suit{position:absolute;top:10px;right:12px;font-size:18px;color:var(--teal)}
+.cd.flag::after{content:"Confirm";position:absolute;bottom:10px;right:10px;font-size:13px;font-weight:700;color:#9b2f2f}
+.cd[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.cd.contract{background:var(--navy);color:#EDF0E9;border-color:var(--navy)}
+.cd.contract .h{color:#c3ccce}
+.cd.contract .c{color:var(--gold)}
+.empty{color:var(--soft);font-style:italic}
+.pan{position:sticky;top:16px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px}
+.pan .c{font:700 44px "Barlow Condensed",Inter,sans-serif;color:var(--goldd);line-height:1}
+.pan p{margin:8px 0}
+.kind{display:inline-block;font-size:13px;font-weight:700;color:var(--teal);margin-top:2px}
+.lad{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:14px 0 4px}
+.lad div{height:30px;border-radius:6px;background:var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--soft)}
+.lad div.here{outline:2px solid var(--ink);outline-offset:1px}
+.steps{margin:10px 0;padding-left:0;list-style:none}
+.steps li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.steps b{font:700 15px "Barlow Condensed",Inter,sans-serif;color:var(--teal);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.chip{font:600 14px Inter,system-ui,sans-serif;min-height:36px;padding:4px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.src{font-size:14px;color:var(--soft)}
+.src a{color:var(--teal)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin-top:14px}
+.oso{background:var(--gold);color:var(--navy)}
+.oso .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.oso h2{font-size:clamp(26px,3vw,34px)}
+.oso p{margin:6px 0 0;max-width:60ch}
+.oso .btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--navy)}
+.btn.p{background:var(--navy);color:#EDF0E9}
+.btn.s{color:var(--navy)}
+.btn:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.ask{font-size:14px;color:var(--soft);margin:8px 0 0}
+.ask a{color:var(--teal);font-weight:700}
+.seg button[aria-pressed=true]{background:var(--pc);color:#fff;border-color:var(--pc)}
+.cd{border-top:6px solid var(--pc)}
+.cd .suit{color:var(--pc)}
+.cd.contract{border-top-color:var(--pc)}
+.rk .th{height:6px;width:70%;border-radius:3px;background:transparent}
+.rk .th.on{background:var(--pc)}
+.pan{border-top:6px solid var(--pc)}
+.pan .kind{color:var(--pc)}
+.lad div.on{background:var(--pc);color:#fff}
+.lg i{font-style:normal;display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.rail{--p-ground:#8FA7B1;--p-air:#E07A63;--p-law:#5FAE82;--p-res:#7C9CF0;--p-any:#C4AB70}
+.pc-ground{--pc:var(--p-ground)}.pc-air{--pc:var(--p-air)}.pc-law{--pc:var(--p-law)}.pc-reserve{--pc:var(--p-res)}.pc-any{--pc:var(--p-any)}
+footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.pan{position:static}}
+@media(max-width:600px){.rail .wrap{grid-template-columns:repeat(7,minmax(64px,1fr));overflow-x:auto;scroll-snap-type:x mandatory}.rk{scroll-snap-align:start}.rail .wrap::before{display:none}.deck{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+@media(prefers-reduced-motion:no-preference){.cd{transition:transform .18s,box-shadow .18s}.cd:hover{transform:translateY(-3px) rotate(-.4deg)}}
+</style>
+<script>
+/* GA4, same rules as index.html: drawyourmos.com only (or ?ga_debug=1), off with dym-ga-optout or Global Privacy Control. No personal data. */
+(function(){var ID='G-T56W5H905L',KEY='dym-ga-optout';window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+var prod=/(^|\.)drawyourmos\.com$/.test(location.hostname),dbg=/[?&]ga_debug=1/.test(location.search),off=false;
+try{off=localStorage.getItem(KEY)==='1'}catch(e){}if(navigator.globalPrivacyControl)off=true;
+window.trk=function(n,p){if(!window.__gaOn)return;try{gtag('event',n,p||{})}catch(e){}};
+if(off||!(prod||dbg))return;window.__gaOn=true;gtag('js',new Date());var cfg={};if(dbg)cfg.debug_mode=true;gtag('config',ID,cfg);
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);})();
+</script>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div>
+    <a class="back" href="/">&larr; Draw Your MOS</a>
+    <h1>Which MOSs open at each rank</h1>
+    <p class="lede">Pick your contract, then tap a rank. You'll see every MOS an officer can receive at that grade and how officers get there. FAO, RAO and advisor tracks are included.</p>
+  </div>
+  <div>
+    <p class="seglab" id="trackLab">Contract signed before OCS</p>
+    <div class="seg" id="track" role="group" aria-labelledby="trackLab"></div>
+    <p class="ask">Not sure which contract fits? <a href="#oso">Ask an Officer Selection Officer</a></p>
+  </div>
+</div></header>
+
+<nav class="band rail" aria-label="Rank ladder"><div class="wrap" id="rail"></div></nav>
+
+<main class="band"><div class="wrap main">
+  <section aria-live="polite">
+    <div class="now"><h2 id="nowT"></h2><p id="nowP"></p></div>
+    <div id="deck"></div>
+    <div class="lg"><span><i style="background:var(--p-ground)"></i>Ground pathway</span><span><i style="background:var(--p-air)"></i>Air</span><span><i style="background:var(--p-law)"></i>Law</span><span><i style="background:var(--p-res)"></i>Reserve</span><span><i style="background:var(--p-any)"></i>Any field</span><span>Suits: &#9824; ground combat, &#9830; intel and information, &#9827; sustainment, &#9829; aviation</span></div>
+  </section>
+  <aside class="pan" id="pan" aria-live="polite"></aside>
+</div></main>
+
+<section class="band oso" id="oso" aria-labelledby="osoT"><div class="wrap">
+  <div>
+    <h2 id="osoT">Ready to start? Talk to an Officer Selection Officer</h2>
+    <p>Officer Selection Officers (OSOs) work for Marine Corps Recruiting Command and handle every officer applicant. Yours can explain Ground, Air, Law and Reserve contracts, OCS dates, eligibility and what you need to apply. Walk-ins are taken, but an appointment gets you their full attention.</p>
+  </div>
+  <div class="btns">
+    <a class="btn p" target="_blank" rel="noopener" href="https://www.marines.com/locations">Find your nearest OSO</a>
+    <a class="btn s" target="_blank" rel="noopener" href="https://rmi.marines.com/">Request an OSO contact</a>
+    <a class="btn s" target="_blank" rel="noopener" href="https://www.mcrc.marines.mil/Marine-Officer/">MCRC officer programs</a>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p>Codes checked against FY26–FY27 official messages, as of 2 Dec 2026. MOS Map means the project's Officer MOS Map PDF, which is built from the FY27 manual list and the 2019 MOS Assignment Handbook. Cards marked Confirm need a check with your SPC or the current manual. Grade windows show when an officer is typically eligible to receive the MOS, not a guarantee.</p>
+  <p>Officer grade insignia artwork supplied by Draw Your MOS. Officer candidates wear no grade insignia; the half-filled compass bar shown for OC is an original Draw Your MOS mark, not an official insignia.</p>
+  <p>Analytics follow the main site's privacy settings; <a href="/#legal" style="color:var(--teal)">turn them off on the Terms &amp; sources page</a>.</p>
+  <p>OSO links go to official Marine Corps recruiting sites; this page is not one of them.</p>
+  <p>Independent and unofficial. Not affiliated with, endorsed by, or sponsored by the Department of War or any military service.</p>
+</div></footer>
+
+<script>
+/* Standard U.S. commissioned-officer insignia (worn by Marine officers): drawn as SVG. */
+const INSIGNIA=(()=>{
+const M={gold:["#7a5a1e","#c9a14a","#f4dc93"],silver:["#5f686e","#b7bec3","#f2f4f5"]};
+const defs=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+${Object.entries(M).map(([k,c])=>`<linearGradient id="m-${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[2]}"/><stop offset=".45" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[0]}"/></linearGradient>
+<linearGradient id="h-${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c[0]}"/><stop offset=".3" stop-color="${c[2]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[0]}"/></linearGradient>`).join("")}
+</defs></svg>`;
+const f=n=>n.toFixed(1);
+const bar=(x,w,k)=>`<rect x="${x}" y="12" width="${w}" height="76" rx="2.5" fill="url(#h-${k})" stroke="${M[k][0]}" stroke-width="1.6"/><rect x="${x+w*.18}" y="16" width="${w*.64}" height="68" rx="1.5" fill="none" stroke="${M[k][2]}" stroke-opacity=".7" stroke-width="1"/>`;
+function leaf(k){
+ const pts=[],N=160,top=8,bot=80,lobes=5;
+ for(let i=0;i<=N;i++){const t=i/N,y=top+t*(bot-top);
+  const env=33*Math.pow(Math.sin(Math.PI*Math.min(1,t*1.08)),.9)*(t>.9?Math.max(.18,(1-t)*10):1);
+  const lobe=.58+.42*Math.pow(Math.abs(Math.cos(lobes*Math.PI*t+.3)),.6);pts.push([env*lobe,y])}
+ const R=pts.map(p=>`${f(50+p[0])},${f(p[1])}`),L=pts.slice().reverse().map(p=>`${f(50-p[0])},${f(p[1])}`);
+ let veins=`<path d="M50 ${top+4}V${bot+12}" stroke="${M[k][0]}" stroke-width="1.6" fill="none"/>`;
+ for(let j=0;j<5;j++){const t=(j+.7)/lobes-.06,y=top+t*(bot-top);if(t<.05||t>.92)continue;
+  const env=33*Math.pow(Math.sin(Math.PI*Math.min(1,t*1.08)),.9)*.82;
+  veins+=`<path d="M50 ${f(y+6)}Q${f(50+env*.5)} ${f(y+2)} ${f(50+env)} ${f(y-2)}M50 ${f(y+6)}Q${f(50-env*.5)} ${f(y+2)} ${f(50-env)} ${f(y-2)}" stroke="${M[k][0]}" stroke-width="1" fill="none" opacity=".8"/>`}
+ return `<path d="M${R.join("L")}L${L.join("L")}Z" fill="url(#m-${k})" stroke="${M[k][0]}" stroke-width="1.6" stroke-linejoin="round"/>${veins}<path d="M48.6 80h2.8l.8 13h-4.4z" fill="url(#m-${k})" stroke="${M[k][0]}" stroke-width="1.2"/>`;
+}
+function eagle(k){
+ const d=M[k][0],fill=`url(#m-${k})`;let w="";
+ for(const s of[-1,1]){
+  for(let i=9;i>=0;i--){const th=(86-i*7.5)*Math.PI/180,L=22+i*2.3,rx=50+s*7,ry=44-i*.6;
+   const tx=rx+s*Math.cos(th)*L,ty=ry-Math.sin(th)*L,nx=-Math.sin(th)*4.6*s,ny=-Math.cos(th)*4.6;
+   w+=`<path d="M${f(rx-nx)} ${f(ry+ny*-1)}Q${f(tx-nx*1.1)} ${f(ty+ny*-1.1)} ${f(tx)} ${f(ty)}Q${f(tx+nx*1.1)} ${f(ty-ny*-1.1)} ${f(rx+nx)} ${f(ry-ny*-1)}Z" fill="${fill}" stroke="${d}" stroke-width="1"/>`}
+  w+=`<path d="M${50+s*5} 50Q${50+s*14} 26 ${50+s*34} 30Q${50+s*26} 44 ${50+s*9} 56Z" fill="${fill}" stroke="${d}" stroke-width="1.1"/>`;
+  for(let j=0;j<3;j++)w+=`<path d="M${f(50+s*(12+j*5))} ${f(40-j*1.6)}q${s*2} 3 ${s*0} 6" stroke="${d}" fill="none" stroke-width=".8"/>`;
+ }
+ let tail="";for(let i=-2;i<=2;i++)tail+=`<path d="M50 69L${50+i*4.5-2.6} 84Q${50+i*4.5} 87 ${50+i*4.5+2.6} 84Z" fill="${fill}" stroke="${d}" stroke-width="1"/>`;
+ let olive=`<path d="M43 71Q35 74 26 80" stroke="${d}" stroke-width="1.4" fill="none"/>`;
+ [[38,73,-30],[33,75.5,-20],[29,78,-35],[36,76.5,30],[31,79,25]].forEach(o=>olive+=`<ellipse cx="${o[0]}" cy="${o[1]}" rx="3" ry="1.4" transform="rotate(${o[2]} ${o[0]} ${o[1]})" fill="${fill}" stroke="${d}" stroke-width=".7"/>`);
+ let arrows="";[[0,0],[1.6,2.4],[3.2,4.8]].forEach(a=>arrows+=`<path d="M${57+a[0]} ${70+a[1]*.3}L${73+a[0]} ${77+a[1]}" stroke="${d}" stroke-width="1.2"/><path d="M${73+a[0]} ${77+a[1]}l-3.4 -.2l1.6 -2.6z" fill="${d}"/>`);
+ const shield=`<path d="M43 48h14v11q0 7-7 10q-7-3-7-10z" fill="${fill}" stroke="${d}" stroke-width="1.2"/><path d="M43 48h14v4H43z" fill="${d}" opacity=".55"/>${[45.5,48.5,51.5,54.5].map(x=>`<path d="M${x} 52.5V${x<50?66:66}" stroke="${d}" stroke-width="1" opacity=".75"/>`).join("")}`;
+ const head=`<path d="M45 46Q42 40 44 33Q47 27 52 29Q55 31 54 36Q53 42 55 46Z" fill="${fill}" stroke="${d}" stroke-width="1.1"/><path d="M45 31L38 33L44 35Z" fill="${fill}" stroke="${d}" stroke-width="1"/><circle cx="47" cy="31.6" r=".9" fill="${d}"/>`;
+ return w+tail+`<ellipse cx="50" cy="58" rx="8" ry="13" fill="${fill}" stroke="${d}" stroke-width="1.1"/>`+olive+arrows+head+shield;
+}
+const oc=(()=>{let t="";for(let i=0;i<32;i++){const a=i*Math.PI/16,c=i%8===0,m=i%4===0,r1=c?28:m?30:31.5;
+ t+=`<line x1="${f(50+Math.sin(a)*r1)}" y1="${f(50-Math.cos(a)*r1)}" x2="${f(50+Math.sin(a)*34)}" y2="${f(50-Math.cos(a)*34)}" stroke="#C4AB70" stroke-width="${c?2:1}" opacity="${c||m?1:.6}"/>`}
+ return `<circle cx="50" cy="50" r="44" fill="url(#m-gold)" stroke="#7a5a1e" stroke-width="1.6"/><circle cx="50" cy="50" r="38.5" fill="#151D21" stroke="#7a5a1e" stroke-width="1.4"/>${t}
+ <path d="M50 9l4.6 7.4h-9.2z" fill="#f4dc93" stroke="#7a5a1e" stroke-width="1"/>
+ <clipPath id="ocfill"><rect x="40" y="50" width="20" height="30"/></clipPath>
+ <rect x="43" y="22" width="14" height="56" rx="2" fill="url(#h-gold)" clip-path="url(#ocfill)"/>
+ <rect x="43" y="22" width="14" height="56" rx="2" fill="none" stroke="#f4dc93" stroke-width="1.6"/>
+ <path d="M43 50h14" stroke="#f4dc93" stroke-width="1" stroke-dasharray="2 2"/>
+ <circle cx="50" cy="50" r="2.4" fill="#f4dc93" stroke="#7a5a1e" stroke-width=".8"/>`;})();
+const list=[oc,bar(37,26,"gold"),bar(37,26,"silver"),bar(22,22,"silver")+bar(56,22,"silver"),leaf("gold"),leaf("silver"),eagle("silver")];
+return {defs,svg:i=>`<svg viewBox="0 0 100 100" aria-hidden="true">${list[i]}</svg>`};
+})();
+
+{
+const RANKS=[["oc","OC","Candidate","Compass bar"],["2ndlt","2ndLt","0–2 yrs","Gold bar"],["1stlt","1stLt","2–4 yrs","Silver bar"],["capt","Capt","4–10 yrs","Two bars"],["maj","Maj","10–16 yrs","Gold leaf"],["ltcol","LtCol","16–22 yrs","Silver leaf"],["col","Col","22+ yrs","Eagle"]];
+const TRACKS=[["ground","Ground"],["air","Air"],["law","Law"],["reserve","Reserve"]];
+const U="https://www.marines.mil/News/Messages/Messages-Display/Article/";
+const S={
+ mos:["MARADMIN 122/26, FY27 MOS Manual",U+"4441349/"],
+ m248:["MARADMIN 248/25, 7208/7210 merge to 7209",U+"4195967/"],
+ m080:["MARADMIN 080/26, FY27 17XX lateral moves",U+"4419162/"],
+ m312:["MARADMIN 312/26, FY27 17XX results",U+"4539486/"],
+ m607:["MARADMIN 607/25, officer lateral move program",U+"4361815/"],
+ m137:["MARADMIN 137/26, FY27 field accession boards",U+"4446299/"],
+ m599:["MARADMIN 599/20, 7315 update and 7318",U+"2377486/"],
+ m408:["MARADMIN 408/26, acquisition 8059/8061",U+"4590770/"],
+ m288:["MARADMIN 288/26, 8899 Career PhD",U+"4525375/"],
+ iap:["MCO 1540.33, International Affairs Program (Mar 2025)","https://www.marines.mil/Portals/1/Publications/MCO%201540.33%20(SECURED).pdf"],
+ iapq:["IAP experience track results (FY24 Q4)",U+"3975040/"],
+ fsf:["MARADMIN 407/18, FSF Advisor 0570/0571",U+"1583599/"],
+ scp:["MARADMIN 546/23, SC Planner 0560",U+"3570063/"],
+ strat:["Strategist MOSs 0505, 0507–0509",U+"4038598/"],
+ emso:["MARADMIN 377/25, EMSO Planner 1704",U+"4275553/"],
+ intel:["Intelligence Division, PMOS 0202","https://www.intelligence.marines.mil/Careers/PMOS/0202"],
+ occ:["MCRC officer contract agreements","https://www.mcrc.marines.mil/Marine-Officer/Officer-Selection/"],
+ law:["MCRC PLC-Law program","https://www.mcrc.marines.mil/Staff-Sections/G3-Operations/Marine-Officer/PLC-Law-Program/"],
+ cyb:["VMI: midshipmen selected for cyber contracts (2022)","https://vmi.edu/news/headlines/2021-2022/two-naval-rotc-marine-option-midshipmen-selected-for-cyberspace-officer-contracts-in-the-marine-corps.php"],
+ cc:["MMOA company grade programs","https://www.manpower.marines.mil/Divisions/Manpower-Management/Officer-Assignments/Boards-and-Programs/Co-Grade-Programs/"],
+rocp:["Reserve Affairs, ROCP (RAC-2)","https://www.manpower.marines.mil/Divisions/Reserve-Affairs-Division/Reserve-Affairs-Careers-RAC/RAC-2-ROCP/"],
+ ocr:["MARFORRES: the Reserve needs a few good lieutenants","https://www.marforres.marines.mil/News-Photos/MARFORRES-News/Article/521400/the-marine-corps-reserve-needs-a-few-good-lieutenants"],
+ map:["Project file: Officer MOS Map and Career Paths",""]
+};
+/* k: contract, entry, nmos, any, board, col.  r: [first, last] rank index you can receive it.  tr: contracts that can reach it (blank = all). */
+const G=["ground","reserve"];const AC=["ground","air","law"];
+const D=[
+ {c:"GRD",t:"Ground contract",k:"contract",r:[0,0],tr:["ground"],s:"&#9733;",h:"Most candidates. Your MOS is assigned near the end of TBS from your ranked preferences, standing and the needs of the service.",to:["0302","0202","0402","1702","7209"],src:["occ"]},
+ {c:"AIR",t:"Air contract",k:"contract",r:[0,0],tr:["air"],s:"&#9829;",h:"Pilot or naval flight officer guaranteed before OCS. Needs ASTB scores and an aviation physical. Flight school follows TBS.",to:["7599","75XX"],src:["occ"]},
+ {c:"LAW",t:"Law contract",k:"contract",r:[0,0],tr:["law"],s:"&#9827;",h:"PLC-Law before or during law school, or OCC-Law after it. Commission, finish law school and pass the bar, then TBS.",to:["4402"],src:["law"]},
+ {c:"RES",t:"Reserve contract",k:"contract",r:[0,0],tr:["reserve"],s:"&#9733;",h:"OCC-R or PLC-R: same OCS and TBS as active duty, then you drill with a reserve unit. Your MOS is matched to open lieutenant billets near your home, your TBS performance and your preferences. Choose a GEO contract (unit within 150 miles of home) or a Flex contract (MOS first, may travel to drill). About four years in a reserve unit.",p:[[0,"Pick GEO or Flex contract with your OSO; OCS"],[1,"TBS, then MOS school; check in to your reserve unit"],[2,"Platoon or staff billet; optional 12-month active tour"],[3,"Company command or staff in the reserve; can compete for active duty programs"]],to:["0302","0202","0402","7209","PDT"],src:["rocp","ocr"]},
+
+ {c:"0302",t:"Infantry",k:"entry",r:[1,1],tr:G,s:"&#9824;",h:"Infantry Officer Course, Quantico (about 84 training days). Rifle, weapons or mortar platoon.",p:[[1,"IOC, then rifle or weapons platoon"],[2,"Company XO; LAR, recon or JTAC options"],[3,"Company command; Raider screening"],[4,"Battalion ops or XO; 0505 planner"],[5,"Battalion command"]],to:["0303","0307","8002","0370","0505"],src:["map"]},
+ {c:"0802",t:"Field Artillery",k:"entry",r:[1,1],tr:G,s:"&#9824;",h:"Artillery officer basic course, Fort Sill (about 125 days). Forward observer, fire direction officer, guns platoon.",p:[[1,"FO or FDO"],[3,"Battery command, liaison billets"],[4,"Planner (0505), fires staff"],[5,"Battalion command"]],to:["8002","0505"],src:["map"]},
+ {c:"1302",t:"Combat Engineer",k:"entry",r:[1,1],tr:G,s:"&#9824;",h:"Combat Engineer Officer Course, Camp Lejeune (about 112 days). Engineer platoon.",to:["0505","88XX"],src:["map"]},
+ {c:"1803",t:"Assault Amphibian",k:"entry",r:[1,1],tr:G,s:"&#9824;",h:"Assault Amphibian Officer Course, Camp Pendleton (about 77 days). Amphibious combat vehicle platoon.",to:["8002","0505"],src:["map","m607"]},
+ {c:"0202",t:"Intelligence",k:"entry",r:[1,1],tr:G,s:"&#9830;",h:"Tactical Intelligence Officer Course, Dam Neck, then one track course: ground, CI/HUMINT, SIGINT or air. 0202 is awarded when both are done.",p:[[1,"TIOC + track course; S-2 or intel platoon"],[3,"Collection, instructor, WTI options"],[4,"0209 MAGTF Intelligence Planner"],[5,"Intel battalion or senior G-2"]],to:["0203","0204","0206","0207","0209","0275"],src:["intel"]},
+ {c:"0602",t:"Communications",k:"entry",r:[1,1],tr:G,s:"&#9830;",h:"Basic Communications Officer Course, Twentynine Palms (about 129 days). Comm platoon or battalion S-6.",to:["0603","0605","1704"],src:["map"]},
+ {c:"1702",t:"Cyberspace Warfare",k:"entry",r:[1,1],tr:["ground"],s:"&#9830;",h:"Cyber officer course at Fort Gordon (about 259 days). Defensive cyber company or cyber mission team.",to:["1705"],src:["map","m080"],f:1},
+ {c:"4502",t:"Comm Strategy and Ops",k:"entry",r:[1,1],tr:["ground"],s:"&#9830;",h:"Public affairs qualification course, Fort Meade (about 65 days). Media, plans or community relations.",to:["4505","1707"],src:["map"]},
+ {c:"0102",t:"Manpower",k:"entry",r:[1,1],tr:G,s:"&#9827;",h:"Basic Manpower Officer Course, Camp Johnson (about 48 days). Battalion or squadron adjutant.",to:["88XX"],src:["map"]},
+ {c:"0402",t:"Logistics",k:"entry",r:[1,1],tr:G,s:"&#9827;",h:"Logistics Officer Course, Camp Johnson (about 79 days). S-4, motor transport or landing support platoon.",to:["0405","3006","8059"],src:["map"]},
+ {c:"3002",t:"Ground Supply",k:"entry",r:[1,1],tr:G,s:"&#9827;",h:"Ground Supply Officer Course, Camp Johnson (about 82 days). Battalion supply officer.",to:["3006","8059"],src:["map"]},
+ {c:"3404",t:"Financial Management",k:"entry",r:[1,1],tr:["ground"],s:"&#9827;",h:"Financial Management Officer Course, Camp Johnson (about 85 days). Budget or disbursing officer.",to:["88XX"],src:["map"]},
+ {c:"5803",t:"Military Police",k:"entry",r:[1,1],tr:G,s:"&#9827;",h:"MP officer basic course, Fort Leonard Wood (about 9 weeks). Field is shrinking: officers may move out but not in.",to:["LAT"],src:["map","m607"]},
+ {c:"6002",t:"Aircraft Maintenance",k:"entry",r:[1,1],tr:G,s:"&#9829;",h:"Aviation maintenance course, Whiting Field (about 58 days). Division officer, aviation logistics squadron.",to:["8061"],src:["map"]},
+ {c:"6602",t:"Aviation Supply",k:"entry",r:[1,1],tr:G,s:"&#9829;",h:"Aviation supply basic course, Whiting Field (about 92 days). Division officer, aviation supply.",to:["6607"],src:["map"]},
+ {c:"7204",t:"Low Altitude Air Defense",k:"entry",r:[1,1],tr:["ground"],s:"&#9829;",h:"LAAD officer course, Twentynine Palms. Section leader or platoon commander; growing with counter-drone work.",to:["7277","7202"],src:["map"]},
+ {c:"7209",t:"Air Command and Control",k:"entry",r:[1,1],tr:G,s:"&#9829;",h:"Replaced 7208 and 7210 on 1 Oct 2025. Air Command and Control Officer Course. Air support or air control squadron.",to:["7277","7202"],src:["m248"]},
+ {c:"7220",t:"Air Traffic Control",k:"entry",r:[1,1],tr:["ground"],s:"&#9829;",h:"Air traffic control course, Pensacola. Crew officer at an air traffic control facility.",to:["7202"],src:["map"]},
+ {c:"7318",t:"MQ-9 Officer",k:"entry",r:[1,3],tr:["ground","air"],s:"&#9829;",h:"Flies the MQ-9 from a ground station. Confirm whether your TBS class has seats; ground officers can also apply by field accession board within 5 years of commissioning.",to:["7377"],src:["m599","m137"],f:1},
+ {c:"7599",t:"Student Naval Aviator",k:"entry",r:[1,1],tr:["air"],s:"&#9829;",h:"After TBS: flight screening and primary flight training at Pensacola, Whiting or Corpus Christi, then an advanced pipeline.",to:["75XX"],src:["map"]},
+ {c:"4402",t:"Judge Advocate",k:"entry",r:[1,3],tr:["law","ground"],s:"&#9827;",h:"Law contract: Basic Lawyer Course, Newport. Ground officers can reach it later through funded law school or the excess leave program.",p:[[1,"Trial, defense or legal assistance counsel"],[3,"LL.M. specialties, litigator levels"],[5,"Staff judge advocate; stays 4402 through colonel"]],to:["4411"],src:["law","map"]},
+
+ {c:"0203",t:"Ground Intel track",k:"nmos",r:[1,1],tr:G,s:"&#9830;",h:"Under 0202. IOC first, then Ground Intelligence Officer Course. Battalion S-2, recon or sensor platoon.",src:["intel","map"]},
+ {c:"0204",t:"CI/HUMINT track",k:"nmos",r:[1,1],tr:G,s:"&#9830;",h:"Under 0202. MAGTF CI/HUMINT course. Very few seats; extra screening.",src:["intel","map"]},
+ {c:"0206",t:"SIGINT / EW track",k:"nmos",r:[1,1],tr:G,s:"&#9830;",h:"Under 0202. Signals intelligence officer course. Radio battalion platoon.",src:["intel","map"]},
+ {c:"0207",t:"Air Intel track",k:"nmos",r:[1,1],tr:G,s:"&#9830;",h:"Under 0202. Air intelligence officer course. Squadron or aircraft group S-2.",src:["intel","map"]},
+ {c:"75XX",t:"Pilot or NFO platform",k:"nmos",r:[1,2],tr:["air"],s:"&#9829;",h:"Winged on a platform such as F-35B, KC-130J, MV-22, CH-53K or AH-1Z/UH-1Y. Fleet replacement squadron, then operational squadron.",to:["7577","8059"],src:["map"]},
+ {c:"0303",t:"Light Armored Recon",k:"nmos",r:[1,3],tr:G,s:"&#9824;",h:"Infantry officers after IOC and the LAR course.",src:["map"]},
+ {c:"0307",t:"Ground Reconnaissance",k:"nmos",r:[1,3],tr:G,s:"&#9824;",h:"Infantry officers who complete reconnaissance training and screening.",src:["map"]},
+ {c:"8002",t:"Joint Terminal Attack Controller",k:"nmos",r:[2,4],tr:G,s:"&#9824;",h:"Ground combat officers after the JTAC course; controls close air support.",src:["map"]},
+ {c:"0405",t:"Aerial Delivery",k:"nmos",r:[1,3],tr:G,s:"&#9827;",h:"Logistics officers; air delivery and parachute rigging.",src:["map"]},
+ {c:"3006",t:"Operational Contract Support",k:"nmos",r:[2,4],tr:G,s:"&#9827;",h:"Supply and logistics officers who manage contracting in the field.",src:["map"]},
+ {c:"0603",t:"MAGTF Comm Planner",k:"nmos",r:[3,4],tr:G,s:"&#9830;",h:"Communications officers after the planner course.",src:["map"]},
+ {c:"1704",t:"EMSO Planner",k:"nmos",r:[2,5],tr:G,s:"&#9830;",h:"Electromagnetic spectrum operations planner, after the Cyber Electromagnetic Warfare Operations Officer Course.",src:["emso"]},
+ {c:"0275",t:"Collection Management",k:"nmos",r:[2,5],tr:G,s:"&#9830;",h:"Intelligence officers who complete collection management training.",src:["map"]},
+ {c:"0277",t:"WTI, Intelligence",k:"nmos",r:[3,4],tr:G,s:"&#9830;",h:"Weapons and Tactics Instructor course, Yuma. Also 0233 Intelligence Tactics Instructor.",src:["map"]},
+ {c:"7277",t:"WTI, Air C2",k:"nmos",r:[3,5],tr:G,s:"&#9829;",h:"Weapons and Tactics Instructor for air command and control and LAAD officers.",src:["map"]},
+ {c:"7377",t:"WTI, Unmanned",k:"nmos",r:[3,5],tr:["ground","air"],s:"&#9829;",h:"Weapons and Tactics Instructor for unmanned aircraft officers.",src:["map"]},
+ {c:"7577",t:"WTI, Aviation",k:"nmos",r:[3,5],tr:["air"],s:"&#9829;",h:"Weapons and Tactics Instructor for pilots and NFOs. Also test pilot (7595) and safety officer (7596).",src:["map"]},
+ {c:"4505",t:"Comm Strategy Planner",k:"nmos",r:[3,5],tr:["ground"],s:"&#9830;",h:"Communication strategy officers at the planner level.",src:["map"]},
+ {c:"6607",t:"Aviation Logistician",k:"nmos",r:[3,5],tr:G,s:"&#9829;",h:"Aviation supply and maintenance officers. Also 6608 AIRSpeed.",src:["map"]},
+ {c:"4411",t:"Military Judge",k:"nmos",r:[4,6],tr:["law","ground"],s:"&#9827;",h:"Senior judge advocates. LL.M. specialties 4405–4417 and litigator levels 4450–4453 sit beside it.",src:["map"]},
+
+ {c:"FAO",t:"Foreign Area Officer",k:"any",r:[1,6],s:"&#9733;",h:"Codes 8240–8248 by region. Additional MOS under the International Affairs Program. Study track: graduate school and in-country training via the education board. Experience track: quarterly panel on language, degree and time abroad. One recent panel picked a 2ndLt.",p:[[1,"Experience track panel possible with language and time abroad"],[3,"Study track: NPS + in-country year, then payback tour"],[4,"Attaché, security cooperation office, COCOM staff"],[5,"Senior attaché or political-military billets"]],src:["iap","iapq"]},
+ {c:"RAO",t:"Regional Affairs Officer",k:"any",r:[1,6],s:"&#9733;",h:"Codes 8220–8228 by region. Regional expertise without full language fluency. Same two tracks as FAO: graduate study or the experience panel.",src:["iap","iapq"]},
+ {c:"0570",t:"Foreign Security Force Advisor",k:"any",r:[1,6],s:"&#9733;",h:"Free MOS after the Marine Advisor Course run by the Security Cooperation Group. Advisor teams, mobile training teams.",to:["0571"],src:["fsf"]},
+ {c:"0571",t:"Operational Advisor",k:"any",r:[3,6],s:"&#9733;",h:"Advanced advisor. Earned through an advisor tour with a foreign force and a screening panel.",src:["fsf"]},
+ {c:"0560",t:"Security Cooperation Planner",k:"any",r:[3,6],s:"&#9733;",h:"Free MOS after the Security Cooperation Planners Course; awarded by an O-5 or higher commander.",src:["scp"]},
+ {c:"0505",t:"Operational Planner",k:"any",r:[4,5],s:"&#9733;",h:"School of Advanced Warfighting or a joint advanced school, or 12 months in a planner billet.",to:["0509"],src:["strat","map"]},
+ {c:"0509",t:"Marine Corps Strategist",k:"any",r:[4,5],s:"&#9733;",h:"Strategist family (0507–0509), Maj to LtCol, through strategy education and billets.",src:["strat"]},
+ {c:"88XX",t:"Graduate Education",k:"any",r:[3,4],s:"&#9733;",h:"Funded master's through the education board, then a payback tour: engineering, operations analysis, data systems, manpower, financial management and more.",src:["map","cc"]},
+ {c:"0550",t:"Information Planner",k:"any",r:[3,5],s:"&#9733;",h:"Information operations planner. Also 1708 Civil-Military Operations Planner and 1709 Information Cell Coordinator.",src:["map"]},
+
+ {c:"LAT",t:"General lateral move",k:"board",r:[3,5],tr:AC,s:"&#9733;",h:"Career-designated officers move from a long field to a short one. FY26 openings: Capt into 0102, 0202, 3002; Maj into 0202, 0602, 1803, 3002, 3404; LtCol into 0102, 0402, 0602, 3002, 3404, 4502, 6002, 6602. New 36-month obligation.",src:["m607"]},
+ {c:"1702L",t:"Cyber by lateral move",k:"board",r:[3,5],tr:AC,s:"&#9830;",h:"17XX panel, Capt to LtCol. 5 selected for FY27. 72-month obligation.",src:["m080","m312"]},
+ {c:"1706",t:"Maritime Space Officer",k:"board",r:[3,5],tr:AC,s:"&#9830;",h:"17XX panel, career-designated Capt to LtCol. 5 selected for FY27.",src:["m080","m312"]},
+ {c:"1707",t:"Influence Officer",k:"board",r:[3,5],tr:AC,s:"&#9830;",h:"17XX panel, career-designated Capt to LtCol. 18 selected for FY27 from 12 different fields.",src:["m080","m312"]},
+ {c:"FAB",t:"Field accession to aviation",k:"board",r:[1,3],tr:["ground"],s:"&#9829;",h:"Ground officers under 5 years' commissioned service and under 29 can compete for MQ-9 (7318) or naval aviator (75XX).",to:["7318","75XX"],src:["m137"]},
+ {c:"FLEP",t:"Funded law school",k:"board",r:[2,3],tr:["ground"],s:"&#9827;",h:"Funded Law Education Program or Excess Leave Program, then a lateral move to judge advocate.",to:["4402"],src:["map"]},
+ {c:"0370",t:"Raider Officer",k:"board",r:[3,3],s:"&#9824;",h:"Assessment and selection, then the individual training course; awarded by the special operations command.",src:["map"]},
+ {c:"0605",t:"Cyber Network Operations",k:"board",r:[3,5],tr:G,s:"&#9830;",h:"Communications officers moving into network operations at captain.",src:["map"]},
+ {c:"1705",t:"Cyber Warfare Development",k:"board",r:[3,5],tr:["ground"],s:"&#9830;",h:"Cyber officers who move into capability development at captain.",src:["map"]},
+ {c:"0209",t:"MAGTF Intelligence Planner",k:"board",r:[4,5],tr:G,s:"&#9830;",h:"Intelligence officers at major after the MAGTF Intelligence Planners Course.",src:["intel","map"]},
+ {c:"7202",t:"Command and Control Officer",k:"board",r:[4,5],tr:G,s:"&#9829;",h:"The company-grade 72XX fields merge into it at major.",src:["map"]},
+ {c:"8059",t:"Acquisition Officer",k:"board",r:[4,5],tr:AC,s:"&#9733;",h:"8059 ground or 8061 aviation. Selection panel for major-selects to lieutenant colonels under 24 years' service.",src:["m408"]},
+ {c:"8899",t:"Career PhD, Technical",k:"board",r:[5,6],s:"&#9733;",h:"New for FY27. Officers with a technical doctorate kept as a career field.",src:["m288"]},
+ {c:"PDT",t:"Professional Development Tour",k:"board",r:[2,2],tr:["reserve"],s:"&#9733;",h:"After MOS school a reserve lieutenant may get orders for a 12-month active-duty tour to build experience before drilling.",src:["rocp"]},
+ {c:"8040",t:"Colonel MOSs",k:"col",r:[6,6],s:"&#9733;",h:"8040–8044 replace the field MOS at colonel: sustainment; ground maneuver and fires; aviation; information, intel and C2; command element.",src:["mos","map"]}
+];
+const GROUPS=[["contract","Contract choice","picked before OCS"],["entry","Primary MOS on entry","assigned at TBS or set by contract"],["nmos","Earned inside your field","needs that field's PMOS first"],["any","Open to any field","schools, panels or a tour; added on top of your PMOS"],["board","By board, panel or lateral move","you apply; selection is competitive"],["col","At colonel",""]];
+const KIND={contract:"Contract",entry:"Primary MOS",nmos:"Necessary MOS",any:"Free or additional MOS",board:"Board, panel or lateral move",col:"Colonel MOS"};
+const st={rank:1,track:"ground",sel:"0302"};
+const byC=Object.fromEntries(D.map(d=>[d.c,d]));
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[m]);
+const PC={"7318":"air","FAB":"air","FLEP":"law","LAT":"any","1702L":"any","1706":"any","1707":"any","8059":"any"};
+const pc=d=>PC[d.c]||(d.tr?d.tr[0]:"any");
+const ok=(d,r,t)=>d.r[0]<=r&&r<=d.r[1]&&(!d.tr||d.tr.includes(t));
+const RN=["","Second lieutenant","First lieutenant","Captain","Major","Lieutenant colonel","Colonel"];
+const svg=i=>`<span class="ins">${i===0?INSIGNIA.svg(0):`<img src="ranks/o${i}.png" class="${i===6?"o6":""}" alt="${RN[i]} insignia" loading="eager">`}</span>`;
+document.body.insertAdjacentHTML("afterbegin",INSIGNIA.defs);
+const $=id=>document.getElementById(id);
+function rail(){
+ const sd=byC[st.sel];$("rail").className="wrap pc-"+(sd?pc(sd):"any");$("rail").innerHTML=RANKS.map((r,i)=>{return `<button class="rk" id="rk-${r[0]}" aria-pressed="${i===st.rank}" data-r="${i}" aria-label="${r[1]}">${svg(i)}<b>${r[1]}</b><small>${r[2]}</small><span class="th ${sd&&i>=sd.r[0]&&i<=sd.r[1]?"on":""}"></span></button>`}).join("");
+}
+function track(){
+ $("track").innerHTML=TRACKS.map(t=>`<button class="pc-${t[0]}" id="tr-${t[0]}" aria-pressed="${t[0]===st.track}" data-t="${t[0]}">${t[1]}</button>`).join("");
+}
+function deck(){
+ const r=RANKS[st.rank],list=D.filter(d=>ok(d,st.rank,st.track));
+ $("nowT").textContent=st.rank===0?"Before you commission":`Open to a ${r[1]}`;
+ $("nowP").textContent=`${list.length} ${list.length===1?"option":"options"} on the ${TRACKS.find(t=>t[0]===st.track)[1].toLowerCase()} track`;
+ const cta=st.rank===0?`<p class="ask">Contracts are set with your OSO before OCS. <a href="https://www.marines.com/locations" target="_blank" rel="noopener">Find your nearest OSO</a></p>`:"";
+ $("deck").innerHTML=cta+GROUPS.map(g=>{const its=list.filter(d=>d.k===g[0]);if(!its.length)return"";return `<div class="grp"><h3>${g[1]}</h3><span>${g[2]}</span></div><div class="deck">${its.map(d=>`<button class="cd pc-${pc(d)} ${d.k==="contract"?"contract":""} ${d.f?"flag":""}" data-c="${esc(d.c)}" aria-pressed="${d.c===st.sel}"><span class="suit">${d.s}</span><span class="c">${esc(d.c.replace(/L$/,""))}</span><span class="t">${esc(d.t)}</span><span class="h">${esc(d.h.split(". ")[0].replace(/\.$/,""))}.</span></button>`).join("")}</div>`}).join("")||`<p class="empty">Nothing opens at this rank on this track.</p>`;
+}
+function pan(){
+ const d=byC[st.sel];
+ $("pan").className="pan pc-"+(d?pc(d):"any");
+ if(!d){$("pan").innerHTML=`<p class="empty">Tap a card to see its pathway.</p>`;return}
+ const lad=RANKS.map((r,i)=>`<div class="${i>=d.r[0]&&i<=d.r[1]?"on":""} ${i===st.rank?"here":""}">${r[1]}</div>`).join("");
+ const steps=d.p?`<ol class="steps">${d.p.map(s=>`<li><b>${RANKS[s[0]][1]}</b><span>${esc(s[1])}</span></li>`).join("")}</ol>`:"";
+ const from=D.filter(x=>(x.to||[]).includes(d.c));
+ const ch=a=>a.filter(c=>byC[c]).map(c=>`<button class="chip" data-c="${esc(c)}">${esc(c.replace(/L$/,""))} ${esc(byC[c].t)}</button>`).join("");
+ const src=d.src.map(k=>S[k][1]?`<a href="${S[k][1]}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`:esc(S[k][0])).join("; ");
+ const tr=d.tr?d.tr.map(t=>TRACKS.find(x=>x[0]===t)[1]).join(", "):"All contracts";
+ $("pan").innerHTML=`<span class="c">${esc(d.c.replace(/L$/,""))}</span><h2>${esc(d.t)}</h2><span class="kind">${KIND[d.k]} · ${esc(tr)}</span>
+ <div class="lad" aria-label="Ranks when you can receive it">${lad}</div><p class="src">Shaded = grades when you can receive it. The same window shows on the rank rail.</p>
+ <p>${esc(d.h)}</p>${steps}
+ ${from.length?`<h3>Comes from</h3><div class="chips">${ch(from.map(x=>x.c))}</div>`:""}
+ ${d.to&&d.to.some(c=>byC[c])?`<h3>Leads to</h3><div class="chips">${ch(d.to)}</div>`:""}
+ ${d.f?`<p class="src"><b>Confirm:</b> availability for your class or year isn't published; check with your SPC, OSO or the current manual.</p>`:""}
+ <p class="src">Source: ${src}</p>`;
+}
+function draw(){rail();track();deck();pan()}
+function pick(c){const d=byC[c];if(!d)return;st.sel=c;window.trk&&trk("rank_ladder_card",{mos_code:d.c,mos_title:d.t});if(!ok(d,st.rank,st.track)){st.rank=d.r[0];if(d.tr&&!d.tr.includes(st.track))st.track=d.tr[0]}draw();if(innerWidth<900)$("pan").scrollIntoView({behavior:"smooth",block:"start"})}
+document.addEventListener("click",e=>{
+ const a=e.target.closest("a[href]");
+ if(a){const h=a.getAttribute("href");if(h.startsWith("#")){e.preventDefault();const t=document.getElementById(h.slice(1));if(t)t.scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(/^https?:/.test(h)){a.target="_blank";a.rel="noopener"}return}
+ const rk=e.target.closest(".rk");if(rk){st.rank=+rk.dataset.r;window.trk&&trk("rank_ladder_rank",{rank:RANKS[st.rank][1]});try{history.replaceState(null,"","#"+RANKS[st.rank][0])}catch(_){}draw();return}
+ const t=e.target.closest("[data-t]");if(t){st.track=t.dataset.t;window.trk&&trk("rank_ladder_track",{track:st.track});try{localStorage.setItem("rl-track",st.track)}catch(_){}draw();return}
+ const c=e.target.closest("[data-c]");if(c)pick(c.dataset.c);
+});
+$("rail").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;st.rank=Math.max(0,Math.min(6,st.rank+(e.key==="ArrowRight"?1:-1)));draw();$("rk-"+RANKS[st.rank][0]).focus()});
+const fromHash=()=>{const i=RANKS.findIndex(r=>"#"+r[0]===location.hash);if(i>=0)st.rank=i};
+try{const t=localStorage.getItem("rl-track");if(t&&TRACKS.some(x=>x[0]===t))st.track=t}catch(_){}
+fromHash();addEventListener("hashchange",()=>{fromHash();draw()});
+draw();
+}
+</script>
+</body>
+</html>
