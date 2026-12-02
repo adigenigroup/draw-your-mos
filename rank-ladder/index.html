@@ -127,6 +127,18 @@ footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover,footer.site
 .fbar{border-top:1px solid #ffffff14;padding:16px max(5vw,16px) 26px;font:500 12px "IBM Plex Mono",ui-monospace,Menlo,monospace;color:#8b979b}
 .fbar .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media(max-width:760px){.fcta .wrap{grid-template-columns:minmax(0,1fr)}.fmap .wrap{grid-template-columns:1fr 1fr}}
+
+/* v4.4 mentor CTAs */
+.rmentor{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:14px 0 6px;padding:12px 14px;border-radius:10px;background:#477C80;color:#fff!important;text-decoration:none!important;font-size:15px}
+.rmentor b{margin-left:auto}
+.rmentor:hover{background:#3c6265}
+.rmband{background:#477C80;color:#fff;padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.rmband .wrap{display:grid;grid-template-columns:1.4fr auto;gap:24px;align-items:center}
+.rmband h2{color:#fff;margin:10px 0 8px;font-size:clamp(28px,3.6vw,42px);line-height:1.05}
+.rmband p{margin:0;color:#e3eeee;max-width:680px}
+.rmtag{display:inline-block;font-family:var(--mono,monospace);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:4px;background:#fff;color:#2f5a5d}
+.rmband .btn{font-size:17px;min-height:52px;padding:12px 24px}
+@media (max-width:760px){.rmband .wrap{grid-template-columns:1fr}.rmband .btn{width:100%;justify-content:center}}
 </style>
 <script>
 /* GA4, same rules as index.html: drawyourmos.com only (or ?ga_debug=1), off with dym-ga-optout or Global Privacy Control. No personal data. */
@@ -163,6 +175,11 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
   <aside class="pan" id="pan" aria-live="polite"></aside>
 </div></main>
 
+<section class="rmband" aria-labelledby="rmT"><div class="wrap">
+  <div><span class="rmtag">For captains, majors and above</span><h2 id="rmT">You've climbed this ladder. Be someone's Captain Cogan.</h2><p>Ten minutes of your answers becomes a mentor card lieutenants read before they rank their fields. Your MOS persona, not your name, and an introduction through MilMentor if you opt in.</p></div>
+  <div class="btns"><a class="btn" href="/share-your-story/?src=rank_ladder_band" data-from="rank_ladder_band">Build my mentor card →</a></div>
+</div></section>
+
 <section class="band oso" id="oso" aria-labelledby="osoT"><div class="wrap">
   <div>
     <h2 id="osoT">Ready to start? Talk to an Officer Selection Officer</h2>
@@ -178,16 +195,16 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
 <footer class="site" id="sitefoot">
  <div class="fcta"><div class="wrap">
   <div><div class="fbrand"><svg width="54" height="54" viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="3" width="24" height="34" rx="4" fill="none" stroke="#C4AB70" stroke-width="2.2"/><rect x="13.5" y="16.5" width="13" height="7" rx="1.2" fill="#C4AB70"/><g stroke="#EDF0E9" stroke-width="1.6" stroke-linecap="round"><line x1="20" y1="8" x2="20" y2="12"/><line x1="20" y1="28" x2="20" y2="32"/><line x1="1" y1="20" x2="6" y2="20"/><line x1="34" y1="20" x2="39" y2="20"/></g></svg><b>DrawYour<span style="color:#C4AB70">MOS</span></b></div><p style="margin:10px 0 0;color:#c9d1d3">Draw your MOS. Map your mission. A free career pathway report for future and new officers, from the Colonel of Cards.</p></div>
-  <div class="row" style="justify-content:flex-start"><a class="btn" href="/#assess" >Take the Butter Bar Compass →</a><a class="btn ghost" href="https://colonelofcards.com" >Shop Colonel of Cards</a></div>
+  <div class="row" style="justify-content:flex-start"><a class="btn" href="/#assess" >Take the Butter Bar Compass →</a><a class="btn ghost" href="/share-your-story/?src=footer_rank_ladder" >Become a mentor →</a><a class="btn ghost" href="https://colonelofcards.com" >Shop Colonel of Cards</a></div>
  </div></div>
  <div class="fnote"><div class="wrap"><p>Codes checked against FY26–FY27 official messages, as of 2 Dec 2026. Grade windows are typical, not a guarantee; cards marked Confirm need a check with your SPC. OSO links go to official Marine Corps recruiting sites. Insignia art by Draw Your MOS; the OC compass bar is an original mark, not an official insignia. <a href="/#legal">Sources and terms</a></p></div></div>
  <div class="fmap"><div class="wrap">
   <nav aria-label="Sitemap: explore"><h4>Explore</h4><ul><li><a href="/#assess">Butter Bar Compass</a></li><li><a href="/#sample">The report</a></li><li><a href="/#explore">Field guide</a></li><li><a href="/#deck">The deck</a></li><li><a href="/#career">Career map</a></li><li><a href="/rank-ladder/" aria-current="page">Rank ladder</a></li><li><a href="/#tracker">Path tracker</a></li></ul></nav>
-  <nav aria-label="Sitemap: understand"><h4>Understand</h4><ul><li><a href="/#ops">Ops terms &amp; graphics</a></li><li><a href="/#change">Outlook</a></li><li><a href="/#compete">Standing &amp; competitiveness</a></li><li><a href="/#story">My story</a></li><li><a href="/#how">How it works</a></li><li><a href="/#mentor">Find a mentor</a></li><li><a href="/share-your-story/">Share your Sea Story</a></li></ul></nav>
+  <nav aria-label="Sitemap: understand"><h4>Understand</h4><ul><li><a href="/#ops">Ops terms &amp; graphics</a></li><li><a href="/#change">Outlook</a></li><li><a href="/#compete">Standing &amp; competitiveness</a></li><li><a href="/#story">My story</a></li><li><a href="/#how">How it works</a></li><li><a href="/#mentor">Find a mentor</a></li><li><a href="/share-your-story/">Become a mentor</a></li></ul></nav>
   <nav aria-label="Sitemap: Colonel of Cards"><h4>Colonel of Cards</h4><ul><li><a href="https://colonelofcards.com">First Hand</a></li><li><a href="https://colonelofcards.com">Drone Deck</a></li><li><a href="https://colonelofcards.com">Commission Series</a></li><li><a href="https://milmentor.com">Find a mentor (MilMentor)</a></li></ul></nav>
   <nav aria-label="Sitemap: legal"><h4>Legal</h4><ul><li><a href="/#legal">Terms of use</a></li><li><a href="/#legal">Privacy</a></li><li><a href="/#legal">Analytics settings</a></li><li><a href="/#legal">Disclaimers</a></li><li><a href="/#legal">Sources</a></li></ul></nav>
  </div></div>
- <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.3 · 2 Dec 2026</span></div></div>
+ <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.4 · 2 Dec 2026</span></div></div>
 </footer>
 
 <script>
@@ -387,6 +404,7 @@ function pan(){
  ${from.length?`<h3>Comes from</h3><div class="chips">${ch(from.map(x=>x.c),true)}</div>`:""}
  ${d.to&&d.to.some(c=>byC[c]&&(cross||onT(byC[c])))?`<h3>Leads to</h3><div class="chips">${ch(d.to,cross)}</div>`:""}
  ${d.f?`<p class="src"><b>Confirm:</b> availability for your class or year isn't published; check with your SPC, OSO or the current manual.</p>`:""}
+ ${d.k!=="board"&&d.k!=="contract"?`<a class="rmentor" href="/share-your-story/?src=rank_ladder&mos=${encodeURIComponent(d.c.replace(/L$/,""))}" data-from="rank_ladder_card"><span>Hold ${esc(d.c.replace(/L$/,""))}? Tell lieutenants what it's really like.</span><b>Build your mentor card →</b></a>`:""}
  <p class="src">Source: ${src}</p>`;
 }
 function fix(){const d=byC[st.sel];if(d&&ok(d,st.rank,st.track))return;const l=D.filter(x=>ok(x,st.rank,st.track));st.sel=l.length?l[0].c:null}
@@ -407,5 +425,6 @@ fromHash();addEventListener("hashchange",()=>{fromHash();draw()});
 draw();
 }
 </script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="/share-your-story/"]');if(a&&window.trk)trk('become_mentor_click',{from:a.dataset.from||'link'})},true);</script>
 </body>
 </html>

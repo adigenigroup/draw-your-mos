@@ -673,6 +673,51 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
  .dcard .small{display:none}
  .mentorstrip{padding:12px 14px;gap:8px}
 }
+
+/* v4.4 mentor CTAs */
+.mcta{position:relative;overflow:hidden}
+.mctagrid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center}
+.mcta .audtag{background:#C4AB70;color:#151D21}
+.mcta h2{color:#fff;font-size:clamp(38px,5.4vw,64px);line-height:1.02;margin:14px 0 14px}
+.mcta h2 span{color:#C4AB70}
+.mcta .lead{color:#d9e0e1;max-width:620px}
+.mpts{list-style:none;padding:0;margin:22px 0 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mpts li{border:1px solid #C4AB7055;border-radius:10px;padding:12px 14px;background:#ffffff08}
+.mpts b{display:block;font-family:'Barlow Condensed',Inter,sans-serif;font-size:24px;color:#C4AB70;line-height:1.1}
+.mpts span{font-size:14px;color:#c9d1d3}
+.mcta .btn.big{font-size:18px;min-height:56px;padding:14px 26px;box-shadow:0 8px 24px #0006}
+.mcta .btn.ghost{border-color:#EDF0E9;color:#EDF0E9}
+.mcta .micro{margin-top:14px}
+.mstack{position:relative;display:block;max-width:400px;margin:0 auto;text-decoration:none!important;color:inherit!important;padding:18px 18px 0 0}
+.mstack .bk{position:absolute;inset:18px 18px 0 0;border-radius:16px;border:2px solid #C4AB7088;background:#1d2a30}
+.mstack .bk.b1{transform:rotate(7deg) translate(18px,6px)}
+.mstack .bk.b2{transform:rotate(3.5deg) translate(9px,3px);background:#22323a}
+.mcd{position:relative;background:#EDF0E9;color:#151D21;border-radius:16px;border:3px solid #C4AB70;padding:18px 18px 14px;box-shadow:0 18px 40px #0008;transition:transform .2s}
+.mstack:hover .mcd{transform:translateY(-4px) rotate(-1deg)}
+.mcd-top{display:flex;align-items:center;gap:10px}
+.mcd-suit{font-size:26px;line-height:1}
+.mcd-code{font-family:'Barlow Condensed',Inter,sans-serif;font-weight:700;font-size:30px;line-height:1}
+.mcd-tag{margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#151D21;color:#C4AB70;padding:4px 8px;border-radius:4px}
+.mcd-per{font-family:'Barlow Condensed',Inter,sans-serif;font-weight:700;font-size:24px;margin:8px 0 6px}
+.mcd-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.mcd-meta span{font-size:12px;font-weight:600;border:1px solid #151D2233;border-radius:999px;padding:3px 9px}
+.mcd-tabs{display:flex;gap:4px;border-bottom:2px solid #151D2222;margin-bottom:10px}
+.mcd-tabs span{font-size:12.5px;font-weight:600;padding:5px 8px;color:#52636A}
+.mcd-tabs .on{color:#151D21;border-bottom:3px solid #C4AB70;margin-bottom:-2px}
+.mcd-q{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:#2f5a5d;margin-top:8px}
+.mcd p{font-size:14px;margin:3px 0 0;line-height:1.45}
+.mcd-foot{margin-top:12px;padding-top:10px;border-top:1px dashed #151D2233;font-size:13px;font-weight:700;color:#2f5a5d}
+.storycta{margin-top:22px;padding:20px 22px;border-radius:14px;background:#151D21;color:#ECE7DC;border-left:6px solid #C4AB70}
+.storycta h3{color:#fff;margin:0 0 6px}
+.storycta p{margin:0 0 14px;color:#c9d1d3}
+.storycta .btn.ghost{border-color:#EDF0E9;color:#EDF0E9}
+.dmentor{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:16px;padding:14px 16px;border-radius:12px;background:#477C80;color:#fff!important;text-decoration:none!important}
+.dmentor b{margin-left:auto}
+.dmentor:hover{background:#3c6265}
+.mmenu a.mm-mentor{color:#C4AB70;font-weight:700}
+.fcta .btn.teal{color:#fff}
+@media (max-width:900px){.mctagrid{grid-template-columns:1fr}.mstack{max-width:360px}}
+@media (max-width:600px){.mpts{grid-template-columns:1fr;gap:8px}.mpts li{display:flex;gap:10px;align-items:baseline;padding:10px 12px}.mpts b{font-size:20px;min-width:74px}.mcta .row .btn{width:100%}.mstack{max-width:300px}.mcd p{font-size:13px}}
 </style>
 <!-- Google Analytics 4 · property "Draw Your MOS" · stream drawyourmos.com
      Loads only on drawyourmos.com (or any host with ?ga_debug=1, which also turns on DebugView).
@@ -720,7 +765,7 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
   </div>
   <a class="mtrk" href="#tracker">Path Tracker</a><button class="menubtn" id="menubtn" aria-expanded="false" aria-controls="mmenu">Menu</button><a class="btn sm" href="#assess">Draw my free hand</a>
  </div>
- <div class="mmenu" id="mmenu"><a href="#assess">Take the Compass</a><a href="#sample">The Report</a><a href="#explore">Field Guide</a><a href="#deck">The Deck</a><a href="#career">Career Map</a><a href="/rank-ladder/">Rank Ladder</a><a href="#change">Outlook</a><a href="#compete">Standing</a><a href="#tracker">Path Tracker</a><a href="#story">My Story</a><a href="#mentor">Find a mentor</a><a href="#legal">Terms &amp; sources</a><a href="https://colonelofcards.com">Colonel of Cards</a></div>
+ <div class="mmenu" id="mmenu"><a href="#assess">Take the Compass</a><a href="#sample">The Report</a><a href="#explore">Field Guide</a><a href="#deck">The Deck</a><a href="#career">Career Map</a><a href="/rank-ladder/">Rank Ladder</a><a href="#change">Outlook</a><a href="#compete">Standing</a><a href="#tracker">Path Tracker</a><a href="#story">My Story</a><a href="#mentor">Find a mentor</a><a class="mm-mentor" href="/share-your-story/?src=menu">Become a mentor →</a><a href="#legal">Terms &amp; sources</a><a href="https://colonelofcards.com">Colonel of Cards</a></div>
 </nav>
 <div id="landing">
 
@@ -728,7 +773,7 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
    <div class="eyebrow">The Butter Bar Compass · a free career-fit assessment</div>
    <h1>Your first MOS is a big call. <span style="color:#C4AB70">Make it an informed one.</span></h1>
    <p class="lead">For Marine officer candidates and lieutenants. In ten minutes, the Butter Bar Compass matches you against all 24 officer career fields and gives you a free report<span class="mhide">: your five best fits, a realism check on each, and a 30-year career map</span>.</p>
-   <div class="row"><a class="btn" href="#assess">Take the free assessment →</a><a class="btn ghost menteeg" href="#mentor" data-aud="mentee" data-from="hero">Find a mentor</a><a class="btn teal" href="#become-a-mentor" data-aud="mentor" data-from="hero">Become a mentor →</a></div>
+   <div class="row"><a class="btn" href="#assess">Take the free assessment →</a><a class="btn ghost menteeg" href="#mentor" data-aud="mentee" data-from="hero">Find a mentor</a><a class="btn teal" href="/share-your-story/?src=hero" data-aud="mentor" data-from="hero">Become a mentor →</a></div>
    <div class="micro">Free · about 10 minutes · no account · email unlocks your report</div>
    <div class="forrow" aria-label="Who it's for"><span class="fl">Built for</span><span class="pill"><i></i>Pre-OCS</span><span class="pill"><i></i>At OCS</span><span class="pill"><i></i>Commissioned</span><span class="pill on"><i></i>At TBS</span></div>
   </div><div class="visC" id="cmp"><div class="dialw"><svg viewBox="-20 -20 500 500" role="img" aria-label="The Butter Bar Compass. Officer occupational fields sit around the dial like a clock; the needle shows each field's unit symbol and warfighting function.">
@@ -838,6 +883,36 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
  </div>
 </section>
 
+<!-- MENTOR CTA BAND (v4.4) -->
+<section class="band navyband mcta" id="mentor-cta">
+ <div class="wrap mctagrid">
+  <div>
+   <span class="audtag">For captains, majors and above</span>
+   <h2>Be someone's <span>Captain Cogan.</span></h2>
+   <p class="lead">Right now a lieutenant at TBS is ranking 24 fields on hallway rumors. Ten minutes of your answers becomes a mentor card they can read before the board, and an introduction when they're weighing your field.</p>
+   <ul class="mpts">
+    <li><b>10 minutes</b><span>Answer the questions lieutenants actually ask</span></li>
+    <li><b>Persona</b><span>Your card shows your MOS persona, not your name</span></li>
+    <li><b>One call</b><span>Opt in and we introduce you through MilMentor</span></li>
+   </ul>
+   <div class="row" style="justify-content:flex-start"><a class="btn big" href="/share-your-story/?src=home_band" data-aud="mentor" data-from="home_band">Build my mentor card →</a><button class="btn ghost" type="button" id="mshare" data-from="home_band">Send to an officer you know</button></div>
+   <div class="micro">Active, Reserve, retired or veteran · only starred questions are required</div>
+  </div>
+  <a class="mstack" href="/share-your-story/?src=home_card" data-aud="mentor" data-from="home_card" aria-label="See the example mentor cards">
+   <span class="bk b1" aria-hidden="true"></span><span class="bk b2" aria-hidden="true"></span>
+   <div class="mcd">
+    <div class="mcd-top"><span class="mcd-suit">♠</span><span class="mcd-code">0302</span><span class="mcd-tag">Mentor card</span></div>
+    <div class="mcd-per">The Infantry Officer</div>
+    <div class="mcd-meta"><span>LtCol</span><span>20 years</span><span>TBS list: 1st choice</span></div>
+    <div class="mcd-tabs" aria-hidden="true"><span class="on">Snapshot</span><span>Day to day</span><span>Stories</span><span>Advice</span></div>
+    <div class="mcd-q">Will I lead Marines right away?</div><p>Rifle platoon commander, 30 to 50 Marines, working for the company CO.</p>
+    <div class="mcd-q">What's the hardest school?</div><p>IOC. Show up fit, get reps on land nav at TBS, and practice briefing a plan out loud.</p>
+    <div class="mcd-foot">Example card · see all four →</div>
+   </div>
+  </a>
+ </div>
+</section>
+
 <!-- FINAL: TWO CTAS -->
 <section class="band final" id="final">
  <div class="wrap">
@@ -860,7 +935,7 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
     <p class="small" style="margin:10px 0 0;color:#b7c2c4">Mentoring happens on MilMentor, free for the military community.</p>
    </div>
   </div>
-  <a class="mentorstrip" href="#become-a-mentor" data-aud="mentor" data-from="final_strip"><span class="audtag">For officers &amp; veterans</span><span>Been there? <b>Become a mentor</b> and steer the next class.</span><span class="go">Become a mentor →</span></a>
+  <a class="mentorstrip" href="/share-your-story/?src=final_strip" data-aud="mentor" data-from="final_strip"><span class="audtag">For officers &amp; veterans</span><span>Been there? <b>Build your mentor card in 10 minutes</b> and steer the next class.</span><span class="go">Build my mentor card →</span></a>
  </div>
 </section>
 
@@ -1031,7 +1106,8 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
    <p>From there my path was anything but linear. I went from TBS to the Scout Sniper Unit Leaders Course and the Ground Intelligence Officer Course, then to 1st Light Armored Reconnaissance Battalion as the battalion intelligence officer. I deployed to Afghanistan with them, and I advised the Mongolian Army in Ulaanbaatar. Then I left active duty and went back to Afghanistan for two more years as a civilian intelligence contractor.</p>
    <p>In the reserves I led a scout sniper platoon, ran intelligence and then operations for 1st Battalion, 23rd Marines, and advised the Georgian Armed Forces in the Republic of Georgia. I stepped away to the IRR, started two companies, came back, and served in the inspector general's office, as an assistant inspector-instructor with exercises in the Philippines, and as head of Marine Corps partnerships at the Defense Innovation Unit. Along the way I finished Command and Staff College and Air War College, and rode a motorcycle through 75 countries. No flowchart would have predicted any of it, and each detour taught me something the straight path wouldn't have. That's the point of the career map on this page. Your first card shapes your first tour, not your whole life.</p>
    <p>Today I build tactical decision games, the Colonel of Cards Commission Series and the Drone Deck, because the best way to find out who you are as a leader is to make decisions, fast and often. This Compass is the same idea in a different form. I want every lieutenant to walk into that conversation with their SPC the way I wish I had: knowing themselves, knowing the fields, and holding evidence instead of hope.</p>
-   <p><b>And if no one has done for you what Captain Cogan did for me, keep reading. That's what the mentor link below is for.</b></p>
+   <p><b>And if no one has done for you what Captain Cogan did for me, that's what the links below are for.</b></p>
+   <div class="storycta"><h3>Already wearing the bars? Be someone's Captain Cogan.</h3><p>Captains, majors and above: answer the questions lieutenants ask about your MOS. Ten minutes, persona not name.</p><div class="row" style="justify-content:flex-start"><a class="btn" href="/share-your-story/?src=story" data-aud="mentor" data-from="story">Build my mentor card →</a><a class="btn ghost" href="#mentor" data-aud="mentee" data-from="story">I'm a lieutenant: find a mentor</a></div></div>
   </div>
  </div>
 </section>
@@ -1073,7 +1149,7 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
    <p class="lead" style="max-width:760px">Every lieutenant deserves a Captain Cogan. Draw Your MOS gets you ready; MilMentor is where you meet the mentor. It's free for the military community.</p>
    <div class="aud2 hero2">
     <a class="aud mentee" href="https://milmentor.com" data-aud="mentee" data-from="mentor_hero"><span class="audtag">For candidates &amp; lieutenants</span><b>Find a mentor</b><span class="audp">Take the Compass first, then bring your hand.</span><span class="audgo">Find a mentor on MilMentor →</span></a>
-    <a class="aud mentor" href="#mentor" data-scroll="mentorside" data-aud="mentor" data-from="mentor_hero"><span class="audtag">For officers &amp; veterans</span><b>Become a mentor</b><span class="audp">Captains, majors and above: steer the next class.</span><span class="audgo">How to mentor ↓</span></a>
+    <a class="aud mentor" href="/share-your-story/?src=mentor_hero" data-aud="mentor" data-from="mentor_hero"><span class="audtag">For officers &amp; veterans</span><b>Become a mentor</b><span class="audp">Captains, majors and above: build your mentor card in 10 minutes.</span><span class="audgo">Build my mentor card →</span></a>
    </div>
   </div>
  </section>
@@ -1124,8 +1200,8 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
  </section>
  <section class="band mentorband" id="mentorside">
   <div class="wrap grid2" style="align-items:center">
-   <div><span class="audtag">For officers &amp; veterans</span><h2>Become a mentor.</h2><p>One call can change a lieutenant's first tour. Sign up to mentor on MilMentor, and send us a moment from your career so the next class can read it.</p></div>
-   <div class="row"><a class="btn mbtn" href="https://milmentor.com" data-aud="mentor" data-from="mentor_band">Mentor on MilMentor →</a><a class="btn ghost" href="mailto:info@adigenigroup.com?subject=Sea%20Story" data-aud="mentor" data-from="mentor_story">Share your story</a></div>
+   <div><span class="audtag">For officers &amp; veterans</span><h2>Be someone's Captain Cogan.</h2><p>One call can change a lieutenant's first tour. Build your mentor card in about 10 minutes: your answers show under your MOS persona, not your name, and we can introduce you through MilMentor when a lieutenant is weighing your field.</p></div>
+   <div class="row"><a class="btn mbtn" href="/share-your-story/?src=mentor_band" data-aud="mentor" data-from="mentor_band">Build my mentor card →</a><a class="btn ghost" href="https://milmentor.com" data-aud="mentor" data-from="mentor_band_mm">Mentor on MilMentor →</a></div>
    <p class="small" style="grid-column:1/-1;margin:0;color:#d7e6e6">Prefer email? info@adigenigroup.com</p>
   </div>
  </section>
@@ -1208,15 +1284,15 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
 <footer class="site" id="sitefoot">
  <div class="fcta"><div class="wrap">
   <div><div class="fbrand"><svg width="54" height="54" viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="3" width="24" height="34" rx="4" fill="none" stroke="#C4AB70" stroke-width="2.2"/><rect x="13.5" y="16.5" width="13" height="7" rx="1.2" fill="#C4AB70"/><g stroke="#EDF0E9" stroke-width="1.6" stroke-linecap="round"><line x1="20" y1="8" x2="20" y2="12"/><line x1="20" y1="28" x2="20" y2="32"/><line x1="1" y1="20" x2="6" y2="20"/><line x1="34" y1="20" x2="39" y2="20"/></g></svg><b>DrawYour<span style="color:#C4AB70">MOS</span></b></div><p style="margin:10px 0 0;color:#c9d1d3">Draw your MOS. Map your mission. A free career pathway report for future and new officers, from the Colonel of Cards.</p></div>
-  <div class="row" style="justify-content:flex-start"><a class="btn" href="#assess" style="color:#151D21">Take the Butter Bar Compass →</a><a class="btn ghost" href="https://colonelofcards.com" style="color:#EDF0E9">Shop Colonel of Cards</a></div>
+  <div class="row" style="justify-content:flex-start"><a class="btn" href="#assess" style="color:#151D21">Take the Butter Bar Compass →</a><a class="btn teal" href="/share-your-story/?src=footer" data-aud="mentor" data-from="footer">Become a mentor →</a><a class="btn ghost" href="https://colonelofcards.com" style="color:#EDF0E9">Shop Colonel of Cards</a></div>
  </div></div>
  <div class="fmap"><div class="wrap">
   <nav aria-label="Sitemap: explore"><h4>Explore</h4><ul><li><a href="#assess">Butter Bar Compass</a></li><li><a href="#sample">The report</a></li><li><a href="#explore">Field guide</a></li><li><a href="#deck">The deck</a></li><li><a href="#career">Career map</a></li><li><a href="/rank-ladder/">Rank ladder</a></li><li><a href="#tracker">Path tracker</a></li></ul></nav>
-  <nav aria-label="Sitemap: understand"><h4>Understand</h4><ul><li><a href="#ops">Ops terms &amp; graphics</a></li><li><a href="#change">Outlook</a></li><li><a href="#compete">Standing &amp; competitiveness</a></li><li><a href="#story">My story</a></li><li><a href="#how">How it works</a></li><li><a href="#mentor">Find a mentor</a></li><li><a href="/share-your-story/">Share your Sea Story</a></li></ul></nav>
+  <nav aria-label="Sitemap: understand"><h4>Understand</h4><ul><li><a href="#ops">Ops terms &amp; graphics</a></li><li><a href="#change">Outlook</a></li><li><a href="#compete">Standing &amp; competitiveness</a></li><li><a href="#story">My story</a></li><li><a href="#how">How it works</a></li><li><a href="#mentor">Find a mentor</a></li><li><a href="/share-your-story/">Become a mentor</a></li></ul></nav>
   <nav aria-label="Sitemap: Colonel of Cards"><h4>Colonel of Cards</h4><ul><li><a href="https://colonelofcards.com">First Hand</a></li><li><a href="https://colonelofcards.com">Drone Deck</a></li><li><a href="https://colonelofcards.com">Commission Series</a></li><li><a href="https://milmentor.com">Find a mentor (MilMentor)</a></li></ul></nav>
   <nav aria-label="Sitemap: legal"><h4>Legal</h4><ul><li><a href="#legal">Terms of use</a></li><li><a href="#legal">Privacy</a></li><li><a href="#legal">Analytics settings</a></li><li><a href="#legal">Disclaimers</a></li><li><a href="#legal">Sources</a></li></ul></nav>
  </div></div>
- <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.3 · 2 Dec 2026</span></div></div>
+ <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.4 · 2 Dec 2026</span></div></div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 <form name="compass-report" data-netlify="true" netlify-honeypot="bot-field" hidden>
@@ -1697,7 +1773,7 @@ function openMOS(m){
  <div class="two"><div><h4>First two years</h4><p class="small">${esc(m.first)}</p><p class="small"><b>School:</b> ${esc(m.sch)}</p></div><div><h4>Who it fits</h4><p class="small">${esc(m.thr)}</p><p class="small">${esc(m.str)}</p></div></div>${m.ff?`<div class="ffbox"><div class="ffk">From the field</div><p class="small"><b>First-tour reality:</b> ${esc(m.ff.first)}</p><div class="two"><div><h4>A day looks like</h4><ul class="small">${m.ff.day.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>What people get wrong</h4><ul class="small">${m.ff.myth.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><p class="note" style="margin:6px 0 0">${esc(m.ff.who)} <a href="#mentor">Talk to an officer in this field →</a></p></div>`:''}
  <h4>Career path</h4><div class="path">${m.path.map((p,k)=>`<div><b>${['Lieutenant','Captain','Major','Lt Col +'][k]}</b>${esc(p)}</div>`).join('')}</div>
  <h4>Field profile</h4><div class="bars">${m.p.map((v,i)=>`<div class="bar"><span>${DIMS[i].n}</span><div class="tr"><i style="width:${v}%"></i>${S.done?`<em style="left:calc(${profile()[i]}% - 2px)"></em>`:''}</div></div>`).join('')}</div>
- <p class="note" style="margin-top:8px">${S.done?'The gold tick shows your score on each dimension. ':''}Profiles are an expert draft, being calibrated with officers from each field. Seat levels are qualitative estimates, not quotas.</p>`:`<p>${esc(m.n)}</p>`}</div>`;
+ <p class="note" style="margin-top:8px">${S.done?'The gold tick shows your score on each dimension. ':''}Profiles are an expert draft, being calibrated with officers from each field. Seat levels are qualitative estimates, not quotas.</p>`:`<p>${esc(m.n)}</p>`}<a class="dmentor" href="/share-your-story/?src=deck_card&mos=${encodeURIComponent(m.c)}" data-aud="mentor" data-from="deck_card"><span>Wear ${esc(m.c)}? Tell lieutenants what it's really like.</span><b>Build the mentor card →</b></a></div>`;
  d.showModal();d.querySelector('.close').onclick=()=>d.close();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-c],[data-l]');if(!b||!b.closest('.deck'))return;const m=b.dataset.c?M.find(x=>x.c===b.dataset.c):LATER.find(x=>x.c===b.dataset.l);if(m)openMOS(m)});
@@ -1868,6 +1944,19 @@ if(S.unlocked&&S.done&&S.pri.length===3)deal(true);
 }
 
 
+</script>
+<script>
+/* v4.4: send the mentor page to an officer; GA for mentor-card links */
+(function(){
+ var b=document.getElementById('mshare');if(!b)return;
+ b.addEventListener('click',async function(){
+  var u='https://drawyourmos.com/share-your-story/?src=officer_share',t='Lieutenants are choosing their MOS. Ten minutes of your answers becomes a mentor card they can read before the board.';
+  window.trk&&trk('mentor_share_click',{section:'home_band'});
+  try{if(navigator.share){await navigator.share({title:'Be someone\'s Captain Cogan',text:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(t+' '+u);(typeof toast==='function'?toast:function(){})('Link copied. Send it to an officer you know.')}catch(e){location.href='mailto:?subject='+encodeURIComponent('Be someone\'s Captain Cogan')+'&body='+encodeURIComponent(t+'\n\n'+u)}
+ });
+})();
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="/share-your-story/"]');if(a&&window.trk)trk('become_mentor_click',{from:a.dataset.from||'link',link_text:a.textContent.trim().slice(0,80)})},true);
 </script>
 </body>
 </html>
