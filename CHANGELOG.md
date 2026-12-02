@@ -1,5 +1,13 @@
 # Changelog
 
+## v4.4 · 2 Dec 2026 (mentor CTAs)
+
+- **New home-page band "Be someone's Captain Cogan."** (`#mentor-cta`, above the final CTAs): three proof points (10 minutes, persona not name, MilMentor introduction), a big "Build my mentor card →" button, an example 0302 mentor card that links to the four examples, and "Send to an officer you know" (native share, or copies the link; `?src=officer_share`).
+- Every "Become a mentor" path now goes to `/share-your-story/` with a `?src=` tag: hero button, mobile menu (new item), final strip, Tim's story (new CTA box), Mentors page hero card and teal band (the old `mailto:` "Share your story" button is gone), footer CTA row (new teal button), footer sitemap ("Become a mentor").
+- Field guide MOS cards and Rank Ladder MOS cards: "Wear/Hold 0302? Build the mentor card →" with `?mos=`, which pre-fills the primary MOS on the mentor form.
+- Rank Ladder: teal mentor band above the OSO band and a "Become a mentor" footer button.
+- GA4: `become_mentor_click` (with `from`), `mentor_share_click`.
+
 ## v4.3 · 2 Dec 2026
 
 - **Become a Compass mentor** (`/share-your-story/`): mentor intake built on the questions a TBS lieutenant actually asked (Dec 2026 call). Click through 4 example mentor cards (one per suit) with Snapshot, Day to day, Stories and Advice tabs; "What lieutenants ask" chips jump to the answer on the card. The form is grouped by those questions (first tour, schools and duty stations, stories, advice), with a live preview of the officer's own card, a MilMentor sign-up step, an introduction opt-in for matching with lieutenants, persona-only credit by default, and publish and OPSEC consent. Submissions go to the Netlify form `sea-story`; thank-you page at `/share-your-story/thanks/`. Use `?src=` to tag shared links.
