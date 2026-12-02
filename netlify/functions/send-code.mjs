@@ -1,4 +1,5 @@
-// POST /api/send-code  { email, name }  ->  { token }
+// POST /api/send-code  { email, name, purpose? }  ->  { token }
+// purpose 'mentor' sends the mentor-card wording; anything else is the Compass report wording.
 // Emails a 6-digit code. Stateless: the token is an HMAC of email + code + expiry.
 import crypto from 'node:crypto';
 
@@ -8,7 +9,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export default async (req) => {
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
-  const { email, name } = await req.json().catch(() => ({}));
+  const { email, name, purpose } = await req.json().catch(() => ({}));
   const em = String(email || '').trim().toLowerCase();
   if (!EMAIL_RE.test(em) || em.length > 254) return json({ error: 'Enter a valid email address.' }, 400);
 
@@ -21,13 +22,16 @@ export default async (req) => {
   const code = String(crypto.randomInt(0, 1_000_000)).padStart(6, '0');
   const exp = Date.now() + 15 * 60 * 1000;
   const sig = crypto.createHmac('sha256', secret).update(`${em}|${code}|${exp}`).digest('hex');
-  const first = String(name || '').trim().slice(0, 40).replace(/[<>&"']/g, '');
+  const first = String(name || '').trim().split(/\s+/)[0].slice(0, 40).replace(/[<>&"']/g, '');
+  const mentor = purpose === 'mentor';
+  const what = mentor ? 'confirm your email and send your mentor card' : 'turn over your Butter Bar Compass hand';
+  const label = mentor ? 'mentor card' : 'Butter Bar Compass';
 
   const html = `<div style="font-family:Inter,Arial,sans-serif;max-width:480px;margin:auto;color:#14252D">
     <div style="background:#14252D;color:#C6A46B;padding:18px 22px;border-bottom:4px solid #C6A46B;font-weight:700;font-size:18px">Draw Your MOS</div>
     <div style="padding:22px;background:#F5F2EA">
       <p style="margin:0 0 12px">${first ? `Hi ${first},` : 'Hi,'}</p>
-      <p style="margin:0 0 16px">Here's your code to turn over your Butter Bar Compass hand:</p>
+      <p style="margin:0 0 16px">Here's your code to ${what}:</p>
       <div style="font-size:34px;font-weight:700;letter-spacing:8px;text-align:center;background:#fff;border:2px solid #C6A46B;border-radius:10px;padding:14px">${code}</div>
       <p style="margin:16px 0 0;font-size:13px;color:#4d5a60">It expires in 15 minutes. If you didn't request it, you can ignore this email.</p>
     </div>
@@ -38,9 +42,9 @@ export default async (req) => {
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from, to: [em],
-      subject: `${code} is your Butter Bar Compass code`,
+      subject: `${code} is your ${label} code`,
       html,
-      text: `Your Butter Bar Compass code is ${code}. It expires in 15 minutes.`,
+      text: `Your ${label} code is ${code}. It expires in 15 minutes.`,
     }),
   });
   if (!r.ok) return json({ error: 'We couldn’t send the email. Try again in a minute.' }, 502);
