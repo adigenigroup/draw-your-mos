@@ -40,7 +40,10 @@ export default async (req) => {
       }),
     }).catch(() => {});
   }
-  return json({ ok: true });
+  // Short-lived proof that this address was verified, so /api/send-report can email the PDF (30 days).
+  const rexp = Date.now() + 30 * 24 * 3600 * 1000;
+  const reportToken = `${rexp}.${crypto.createHmac('sha256', secret).update(`rpt|${em}|${rexp}`).digest('hex')}`;
+  return json({ ok: true, reportToken });
 };
 
 export const config = {
