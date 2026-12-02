@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="version" content="4.3">
+<link rel="canonical" href="https://drawyourmos.com/share-your-story/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Become a Compass mentor | Draw Your MOS</title>
+<meta name="description" content="Captains, majors and above: answer the questions lieutenants actually ask about your MOS. Your answers become a mentor card with a persona, not your name.">
+<meta property="og:title" content="Every lieutenant gets lost in land nav | Draw Your MOS">
+<meta property="og:description" content="Your story can be their azimuth. Answer the questions lieutenants ask about your MOS. About 10 minutes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23151D21'/%3E%3Crect x='10' y='5' width='20' height='30' rx='3.5' fill='none' stroke='%23C4AB70' stroke-width='2.4'/%3E%3Crect x='14' y='17' width='12' height='6' rx='1' fill='%23C4AB70'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Become a Compass mentor: intake built on the questions lieutenants actually ask (Zach call, Dec 2026).
+   Same tokens as drawyourmos.com: paper #EDF0E9, navy #151D21, gold #C4AB70, teal #477C80. Barlow Condensed + Inter. */
+:root{color-scheme:light dark;--bg:light-dark(#EDF0E9,#0f1518);--ink:light-dark(#151D21,#ECE7DC);--soft:light-dark(#4d5a60,#a9b3b6);--card:light-dark(#f8faf6,#172026);--line:light-dark(#cdd4ca,#2c3a40);--gold:#C4AB70;--goldd:light-dark(#6f5d2f,#C4AB70);--teal:light-dark(#3c6265,#8db8bb);--navy:#151D21;--grid:rgba(196,171,112,.10)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto}
+.navy{background-color:var(--navy);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px;color:#ECE7DC}
+.hero{padding:clamp(28px,5vw,60px) max(5vw,16px) clamp(32px,5vw,56px)}
+.back{display:inline-block;margin:0 0 18px;font-weight:700;color:#C4AB70;text-decoration:none}.back:hover{text-decoration:underline}
+.kick{font:600 13px "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#C4AB70;margin:0 0 10px}
+.herogrid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:clamp(24px,4vw,56px);align-items:start}
+.hero h1{font-size:clamp(40px,6.4vw,70px);text-wrap:balance}
+.hero h1 em{font-style:normal;color:#C4AB70}
+.hero p.lede{margin:16px 0 0;max-width:58ch;color:#c9d1d3;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{border:1.5px solid #C4AB7066;border-radius:999px;padding:6px 14px;font-size:14px;color:#ECE7DC}
+.asks{margin-top:26px}
+.asks h2{font-size:26px;color:#ECE7DC}
+.asks p{margin:6px 0 12px;color:#a9b3b6;font-size:15px}
+.qchips{display:flex;flex-wrap:wrap;gap:8px}
+.qchips button{font:600 15px Inter,system-ui,sans-serif;min-height:42px;padding:8px 14px;border-radius:999px;border:1.5px solid #C4AB7088;background:#1c272d;color:#ECE7DC;cursor:pointer;text-align:left}
+.qchips button:hover,.qchips button[aria-pressed=true]{background:#C4AB70;color:#151D21;border-color:#C4AB70}
+.cta{display:inline-block;margin-top:24px;background:#C4AB70;color:#151D21;font-weight:700;text-decoration:none;border-radius:10px;padding:14px 24px}
+.car{position:relative}
+.carhead{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font:600 12px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#a9b3b6}
+.carnav{display:flex;align-items:center;gap:10px;margin-top:14px;justify-content:center}
+.carnav button.arrow{width:44px;height:44px;border-radius:50%;border:1.5px solid #C4AB7088;background:#1c272d;color:#ECE7DC;font-size:20px;cursor:pointer}
+.carnav button.arrow:hover{background:#C4AB70;color:#151D21}
+.dots{display:flex;gap:8px}
+.dots button{width:12px;height:12px;border-radius:50%;border:0;padding:0;background:#3a4a52;cursor:pointer}
+.dots button[aria-current=true]{background:#C4AB70;width:28px;border-radius:6px}
+.carcap{text-align:center;font-size:13px;color:#8b979b;margin:10px 0 0}
+.mc{position:relative;background:#F8FAF6;color:#151D21;border-radius:18px;border:2px solid #C4AB70;box-shadow:0 18px 40px rgba(0,0,0,.3);overflow:hidden;text-align:left}
+.mc .top{background-color:#151D21;background-image:linear-gradient(rgba(196,171,112,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(196,171,112,.12) 1px,transparent 1px);background-size:24px 24px;color:#ECE7DC;padding:16px 18px 16px 78px;position:relative;min-height:112px}
+.mc .corner{position:absolute;left:12px;top:14px;width:54px;text-align:center;font:700 20px/1 "Barlow Condensed",Inter,sans-serif;color:#C4AB70}
+.mc .corner i{display:block;font-style:normal;font-size:30px;margin-top:4px}
+.mc .corner.red i{color:#E07A63}
+.mc .ex{position:absolute;right:12px;top:12px;font:600 10px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;background:#C4AB70;color:#151D21;border-radius:999px;padding:3px 8px}
+.mc .tier{font:600 11px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#C4AB70;padding-right:70px}
+.mc .per{font:700 32px/1 "Barlow Condensed",Inter,sans-serif;margin:6px 0 4px}
+.mc .mos{font-size:14px;color:#c9d1d3}
+.mc .stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1.5px solid #cdd4ca}
+.mc .stats div{padding:9px 10px 8px;border-right:1.5px solid #cdd4ca}.mc .stats div:last-child{border-right:0}
+.mc .stats small{display:block;font:600 10px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#4d5a60}
+.mc .stats b{display:block;font-size:14px;line-height:1.25;margin-top:2px}
+.mc .badges{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 0}
+.mc .badges span{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;background:#e3e8df;color:#151D21}
+.mc .badges span.g{background:#C4AB70}.mc .badges span.t{background:#477C80;color:#fff}
+.mc .tabs{display:flex;gap:2px;margin:12px 14px 0;background:#e3e8df;border-radius:10px;padding:3px}
+.mc .tabs button{flex:1;font:700 13px Inter,system-ui,sans-serif;border:0;background:transparent;color:#4d5a60;border-radius:8px;padding:8px 4px;cursor:pointer;min-height:36px}
+.mc .tabs button[aria-selected=true]{background:#151D21;color:#ECE7DC}
+.mc .panel{padding:4px 16px 2px;min-height:300px}
+.mc .row{padding:10px 0 9px;border-bottom:1px dashed #cdd4ca;border-radius:6px;transition:background .3s}
+.mc .row:last-child{border-bottom:0}
+.mc .row h4{margin:0 0 3px;font:700 14px "Barlow Condensed",Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#6f5d2f}
+.mc .row p{margin:0;font-size:14px;line-height:1.45}
+.mc .row p.ph{color:#8a958f;font-style:italic}
+.mc .row .q{display:block;font-size:12px;color:#477C80;font-weight:600;margin-bottom:2px}
+.mc .row.hl{background:#C4AB7033;box-shadow:0 0 0 6px #C4AB7033}
+.mc .places{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.mc .places span{font-size:12px;font-weight:600;border:1.5px solid #cdd4ca;border-radius:6px;padding:2px 7px}
+.mc .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding:10px 16px;background:#EDF0E9;border-top:1.5px solid #cdd4ca;font:500 11px "IBM Plex Mono",ui-monospace,monospace;color:#4d5a60}
+main{padding:clamp(24px,4vw,44px) max(5vw,16px) 56px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start;max-width:1240px;margin:0 auto}
+form#storyForm{display:contents}
+fieldset,.go,.intro{grid-column:1;max-width:820px}
+.intro h2{font-size:clamp(30px,4vw,40px)}
+.intro p{margin:8px 0 18px;color:var(--soft);max-width:62ch}
+aside.preview{grid-column:2;grid-row:1 / span 10;position:sticky;top:16px;align-self:start}
+.pvhead{font:600 12px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:0 0 10px;display:flex;justify-content:space-between;gap:8px}
+.pvhead b{color:var(--goldd);font-weight:600}
+.pvnote{font-size:14px;color:var(--soft);margin:12px 2px 0}
+fieldset{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:22px clamp(16px,3vw,28px) 24px;margin:0 0 22px}
+legend{padding:0 8px;font:700 24px "Barlow Condensed",Inter,sans-serif}
+legend .s{color:var(--goldd);margin-right:6px}
+.answers{margin:0 0 6px;font-size:14px;color:var(--teal);font-weight:600}
+.answers::before{content:"Answers: ";color:var(--soft);font-weight:500}
+.fq{margin:18px 0 0}
+.fq:first-of-type{margin-top:8px}
+label.l,.l{display:block;font-weight:600;margin:0 0 6px}
+.hint{display:block;font-weight:400;font-size:15px;color:var(--soft);margin-top:2px}
+.opt{font-weight:400;color:var(--soft);font-size:14px}
+input[type=text],input[type=email],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+textarea.short{min-height:84px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,.pick input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.pick{position:relative}
+.pick input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pick span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:15px}
+.pick input:checked+span{background:var(--navy);color:#ECE7DC;border-color:var(--navy)}
+@media(prefers-color-scheme:dark){.pick input:checked+span{background:#C4AB70;color:#151D21;border-color:#C4AB70}}
+.count{display:block;text-align:right;font:500 12px "IBM Plex Mono",ui-monospace,monospace;color:var(--soft);margin-top:4px}
+.check{display:flex;gap:12px;align-items:flex-start;margin:14px 0 0}
+.check input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#151D21}
+.note{font-size:15px;color:var(--soft);background:light-dark(#e3e8df,#1b262c);border-left:4px solid var(--gold);border-radius:8px;padding:12px 14px;margin:14px 0 0}
+.mm{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;background:var(--bg);border:1.5px dashed var(--gold);border-radius:12px;padding:14px 16px;margin:6px 0 0}
+.mm p{margin:0;flex:1 1 260px;font-size:15px}
+a.mmbtn{display:inline-block;background:#151D21;color:#ECE7DC;font-weight:700;text-decoration:none;border-radius:10px;padding:12px 18px}
+@media(prefers-color-scheme:dark){a.mmbtn{background:#C4AB70;color:#151D21}}
+.go{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+button.btn{font:700 18px Inter,system-ui,sans-serif;background:#C4AB70;color:#151D21;border:0;border-radius:10px;padding:16px 30px;min-height:54px;cursor:pointer}
+.err{color:light-dark(#9b2c1f,#f08a78);font-weight:600;display:none;margin:0}
+.hp{position:absolute;left:-9999px}
+footer{background:#0f1518;color:#8b979b;font:500 12px "IBM Plex Mono",ui-monospace,Menlo,monospace;padding:20px max(5vw,16px) 28px}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer a{color:#EDF0E9;text-decoration:none}
+@media(max-width:1020px){.herogrid,.layout{grid-template-columns:minmax(0,1fr)}.car{max-width:420px;margin:0 auto;width:100%}aside.preview{grid-column:1;grid-row:auto;position:static;max-width:420px;margin:0 auto 22px;width:100%}}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.mc .row{transition:none}}
+/* site footer: same as drawyourmos.com (v4.3) */
+footer.site{background:#0f1518;color:#b7c2c4;font-size:14px;padding:0;border:0}
+footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover,footer.site a[aria-current]{color:#C4AB70}
+.fcta{background:#151D21;border-bottom:1px solid #C4AB7044;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+.fcta .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.fcta .row{display:flex;gap:12px;flex-wrap:wrap}
+.fcta .btn{background:#C4AB70;border-color:#C4AB70;color:#151D21!important;border-radius:8px}
+.fcta .btn.ghost{background:transparent;color:#EDF0E9!important}
+.fbrand{display:flex;align-items:center;gap:14px}
+.fbrand b{font:700 clamp(30px,4vw,44px) "Barlow Condensed",Inter,sans-serif;color:#EDF0E9}
+.fnote{padding:20px max(5vw,16px) 0}.fnote p{margin:0;font-size:13px;line-height:1.5;color:#8b979b;max-width:90ch}.fnote a{text-decoration:underline!important}
+.fmap{padding:28px max(5vw,16px) 20px}
+.fmap .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.fmap h4{font:600 12px "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#C4AB70;margin:0 0 10px}
+.fmap ul{list-style:none;margin:0;padding:0}.fmap li{padding:5px 0}
+.fbar{border-top:1px solid #ffffff14;padding:16px max(5vw,16px) 26px;font:500 12px "IBM Plex Mono",ui-monospace,Menlo,monospace;color:#8b979b}
+.fbar .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.fcta .wrap{grid-template-columns:minmax(0,1fr)}.fmap .wrap{grid-template-columns:1fr 1fr}}
+</style>
+<script>
+/* GA4, same rules as index.html: drawyourmos.com only (or ?ga_debug=1), off with dym-ga-optout or Global Privacy Control. No personal data. */
+(function(){var ID='G-T56W5H905L',KEY='dym-ga-optout';window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+var prod=/(^|\.)drawyourmos\.com$/.test(location.hostname),dbg=/[?&]ga_debug=1/.test(location.search),off=false;
+try{off=localStorage.getItem(KEY)==='1'}catch(e){}if(navigator.globalPrivacyControl)off=true;
+window.trk=function(n,p){if(!window.__gaOn)return;try{gtag('event',n,p||{})}catch(e){}};
+if(off||!(prod||dbg))return;window.__gaOn=true;gtag('js',new Date());var cfg={};if(dbg)cfg.debug_mode=true;gtag('config',ID,cfg);
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);})();
+</script>
+</head>
+<body>
+<header class="navy hero"><div class="wrap herogrid">
+ <div>
+  <a class="back" href="/">← Draw Your MOS</a>
+  <p class="kick">For captains, majors and above</p>
+  <h1>Every lieutenant gets lost in land nav. <em>Your story can be their azimuth.</em></h1>
+  <p class="lede">Lieutenants choose their first MOS with almost no inside view. Answer the questions they actually ask, and we'll turn your answers into a mentor card with your persona, not your name. When a lieutenant is weighing your field, we can introduce you through MilMentor.</p>
+  <div class="chips"><span>About 10 minutes</span><span>Only starred questions are required</span><span>Persona, not your name</span></div>
+  <div class="asks">
+   <h2>What lieutenants ask</h2>
+   <p>These came straight from a TBS lieutenant's list. Tap one to see where it's answered on the card.</p>
+   <div class="qchips" id="qchips">
+    <button type="button" data-tab="snap" data-row="billet">Will I lead Marines right away?</button>
+    <button type="button" data-tab="day" data-row="week">What does a typical week look like?</button>
+    <button type="button" data-tab="snap" data-row="pipe">What's the hardest school, and how do I prepare?</button>
+    <button type="button" data-tab="snap" data-row="where">Where could I be stationed?</button>
+    <button type="button" data-tab="day" data-row="wrong">What do people get wrong?</button>
+    <button type="button" data-tab="story" data-row="ntt">What if I don't get my pick?</button>
+    <button type="button" data-tab="adv" data-row="stand">How do I stand out?</button>
+    <button type="button" data-tab="adv" data-row="ask">What should I ask a mentor?</button>
+   </div>
+  </div>
+  <a class="cta" href="#storyForm">Build my mentor card ↓</a>
+ </div>
+ <div class="car" id="car" aria-roledescription="carousel" aria-label="Example mentor cards">
+  <div class="carhead"><span>Example mentor cards</span><span id="carCount">1 of 4</span></div>
+  <div id="carCard"></div>
+  <div class="carnav"><button type="button" class="arrow" id="prev" aria-label="Previous card">‹</button><div class="dots" id="dots"></div><button type="button" class="arrow" id="next" aria-label="Next card">›</button></div>
+  <p class="carcap">Examples written to show the format. Real cards from mentors replace these.</p>
+ </div>
+</div></header>
+
+<main><div class="layout">
+ <div class="intro"><h2>Build your mentor card</h2><p>Each section answers a question lieutenants ask. Write the way you'd talk to one over coffee. Short is fine, and anything you skip just won't show on your card.</p></div>
+<form name="sea-story" method="POST" action="/share-your-story/thanks/" data-netlify="true" netlify-honeypot="bot-field" id="storyForm" novalidate>
+ <input type="hidden" name="form-name" value="sea-story">
+ <input type="hidden" name="src" id="src" value="">
+ <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+ <fieldset>
+  <legend><span class="s">♠</span>About you</legend>
+  <div class="two fq">
+   <div><label class="l" for="name">Name *<span class="hint">For us only. Not shown on your card.</span></label><input type="text" id="name" name="name" autocomplete="name" required></div>
+   <div><label class="l" for="email">Email *<span class="hint">For follow-up and introductions.</span></label><input type="email" id="email" name="email" autocomplete="email" required></div>
+  </div>
+  <div class="two fq">
+   <div><label class="l" for="rank">Rank (current or at retirement) *</label>
+    <select id="rank" name="rank" required><option value="">Choose one</option><option>Capt</option><option>Maj</option><option>LtCol</option><option>Col</option><option>General officer</option><option>Warrant officer / Marine Gunner</option><option>1stLt</option><option>Other</option></select></div>
+   <div><label class="l" for="years">Years of service <span class="opt">(optional)</span></label><input type="text" id="years" name="years" inputmode="numeric" maxlength="3" placeholder="e.g. 12"></div>
+  </div>
+  <div class="fq"><span class="l" id="statusL">Status *</span>
+   <div class="picks" role="radiogroup" aria-labelledby="statusL">
+    <label class="pick"><input type="radio" name="status" value="Active duty" required><span>Active duty</span></label>
+    <label class="pick"><input type="radio" name="status" value="Reserve"><span>Reserve</span></label>
+    <label class="pick"><input type="radio" name="status" value="Retired"><span>Retired</span></label>
+    <label class="pick"><input type="radio" name="status" value="Veteran"><span>Veteran</span></label>
+   </div></div>
+  <div class="two fq">
+   <div><label class="l" for="mos">Your primary MOS *<span class="hint">Start typing a code or name</span></label>
+    <input type="text" id="mos" name="primary-mos" list="mosList" required placeholder="e.g. 0302 Infantry">
+    <datalist id="mosList">
+     <option value="0102 Manpower"><option value="0203 Ground Intelligence"><option value="0204 CI/HUMINT"><option value="0206 SIGINT / EW"><option value="0207 Air Intelligence"><option value="0302 Infantry"><option value="0370 Raider Officer"><option value="0402 Logistics"><option value="0505 Operational Planner"><option value="0602 Communications"><option value="0802 Field Artillery"><option value="1302 Combat Engineer"><option value="1702 Cyberspace Warfare"><option value="1706 Maritime Space"><option value="1707 Influence"><option value="1802 Tank"><option value="1803 Assault Amphibian"><option value="3002 Ground Supply"><option value="3404 Financial Management"><option value="4402 Judge Advocate"><option value="4502 Communication Strategy and Operations"><option value="5803 Military Police"><option value="6002 Aircraft Maintenance"><option value="6602 Aviation Supply"><option value="7204 Low Altitude Air Defense"><option value="7208 Air Support Control"><option value="7210 Air Defense Control"><option value="7220 Air Traffic Control"><option value="7315 Unmanned Aircraft Systems"><option value="75XX Pilot / NFO"><option value="8240 Foreign Area Officer">
+    </datalist></div>
+   <div><label class="l" for="other">Other MOSs or tracks <span class="opt">(optional)</span><span class="hint">FAO, RAO, advisor, lateral moves</span></label><input type="text" id="other" name="other-mos"></div>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend><span class="s">♦</span>Your first tour</legend>
+  <p class="answers">Will I lead Marines right away? If not, what would I be doing? What's a typical week?</p>
+  <div class="fq"><span class="l" id="billetL">Your first billet in the fleet</span>
+   <div class="picks" role="radiogroup" aria-labelledby="billetL">
+    <label class="pick"><input type="radio" name="first-billet" value="Platoon commander"><span>Platoon commander</span></label>
+    <label class="pick"><input type="radio" name="first-billet" value="Staff (S-shop)"><span>Staff (S-shop)</span></label>
+    <label class="pick"><input type="radio" name="first-billet" value="More school first"><span>More school first</span></label>
+    <label class="pick"><input type="radio" name="first-billet" value="Other"><span>Other</span></label>
+   </div></div>
+  <div class="two fq">
+   <div><label class="l" for="billetName">Billet, and who you worked for <span class="opt">(optional)</span><span class="hint">e.g. "Rifle platoon commander, worked for the company CO"</span></label><input type="text" id="billetName" name="billet-detail" maxlength="140"></div>
+   <div><span class="l" id="ledL">Marines you led or worked with</span>
+    <div class="picks" role="radiogroup" aria-labelledby="ledL">
+     <label class="pick"><input type="radio" name="marines-led" value="Under 10"><span>Under 10</span></label>
+     <label class="pick"><input type="radio" name="marines-led" value="10 to 30"><span>10–30</span></label>
+     <label class="pick"><input type="radio" name="marines-led" value="30 to 50"><span>30–50</span></label>
+     <label class="pick"><input type="radio" name="marines-led" value="50+"><span>50+</span></label>
+    </div></div>
+  </div>
+  <div class="fq"><label class="l" for="week">A typical week as a lieutenant <span class="opt">(optional)</span><span class="hint">What filled your days? Training, briefs, maintenance, paperwork, the field.</span></label>
+   <textarea id="week" name="typical-week" maxlength="1200"></textarea></div>
+ </fieldset>
+
+ <fieldset>
+  <legend><span class="s">♣</span>Schools and duty stations</legend>
+  <p class="answers">What's the hardest school, and how do I prepare? Where could I be stationed?</p>
+  <div class="fq"><label class="l" for="pipe">Your school pipeline after TBS <span class="opt">(optional)</span><span class="hint">Name the courses in order.</span></label><input type="text" id="pipe" name="pipeline" maxlength="200"></div>
+  <div class="fq"><label class="l" for="hard">The hardest part, and how to prepare <span class="opt">(optional)</span></label><textarea class="short" id="hard" name="hardest-and-prep" maxlength="800"></textarea></div>
+  <div class="fq"><span class="l" id="whereL">Where you served <span class="opt">(optional, pick any)</span></span>
+   <div class="picks" role="group" aria-labelledby="whereL">
+    <label class="pick"><input type="checkbox" name="stations" value="Camp Lejeune"><span>Camp Lejeune</span></label>
+    <label class="pick"><input type="checkbox" name="stations" value="Camp Pendleton"><span>Camp Pendleton</span></label>
+    <label class="pick"><input type="checkbox" name="stations" value="Twentynine Palms"><span>Twentynine Palms</span></label>
+    <label class="pick"><input type="checkbox" name="stations" value="Okinawa"><span>Okinawa</span></label>
+    <label class="pick"><input type="checkbox" name="stations" value="Hawaii"><span>Hawaii</span></label>
+    <label class="pick"><input type="checkbox" name="stations" value="Quantico"><span>Quantico</span></label>
+    <label class="pick"><input type="checkbox" name="stations" value="Cherry Point / New River"><span>Cherry Point / New River</span></label>
+    <label class="pick"><input type="checkbox" name="stations" value="Miramar"><span>Miramar</span></label>
+    <label class="pick"><input type="checkbox" name="stations" value="Yuma"><span>Yuma</span></label>
+    <label class="pick"><input type="checkbox" name="stations" value="Iwakuni"><span>Iwakuni</span></label>
+    <label class="pick"><input type="checkbox" name="stations" value="Washington, DC area"><span>Washington, DC area</span></label>
+    <label class="pick"><input type="checkbox" name="stations" value="Overseas / embassy"><span>Overseas / embassy</span></label>
+   </div></div>
+ </fieldset>
+
+ <fieldset>
+  <legend><span class="s">♥</span>Your stories</legend>
+  <p class="answers">What's the job really like? What do people get wrong? What if I don't get my pick?</p>
+  <div class="fq"><label class="l" for="sea">Your Sea Story *<span class="hint">One real moment that shows what your job is actually like. Around 150 words is plenty.</span></label>
+   <textarea id="sea" name="sea-story" maxlength="2000" required></textarea><span class="count" data-for="sea"></span></div>
+  <div class="fq"><label class="l" for="wrong">What people get wrong about your MOS <span class="opt">(optional)</span></label><textarea class="short" id="wrong" name="misconceptions" maxlength="800"></textarea></div>
+  <div class="fq"><span class="l" id="topL">Was your MOS on your TBS list? *</span>
+   <div class="picks" role="radiogroup" aria-labelledby="topL">
+    <label class="pick"><input type="radio" name="tbs-list" value="My first choice" required><span>My first choice</span></label>
+    <label class="pick"><input type="radio" name="tbs-list" value="In my top 10"><span>In my top 10</span></label>
+    <label class="pick"><input type="radio" name="tbs-list" value="Not in my top 10"><span>Not in my top 10</span></label>
+    <label class="pick"><input type="radio" name="tbs-list" value="Contracted (air or law)"><span>Contracted (air or law)</span></label>
+   </div></div>
+  <div class="fq"><label class="l" for="nottop">Not My Top 10 <span class="opt">(optional)</span><span class="hint">If you didn't get your pick, how did it turn out? What would you tell a lieutenant who just got a field they didn't want?</span></label>
+   <textarea id="nottop" name="not-my-top-10" maxlength="2000"></textarea></div>
+  <div class="two fq">
+   <div><label class="l" for="thrive">Who thrives here <span class="opt">(optional)</span></label><textarea class="short" id="thrive" name="who-thrives" maxlength="500"></textarea></div>
+   <div><label class="l" for="twice">Who should think twice <span class="opt">(optional)</span></label><textarea class="short" id="twice" name="think-twice" maxlength="500"></textarea></div>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend><span class="s">♠</span>Your advice</legend>
+  <p class="answers">How do I stand out? What would you do differently? What should I ask?</p>
+  <div class="fq"><label class="l" for="stand">How to stand out, before the MOS board and in the first tour <span class="opt">(optional)</span></label><textarea class="short" id="stand" name="stand-out" maxlength="800"></textarea></div>
+  <div class="fq"><label class="l" for="wish">One thing you wish you'd known as a lieutenant <span class="opt">(optional)</span></label><input type="text" id="wish" name="wish-i-knew" maxlength="280"></div>
+  <div class="fq"><label class="l" for="askme">Questions a lieutenant should ask you <span class="opt">(optional)</span><span class="hint">The questions that would get the most useful answer out of you.</span></label><input type="text" id="askme" name="ask-me-about" maxlength="280"></div>
+ </fieldset>
+
+ <aside class="preview" aria-label="Preview of your mentor card">
+  <p class="pvhead"><span>Your mentor card</span><b id="pvMode">Fill in the form</b></p>
+  <div id="liveCard"></div>
+  <p class="pvnote">This fills in as you type. We publish your persona, rank, MOS and answers, never your name or email, unless you choose to add your name.</p>
+ </aside>
+
+ <fieldset>
+  <legend><span class="s">♦</span>Mentoring and your card</legend>
+  <div class="mm"><p><b>Step 1: join MilMentor.</b> It's free for the military community, and it's where all Draw Your MOS mentoring happens. It takes a couple of minutes.</p><a class="mmbtn" href="https://milmentor.com" target="_blank" rel="noopener">Sign up on MilMentor ↗</a></div>
+  <div class="fq"><span class="l" id="menL">Are you on MilMentor? *</span>
+   <div class="picks" role="radiogroup" aria-labelledby="menL">
+    <label class="pick"><input type="radio" name="milmentor" value="Yes, I'm signed up" required><span>Yes, I'm signed up</span></label>
+    <label class="pick"><input type="radio" name="milmentor" value="Signing up now"><span>Signing up now</span></label>
+    <label class="pick"><input type="radio" name="milmentor" value="Not right now"><span>Not right now</span></label>
+   </div></div>
+  <div class="fq"><span class="l" id="introL">If a lieutenant is interested in your MOS, can we introduce you? *<span class="hint">We match lieutenants with mentors from the MOS they're weighing, then make the introduction through MilMentor.</span></span>
+   <div class="picks" role="radiogroup" aria-labelledby="introL">
+    <label class="pick"><input type="radio" name="match-intro" value="Yes, introduce me" required><span>Yes, introduce me</span></label>
+    <label class="pick"><input type="radio" name="match-intro" value="Ask me first each time"><span>Ask me first each time</span></label>
+    <label class="pick"><input type="radio" name="match-intro" value="Story only, no intros"><span>Story only, no intros</span></label>
+   </div></div>
+  <div class="fq"><span class="l" id="credL">On your published card, show *</span>
+   <div class="picks" role="radiogroup" aria-labelledby="credL">
+    <label class="pick"><input type="radio" name="credit" value="Persona only" required checked><span>Persona only (recommended)</span></label>
+    <label class="pick"><input type="radio" name="credit" value="Persona plus my name"><span>Persona plus my name</span></label>
+   </div></div>
+  <label class="check"><input type="checkbox" name="ok-to-follow-up" value="yes" checked><span>You can email me if you have a follow-up question.</span></label>
+  <label class="check"><input type="checkbox" name="publish-consent" value="yes" required><span>* I give Adigeni LLC (Draw Your MOS, Colonel of Cards) permission to edit my answers for length and clarity and publish them on my mentor card on drawyourmos.com and its social channels.</span></label>
+  <label class="check"><input type="checkbox" name="opsec" value="yes" required><span>* My answers contain no classified, CUI or operationally sensitive details (including deployment dates, locations or unit movements), and no information that identifies other people without their consent. These are my personal views, not those of the Department of War or the Marine Corps.</span></label>
+  <p class="note">We review every card before it goes up, and you can ask us to change or remove yours at any time: <a href="mailto:info@adigenigroup.com">info@adigenigroup.com</a>.</p>
+ </fieldset>
+
+ <div class="go"><button class="btn" type="submit">Send my mentor card</button><p class="err" id="err" role="alert">Please fill in the starred questions.</p></div>
+</form>
+</div></main>
+
+<footer class="site" id="sitefoot">
+ <div class="fcta"><div class="wrap">
+  <div><div class="fbrand"><svg width="54" height="54" viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="3" width="24" height="34" rx="4" fill="none" stroke="#C4AB70" stroke-width="2.2"/><rect x="13.5" y="16.5" width="13" height="7" rx="1.2" fill="#C4AB70"/><g stroke="#EDF0E9" stroke-width="1.6" stroke-linecap="round"><line x1="20" y1="8" x2="20" y2="12"/><line x1="20" y1="28" x2="20" y2="32"/><line x1="1" y1="20" x2="6" y2="20"/><line x1="34" y1="20" x2="39" y2="20"/></g></svg><b>DrawYour<span style="color:#C4AB70">MOS</span></b></div><p style="margin:10px 0 0;color:#c9d1d3">Draw your MOS. Map your mission. A free career pathway report for future and new officers, from the Colonel of Cards.</p></div>
+  <div class="row" style="justify-content:flex-start"><a class="btn" href="/#assess" >Take the Butter Bar Compass →</a><a class="btn ghost" href="https://colonelofcards.com" >Shop Colonel of Cards</a></div>
+ </div></div>
+ <div class="fmap"><div class="wrap">
+  <nav aria-label="Sitemap: explore"><h4>Explore</h4><ul><li><a href="/#assess">Butter Bar Compass</a></li><li><a href="/#sample">The report</a></li><li><a href="/#explore">Field guide</a></li><li><a href="/#deck">The deck</a></li><li><a href="/#career">Career map</a></li><li><a href="/rank-ladder/">Rank ladder</a></li><li><a href="/#tracker">Path tracker</a></li></ul></nav>
+  <nav aria-label="Sitemap: understand"><h4>Understand</h4><ul><li><a href="/#ops">Ops terms &amp; graphics</a></li><li><a href="/#change">Outlook</a></li><li><a href="/#compete">Standing &amp; competitiveness</a></li><li><a href="/#story">My story</a></li><li><a href="/#how">How it works</a></li><li><a href="/#mentor">Find a mentor</a></li><li><a href="/share-your-story/" aria-current="page">Share your Sea Story</a></li></ul></nav>
+  <nav aria-label="Sitemap: Colonel of Cards"><h4>Colonel of Cards</h4><ul><li><a href="https://colonelofcards.com">First Hand</a></li><li><a href="https://colonelofcards.com">Drone Deck</a></li><li><a href="https://colonelofcards.com">Commission Series</a></li><li><a href="https://milmentor.com">Find a mentor (MilMentor)</a></li></ul></nav>
+  <nav aria-label="Sitemap: legal"><h4>Legal</h4><ul><li><a href="/#legal">Terms of use</a></li><li><a href="/#legal">Privacy</a></li><li><a href="/#legal">Analytics settings</a></li><li><a href="/#legal">Disclaimers</a></li><li><a href="/#legal">Sources</a></li></ul></nav>
+ </div></div>
+ <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.3 · 2 Dec 2026</span></div></div>
+</footer>
+
+<script>
+(function(){
+ var P={'0102':['Manpower','S','The Talent Steward'],'0203':['Ground Intelligence','I','The Tactical Hunter'],'0204':['CI/HUMINT','I','The Human-Domain Specialist'],'0206':['SIGINT / EW','I','The Signal Hunter'],'0207':['Air Intelligence','I','The Air Mission Analyst'],'0302':['Infantry','G','The Vanguard'],'0315':['Scout','G','The Sensor Edge'],'0370':['Raider Officer','G','The Special Operator'],'0402':['Logistics','S','The Sustainer'],'0505':['Operational Planner','G','The Campaign Designer'],'0602':['Communications','I','The Network Commander'],'0802':['Field Artillery','G','The Fires Integrator'],'1302':['Combat Engineer','G','The Builder-Breacher'],'1702':['Cyberspace Warfare','I','The Cyber Operator'],'1706':['Maritime Space','I','The Orbit Planner'],'1707':['Influence','I','The Influence Architect'],'1803':['Assault Amphibian','G','The Shore Connector'],'3002':['Ground Supply','S','The Quartermaster'],'3404':['Financial Management','S','The Comptroller'],'4402':['Judge Advocate','S','The Counsel'],'4502':['Communication Strategy and Operations','I','The Storyteller-Strategist'],'5803':['Military Police','S','The Guardian'],'6002':['Aircraft Maintenance','A','The Readiness Engineer'],'6602':['Aviation Supply','A','The Parts Strategist'],'7204':['Low Altitude Air Defense','A','The Sky Shield'],'7208':['Air Support Control','A','The Air-Ground Integrator'],'7210':['Air Defense Control','A','The Airspace Defender'],'7220':['Air Traffic Control','A','The Tower Commander'],'7315':['Unmanned Aircraft Systems','A','The Unmanned Pilot'],'75XX':['Pilot / NFO','A','The Aviator'],'7599':['Pilot','A','The Aviator'],'8240':['Foreign Area Officer','I','The Regional Expert']};
+ var SUIT={G:['♠','Ground combat',0],I:['♦','Intel and information',1],S:['♣','Sustainment',0],A:['♥','Aviation',1]};
+ var TIER={'Capt':'Company grade','1stLt':'Company grade','Maj':'Field grade','LtCol':'Field grade','Col':'Field grade','General officer':'General officer','Warrant officer / Marine Gunner':'Warrant officer','Other':'Officer'};
+ function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+ /* Example cards: illustrative, labelled "Example" on the card */
+ var EX=[
+  {code:'0302',rank:'LtCol',status:'Retired',years:'20',tbs:'My first choice',tracks:'Advisor',billet:'Platoon commander',billetDetail:'Rifle platoon commander, worked for the company CO',led:'30 to 50',
+   week:'Ranges and squad drills early in the week, gear and maintenance midweek, field time or company events at the end. Counseling, training plans and accountability never stop.',
+   pipe:'Infantry Officer Course, Quantico',hard:'IOC is a physical and mental grind with little sleep. Show up fit, get reps on land nav at TBS, and practice briefing a plan out loud.',
+   stations:['Camp Lejeune','Twentynine Palms','Okinawa'],sea:'Third night in the field, the radio died and my platoon sergeant handed me a map and a red lens. That was the night I learned the job is mostly decisions with half the information.',
+   wrong:'It isn\'t all kicking in doors. Most of your time goes to training plans, gear and your Marines\' problems.',ntt:'',thrive:'People who like being outside, tired and responsible for others.',twice:'If you want predictable hours or time at a desk.',
+   stand:'Learn every Marine\'s name, goals and family situation in your first 30 days. Ask your platoon sergeant to grade your plans.',wish:'Your platoon sergeant is your best teacher. Listen first.',ask:'How to work with a platoon sergeant, and what IOC really tests.',mentor:1,intro:1},
+  {code:'0203',rank:'Maj',status:'Reserve',years:'12',tbs:'Not in my top 10',tracks:'Advisor',billet:'Staff (S-shop)',billetDetail:'Assistant battalion S-2, worked for the battalion XO',led:'Under 10',
+   week:'A daily intel update for the battalion staff, a weekly brief to the commander, and planning alongside the S-3 and S-4. Workups add exercises and long nights.',
+   pipe:'Intelligence officer training, then ground track courses',hard:'Turning a pile of reporting into three clear bullets, fast. Practice writing and briefing short at TBS.',
+   stations:['Camp Pendleton','Hawaii','Quantico'],sea:'In my first exercise, our collection plan fell apart in the first hour. I briefed the battalion commander with two sources and a gut call. That\'s the job: commit, and be honest about what you don\'t know.',
+   wrong:'It isn\'t as glamorous as it sounds. Expect staff and analyst work early, and know that initiative shapes the tour.',ntt:'I listed air intel first. Ground intel put me next to the infantry I support, and I\'d pick it again.',thrive:'Curious people who like puzzles and can brief under pressure.',twice:'If you want to lead a big platoon from day one.',
+   stand:'Volunteer for the exercise nobody wants. Write a short open-source paper on your unit\'s region.',wish:'Learn the infantry first. Your intel is only as good as your feel for the fight.',ask:'Staff versus platoon time, and how the intel tracks differ.',mentor:1,intro:1},
+  {code:'0402',rank:'Capt',status:'Active duty',years:'7',tbs:'In my top 10',tracks:'',billet:'Platoon commander',billetDetail:'Motor transport platoon commander, worked for the company CO',led:'50+',
+   week:'Convoy planning, vehicle maintenance and readiness meetings. Your day starts with what\'s broken and ends with what moves tomorrow.',
+   pipe:'Logistics Officer Course',hard:'Learning maintenance and readiness reporting. Ask your chief to walk you through the systems in week one.',
+   stations:['Camp Lejeune','Okinawa'],sea:'We got a short-notice tasking to move a battalion\'s gear overnight. Nobody remembers the plan, but everyone would have noticed if it failed. Logistics is invisible when it works.',
+   wrong:'It isn\'t a desk job. You lead big platoons, run convoys and keep the unit moving.',ntt:'',thrive:'Planners who like solving problems for other people.',twice:'If you need to be the one up front.',
+   stand:'Know your readiness numbers cold, and brief them without notes.',wish:'Make friends with the maintenance chief on day one.',ask:'How big platoons really run, and the career after logistics.',mentor:1,intro:0},
+  {code:'75XX',rank:'Col',status:'Retired',years:'26',tbs:'Contracted (air or law)',tracks:'',billet:'More school first',billetDetail:'Flight school, then a squadron ground job while building hours',led:'10 to 30',
+   week:'In the squadron: flight briefs, flights or simulators, and a ground job like schedules, safety or maintenance. Study never stops.',
+   pipe:'Flight school, then advanced and aircraft-specific training',hard:'The academics pile up fast. Study like it\'s your job, because it is.',
+   stations:['Miramar','Cherry Point / New River','Iwakuni'],sea:'My first night landing at the ship felt terrible in my head and looked fine on the tape. My instructor said every good aviator has that night. The trick is getting back in the next day.',
+   wrong:'Pilots are officers first. Your ground job in the squadron matters for your career.',ntt:'',thrive:'People who like steady study, checklists and high standards.',twice:'If you want to lead a big group of Marines early.',
+   stand:'Be the lieutenant who does the ground job well and still flies well.',wish:'TBS matters, even with an air contract.',ask:'What flight school really demands, and squadron life.',mentor:1,intro:1}
+ ];
+
+ var LIST={'My first choice':'First choice','In my top 10':'Top 10','Not in my top 10':'Not in top 10','Contracted (air or law)':'Contracted'};
+ var LED={'Under 10':'under 10','10 to 30':'10–30','30 to 50':'30–50','50+':'50+'};
+ function row(id,q,title,text,ph){var has=text&&String(text).trim();return '<div class="row" data-row="'+id+'"><h4>'+title+'</h4><span class="q">'+q+'</span><p class="'+(has?'':'ph')+'">'+(has?esc(text):esc(ph||''))+'</p></div>'}
+ function panel(tab,d,ph){
+  var billet=d.billet?d.billet+(d.billetDetail?'. '+d.billetDetail:'')+(d.led?'. Marines: '+(LED[d.led]||d.led)+'.':''):(d.billetDetail||'');
+  var pipe=d.pipe&&d.hard?d.pipe+'. Hardest part: '+d.hard:(d.pipe||d.hard||'');
+  var where=d.stations&&d.stations.length?'<div class="places">'+d.stations.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>':'<p class="ph">'+(ph?'Duty stations show here.':'')+'</p>';
+  if(tab==='snap')return row('billet','Will I lead Marines right away?','First tour',billet,ph?'Your first billet shows here.':'')+
+   row('pipe','What\'s the hardest school?','Pipeline',pipe,ph?'Your schools and prep advice show here.':'')+
+   '<div class="row" data-row="where"><h4>Where I served</h4><span class="q">Where could I be stationed?</span>'+where+'</div>'+
+   row('fit','Is this field for me?','Who thrives here',[d.thrive,d.twice?'Think twice: '+d.twice:''].filter(Boolean).join(' '),ph?'Who thrives, and who should think twice, shows here.':'');
+  if(tab==='day')return row('week','What does a typical week look like?','A week looks like',d.week,ph?'Your typical week shows here.':'')+
+   row('wrong','What do people get wrong?','What people get wrong',d.wrong,ph?'Common misconceptions show here.':'');
+  if(tab==='story')return row('sea','What\'s the job really like?','Sea Story',d.sea,ph?'Your Sea Story shows here.':'')+
+   ((d.ntt||ph)?row('ntt','What if I don\'t get my pick?','Not My Top 10',d.ntt,'How it turned out shows here.'):'<div class="row" data-row="ntt"><h4>Not My Top 10</h4><span class="q">What if I don\'t get my pick?</span><p class="ph">This officer got the field they wanted. Swipe to another card for a Not My Top 10 story.</p></div>');
+  return row('stand','How do I stand out?','How to stand out',d.stand,ph?'Your advice shows here.':'')+
+   row('wish','What would you do differently?','Wish I\'d known',d.wish,ph?'One thing you wish you\'d known shows here.':'')+
+   row('ask','What should I ask a mentor?','Ask me about',d.ask,ph?'Good questions to ask you show here.':'');
+ }
+ function render(el,d,o){
+  o=o||{};var code=(d.code||'').toUpperCase(),info=P[code],s=SUIT[info?info[1]:'']||['★','Officer',0];
+  var rk=d.rank?(d.rank==='General officer'?'GO':d.rank==='Warrant officer / Marine Gunner'?'WO / Gunner':d.rank)+(d.status==='Retired'?' (Ret.)':''):'—';
+  if(d.showName&&d.name)rk+=' '+d.name.trim().split(/\s+/).slice(-1)[0];
+  var b=[];if(d.tbs==='Not in my top 10')b.push('<span class="g">Not My Top 10</span>');if(d.mentor)b.push('<span class="t">MilMentor mentor</span>');if(d.intro)b.push('<span>Open to intros</span>');
+  var tab=el.getAttribute('data-tab')||'snap';
+  var per=info?info[2]:(d.mosText?'The '+d.mosText.replace(/^[0-9X]{4}\s*/i,'')+' Officer':'Your persona');
+  el.innerHTML='<div class="mc">'+
+   '<div class="top"><div class="corner'+(s[2]?' red':'')+'">'+esc(code||'MOS')+'<i>'+s[0]+'</i></div>'+(o.example?'<span class="ex">Example</span>':'')+
+   '<div class="tier">'+esc((TIER[d.rank]||'Officer')+(d.status?' · '+d.status:''))+'</div>'+
+   '<div class="per">'+esc(per)+'</div>'+
+   '<div class="mos">'+esc(info?code+' '+info[0]:(d.mosText||'Your MOS'))+(d.tracks?' · '+esc(d.tracks):'')+'</div></div>'+
+   '<div class="stats"><div><small>Rank</small><b>'+esc(rk)+'</b></div><div><small>TBS list</small><b>'+esc(LIST[d.tbs]||'—')+'</b></div><div><small>Years</small><b>'+esc(d.years||'—')+'</b></div></div>'+
+   (b.length?'<div class="badges">'+b.join('')+'</div>':'')+
+   '<div class="tabs" role="tablist">'+[['snap','Snapshot'],['day','Day to day'],['story','Stories'],['adv','Advice']].map(function(t){return '<button type="button" role="tab" data-t="'+t[0]+'" aria-selected="'+(t[0]===tab)+'">'+t[1]+'</button>'}).join('')+'</div>'+
+   '<div class="panel" role="tabpanel">'+panel(tab,d,o.ph)+'</div>'+
+   '<div class="foot"><span>drawyourmos.com/mentors</span><span>'+s[0]+' '+esc(s[1])+'</span></div></div>';
+  el.querySelectorAll('.tabs button').forEach(function(btn){btn.onclick=function(){el.setAttribute('data-tab',btn.dataset.t);render(el,d,o)}});
+ }
+
+ /* carousel */
+ var car=document.getElementById('carCard'),dots=document.getElementById('dots'),cnt=document.getElementById('carCount'),i=0;
+ EX.forEach(function(_,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Card '+(k+1));b.onclick=function(){go(k)};dots.appendChild(b)});
+ function go(k){i=(k+EX.length)%EX.length;render(car,EX[i],{example:1});cnt.textContent=(i+1)+' of '+EX.length;[].forEach.call(dots.children,function(d,j){d.setAttribute('aria-current',j===i)})}
+ document.getElementById('prev').onclick=function(){go(i-1)};document.getElementById('next').onclick=function(){go(i+1)};
+ car.setAttribute('data-tab','snap');go(0);
+ var sx=null;car.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});car.addEventListener('touchend',function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(i+(dx<0?1:-1));sx=null});
+ document.querySelectorAll('#qchips button').forEach(function(btn){btn.onclick=function(){
+  document.querySelectorAll('#qchips button').forEach(function(x){x.setAttribute('aria-pressed',x===btn)});
+  if(btn.dataset.row==='ntt'&&!EX[i].ntt){for(var k=0;k<EX.length;k++)if(EX[k].ntt){i=k;break}}
+  car.setAttribute('data-tab',btn.dataset.tab);go(i);
+  var r=car.querySelector('[data-row="'+btn.dataset.row+'"]');if(r){r.classList.add('hl');setTimeout(function(){r.classList.remove('hl')},1800)}
+  if(window.innerWidth<=1020)document.getElementById('car').scrollIntoView({behavior:'smooth',block:'start'});
+  if(window.trk)trk('mentor_card_question',{q:btn.dataset.row});
+ }});
+
+ /* live preview */
+ var f=document.getElementById('storyForm'),live=document.getElementById('liveCard');live.setAttribute('data-tab','snap');
+ function v(n){var el=f.querySelector('[name="'+n+'"]:checked')||f.querySelector('[name="'+n+'"]:not([type=radio]):not([type=checkbox])');return el?el.value.trim():''}
+ function draw(){
+  var mos=v('primary-mos'),code=((mos.match(/^\s*([0-9]{4}|75XX)/i)||[])[1]||'').toUpperCase(),mm=v('milmentor'),mi=v('match-intro');
+  var d={code:code,mosText:mos,rank:v('rank'),status:v('status'),years:v('years'),tbs:v('tbs-list'),tracks:v('other-mos'),billet:v('first-billet'),billetDetail:v('billet-detail'),led:v('marines-led'),
+   week:v('typical-week'),pipe:v('pipeline'),hard:v('hardest-and-prep'),stations:[].map.call(f.querySelectorAll('[name=stations]:checked'),function(x){return x.value}),
+   sea:v('sea-story'),wrong:v('misconceptions'),ntt:v('not-my-top-10'),thrive:v('who-thrives'),twice:v('think-twice'),stand:v('stand-out'),wish:v('wish-i-knew'),ask:v('ask-me-about'),
+   mentor:mm==='Yes, I\'m signed up'||mm==='Signing up now',intro:mi==='Yes, introduce me'||mi==='Ask me first each time',name:v('name'),showName:v('credit')==='Persona plus my name'};
+  document.getElementById('pvMode').textContent=(mos||d.rank||d.sea)?'Live preview':'Fill in the form';
+  render(live,d,{ph:1});
+ }
+ f.addEventListener('input',draw);f.addEventListener('change',draw);draw();
+ var SEC={'first-billet':'snap','billet-detail':'snap','marines-led':'snap','pipeline':'snap','hardest-and-prep':'snap','stations':'snap','who-thrives':'snap','think-twice':'snap','typical-week':'day','misconceptions':'day','sea-story':'story','not-my-top-10':'story','tbs-list':'story','stand-out':'adv','wish-i-knew':'adv','ask-me-about':'adv'};
+ f.addEventListener('focusin',function(e){var t=SEC[e.target.name];if(t&&live.getAttribute('data-tab')!==t){live.setAttribute('data-tab',t);draw()}});
+
+ /* form plumbing */
+ var err=document.getElementById('err');
+ try{document.getElementById('src').value=(new URLSearchParams(location.search).get('src')||document.referrer||'direct').slice(0,120)}catch(e){}
+ document.querySelectorAll('.count').forEach(function(c){var t=document.getElementById(c.dataset.for);function u(){var w=(t.value.trim().match(/\S+/g)||[]).length;c.textContent=w+' words'}t.addEventListener('input',u);u()});
+ f.addEventListener('submit',function(e){
+  if(!f.checkValidity()){e.preventDefault();err.style.display='block';var bad=f.querySelector(':invalid');if(bad){bad.focus();bad.scrollIntoView({block:'center'})}return}
+  if(window.trk)trk('mentor_card_submit',{tbs_list:v('tbs-list'),intro:v('match-intro')});
+ });
+ f.addEventListener('input',function(){if(f.checkValidity())err.style.display='none'});
+})();
+</script>
+</body>
+</html>
