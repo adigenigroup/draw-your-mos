@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.2 · 2 Dec 2026
+
+- **Rank Ladder fix:** switching contract (Air, Law, Reserve) or rank now moves the pathway panel to a card that's actually open on that contract and rank. It no longer keeps showing a Ground card (such as 0302 Infantry with "Ground contract" chips). "Comes from" and "Leads to" chips only list pathways on the selected contract. Checked for all 28 contract × rank combinations.
+- **Rank Ladder footer:** the long disclaimer block is replaced with the same sitemap footer as the main page (Explore, Understand, Colonel of Cards, Legal), plus a two-line source note. Sitemap links go back to the matching main-page sections.
+
 ## v4.1 · 2 Dec 2026 (mobile)
 
 - **Hero compass works on phones:** drag anywhere on the dial to swing the needle (touch and pen); tapping a field still works. Mouse hover on desktop is unchanged. New GA event `compass_drag`.
