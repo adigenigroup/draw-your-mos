@@ -1,5 +1,11 @@
 # Changelog
 
+## v4.7.1 · 2 Dec 2026 (contact page)
+
+- **"Contact us" now works.** The sitemap link was a `mailto:` that did nothing in browsers without a mail app. It now opens a new **/contact/** page: the address with Copy and Open in mail app buttons, plus a short form (name optional, email, topic, message) with red-box errors.
+- New function **`/api/contact`** emails each message to NOTIFY_EMAIL (info@adigenigroup.com) through Resend, with reply going straight to the sender. Each message is also saved to the Netlify form `contact` as a backup.
+- GA4: `contact_submit` (topic).
+
 ## v4.7 · 2 Dec 2026 (clean sitemap)
 
 - **One clean sitemap on every page** (home, Rank Ladder, mentor page, thank-you page), now five columns: **Draw Your MOS** (logo mark: Home, Become a mentor, Find a mentor, Why I built this, Contact us), Explore, Understand, Colonel of Cards, Legal. Mentor links moved out of Understand; "Find a mentor (MilMentor)" is now just "MilMentor". Three columns on tablets, two on phones.
