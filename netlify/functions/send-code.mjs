@@ -24,11 +24,11 @@ export default async (req) => {
   const sig = crypto.createHmac('sha256', secret).update(`${em}|${code}|${exp}`).digest('hex');
   const first = String(name || '').trim().split(/\s+/)[0].slice(0, 40).replace(/[<>&"']/g, '');
   const mentor = purpose === 'mentor';
-  const what = mentor ? 'confirm your email and send your mentor card' : 'turn over your Butter Bar Compass hand';
+  const what = mentor ? 'confirm your email and send your mentor card' : 'turn over your Butter Bar Compass™ hand';
   const label = mentor ? 'mentor card' : 'Butter Bar Compass';
 
   const html = `<div style="font-family:Inter,Arial,sans-serif;max-width:480px;margin:auto;color:#14252D">
-    <div style="background:#14252D;color:#C6A46B;padding:18px 22px;border-bottom:4px solid #C6A46B;font-weight:700;font-size:18px">Draw Your MOS</div>
+    <div style="background:#14252D;color:#C6A46B;padding:18px 22px;border-bottom:4px solid #C6A46B;font-weight:700;font-size:18px">Draw Your MOS™</div>
     <div style="padding:22px;background:#F5F2EA">
       <p style="margin:0 0 12px">${first ? `Hi ${first},` : 'Hi,'}</p>
       <p style="margin:0 0 16px">Here's your code to ${what}:</p>

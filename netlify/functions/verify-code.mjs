@@ -36,7 +36,7 @@ export default async (req) => {
         from: process.env.FROM_EMAIL || 'Draw Your MOS <report@drawyourmos.com>',
         to: to.split(',').map((s) => s.trim()),
         subject: `New verified Draw Your MOS signup: ${em}${L.marketing === 'yes' ? ' (opted in to updates)' : ''}`,
-        html: `<p>A user verified their email and unlocked their Butter Bar Compass report.</p><table>${rows}</table>`,
+        html: `<p>A user verified their email and unlocked their Butter Bar Compass™ report.</p><table>${rows}</table>`,
       }),
     }).catch(() => {});
   }
