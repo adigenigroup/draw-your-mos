@@ -1,5 +1,15 @@
 # Changelog
 
+## v4.9 · 2 Dec 2026 (Rank Ladder callouts)
+
+- **New gold home-page band "See every rung before you climb."** (`#rank-ladder-cta`, between the Field Guide and the mentor band): a staircase of rank insignia from OC to Col (each step opens the Rank Ladder at that rank), quick chips ("What opens at 2ndLt / Capt / Col?") and a navy "Climb the Rank Ladder →" button.
+- **Hero pill:** "NEW · Rank Ladder: every MOS that opens, OC to Col →" above the eyebrow.
+- **Desktop nav:** "Rank Ladder" with a New tag.
+- **Career map:** "Want it MOS by MOS?" strip linking to the Rank Ladder.
+- **Field guide MOS cards:** gold "Where can 0302 take you? See it on the Rank Ladder →" above the mentor link.
+- **Rank Ladder `?mos=`:** opens straight to that MOS card on the right contract and rank.
+- GA4: `rank_ladder_cta_click` (from).
+
 ## v4.8 · 2 Dec 2026 (contact & updates hub)
 
 - **/contact/ is now "Contact & updates"** with two paths side by side:
