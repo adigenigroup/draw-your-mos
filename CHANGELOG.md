@@ -1,5 +1,11 @@
 # Changelog
 
+## v4.7 · 2 Dec 2026 (clean sitemap)
+
+- **One clean sitemap on every page** (home, Rank Ladder, mentor page, thank-you page), now five columns: **Draw Your MOS** (logo mark: Home, Become a mentor, Find a mentor, Why I built this, Contact us), Explore, Understand, Colonel of Cards, Legal. Mentor links moved out of Understand; "Find a mentor (MilMentor)" is now just "MilMentor". Three columns on tablets, two on phones.
+- **Rank Ladder footer note removed.** The "Codes checked against FY26–FY27 official messages…" text now lives in Terms & sources as **Data notes: Rank Ladder**; the sitemap links to it as "Sources and data notes".
+- Rank Ladder "Build my mentor card" button is the gold primary button (was showing as a blue link).
+
 ## v4.6 · 2 Dec 2026 (mentor form fixes)
 
 - **No more word caps.** Optional answers were capped at 280 to 800 characters (about 50 to 150 words), so the form stopped typing mid-thought. Every long answer now takes up to 4,000 characters; the Sea Story hint says there's no minimum and no word limit. Every long answer shows a word count, plus characters left near the end.

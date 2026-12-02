@@ -334,7 +334,7 @@ footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover{color:#C4AB
 .fcta .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
 @media(max-width:760px){.fcta .wrap{grid-template-columns:minmax(0,1fr)}}
 .fbrand{display:flex;align-items:center;gap:14px}.fbrand b{font:700 clamp(30px,4vw,44px) "Barlow Condensed",Inter,sans-serif;color:#EDF0E9}
-.fmap{padding:36px max(5vw,16px) 20px}.fmap .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.fmap{padding:36px max(5vw,16px) 20px}.fmap .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
 @media(max-width:760px){.fmap .wrap{grid-template-columns:1fr 1fr}}
 .fmap h4{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#C4AB70;margin:0 0 10px}
 .fmap ul{list-style:none;margin:0;padding:0}.fmap li{padding:5px 0}
@@ -718,6 +718,8 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
 .fcta .btn.teal{color:#fff}
 @media (max-width:900px){.mctagrid{grid-template-columns:1fr}.mstack{max-width:360px}}
 @media (max-width:600px){.mpts{grid-template-columns:1fr;gap:8px}.mpts li{display:flex;gap:10px;align-items:baseline;padding:10px 12px}.mpts b{font-size:20px;min-width:74px}.mcta .row .btn{width:100%}.mstack{max-width:300px}.mcd p{font-size:13px}}
+.fmap h4 svg{display:inline-block}
+@media (max-width:900px) and (min-width:601px){.fmap .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <!-- Google Analytics 4 · property "Draw Your MOS" · stream drawyourmos.com
      Loads only on drawyourmos.com (or any host with ?ga_debug=1, which also turns on DebugView).
@@ -1253,6 +1255,8 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
   <script>(function(){var b=document.getElementById('gaopt');if(b&&window.dymAnalyticsOff&&dymAnalyticsOff())b.textContent=navigator.globalPrivacyControl?'Analytics off (Global Privacy Control)':'Turn analytics back on';if(b&&navigator.globalPrivacyControl)b.disabled=true})();</script>
   <h2>Independent and unofficial</h2>
   <p>DrawYourMOS is not affiliated with, endorsed by, or sponsored by the Department of War or any military service. It isn't official guidance or a validated psychometric instrument. The needs of the service decide assignments. Allocations change every year, and the seat levels shown are qualitative planning estimates, not quotas. Reserve, aviation, law and special accessions differ. Data is current as of 30 November 2026.</p>
+  <h2 id="data-notes">Data notes: Rank Ladder</h2>
+  <p>MOS codes on the Rank Ladder are checked against FY26–FY27 official messages, as of 2 Dec 2026. Grade windows are typical, not a guarantee, and cards marked Confirm need a check with your SPC. Officer Selection Officer links go to official Marine Corps recruiting sites. Rank insignia art is drawn by Draw Your MOS; the OC compass bar is an original mark, not an official insignia.</p>
   <h2>Symbols and operational terms</h2>
   <p>Unit-function symbols on MOS cards are representative, monochrome drawings that follow MIL-STD-2525 and FM 1-02.2 frame and icon conventions. Entity codes come from the public 2525 code tables. An MOS is an individual qualification, so no symbol depicts a real unit, rank or echelon, and all symbols are pending formal symbology review. Operational terms are plain-language paraphrases. For authoritative definitions, see the DOD Dictionary and MCRP 1-10.2. FM 1-02/MCRP 5-12A, Operational Terms and Graphics, is cited for history only. Route graphics on this site are our own conventions, not doctrinal control measures.</p>
   <h2>Sources</h2>
@@ -1287,12 +1291,13 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
   <div class="row" style="justify-content:flex-start"><a class="btn" href="#assess" style="color:#151D21">Take the Butter Bar Compass →</a><a class="btn teal" href="/share-your-story/?src=footer" data-aud="mentor" data-from="footer">Become a mentor →</a><a class="btn ghost" href="https://colonelofcards.com" style="color:#EDF0E9">Shop Colonel of Cards</a></div>
  </div></div>
  <div class="fmap"><div class="wrap">
-  <nav aria-label="Sitemap: explore"><h4>Explore</h4><ul><li><a href="#assess">Butter Bar Compass</a></li><li><a href="#sample">The report</a></li><li><a href="#explore">Field guide</a></li><li><a href="#deck">The deck</a></li><li><a href="#career">Career map</a></li><li><a href="/rank-ladder/">Rank ladder</a></li><li><a href="#tracker">Path tracker</a></li></ul></nav>
-  <nav aria-label="Sitemap: understand"><h4>Understand</h4><ul><li><a href="#ops">Ops terms &amp; graphics</a></li><li><a href="#change">Outlook</a></li><li><a href="#compete">Standing &amp; competitiveness</a></li><li><a href="#story">My story</a></li><li><a href="#how">How it works</a></li><li><a href="#mentor">Find a mentor</a></li><li><a href="/share-your-story/">Become a mentor</a></li></ul></nav>
-  <nav aria-label="Sitemap: Colonel of Cards"><h4>Colonel of Cards</h4><ul><li><a href="https://colonelofcards.com">First Hand</a></li><li><a href="https://colonelofcards.com">Drone Deck</a></li><li><a href="https://colonelofcards.com">Commission Series</a></li><li><a href="https://milmentor.com">Find a mentor (MilMentor)</a></li></ul></nav>
-  <nav aria-label="Sitemap: legal"><h4>Legal</h4><ul><li><a href="#legal">Terms of use</a></li><li><a href="#legal">Privacy</a></li><li><a href="#legal">Analytics settings</a></li><li><a href="#legal">Disclaimers</a></li><li><a href="#legal">Sources</a></li></ul></nav>
+  <nav aria-label="Sitemap: Draw Your MOS"><h4><svg viewBox="0 0 40 40" aria-hidden="true" style="width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:6px"><rect x="8" y="3" width="24" height="34" rx="4" fill="none" stroke="#C4AB70" stroke-width="2.6"/><rect x="13.5" y="16.5" width="13" height="7" rx="1.2" fill="#C4AB70"/></svg>Draw Your MOS</h4><ul><li><a href="/" aria-current="page">Home</a></li><li><a href="/share-your-story/">Become a mentor</a></li><li><a href="#mentor">Find a mentor</a></li><li><a href="#story">Why I built this</a></li><li><a href="mailto:info@adigenigroup.com">Contact us</a></li></ul></nav>
+  <nav aria-label="Sitemap: Explore"><h4>Explore</h4><ul><li><a href="#assess">Butter Bar Compass</a></li><li><a href="#sample">The report</a></li><li><a href="#explore">Field guide</a></li><li><a href="#deck">The deck</a></li><li><a href="#career">Career map</a></li><li><a href="/rank-ladder/">Rank ladder</a></li><li><a href="#tracker">Path tracker</a></li></ul></nav>
+  <nav aria-label="Sitemap: Understand"><h4>Understand</h4><ul><li><a href="#how">How it works</a></li><li><a href="#ops">Ops terms &amp; graphics</a></li><li><a href="#change">Outlook</a></li><li><a href="#compete">Standing &amp; competitiveness</a></li></ul></nav>
+  <nav aria-label="Sitemap: Colonel of Cards"><h4>Colonel of Cards</h4><ul><li><a href="https://colonelofcards.com">First Hand</a></li><li><a href="https://colonelofcards.com">Drone Deck</a></li><li><a href="https://colonelofcards.com">Commission Series</a></li><li><a href="https://milmentor.com">MilMentor</a></li></ul></nav>
+  <nav aria-label="Sitemap: Legal"><h4>Legal</h4><ul><li><a href="#legal">Terms of use</a></li><li><a href="#legal">Privacy</a></li><li><a href="#legal">Analytics settings</a></li><li><a href="#legal">Disclaimers</a></li><li><a href="#legal">Sources and data notes</a></li></ul></nav>
  </div></div>
- <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.4 · 2 Dec 2026</span></div></div>
+ <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.7 · 2 Dec 2026</span></div></div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 <form name="compass-report" data-netlify="true" netlify-honeypot="bot-field" hidden>
