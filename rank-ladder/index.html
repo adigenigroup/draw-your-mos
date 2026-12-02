@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="4.2">
+<meta name="version" content="4.3">
 <link rel="canonical" href="https://drawyourmos.com/rank-ladder/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rank Ladder MOS Explorer | Draw Your MOS</title>
@@ -171,7 +171,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
   <div class="btns">
     <a class="btn p" target="_blank" rel="noopener" href="https://www.marines.com/locations">Find your nearest OSO</a>
     <a class="btn s" target="_blank" rel="noopener" href="https://rmi.marines.com/">Request an OSO contact</a>
-    <a class="btn s" target="_blank" rel="noopener" href="https://www.mcrc.marines.mil/Marine-Officer/">MCRC officer programs</a>
+    <a class="btn s" target="_blank" rel="noopener" href="https://www.mcrc.marines.mil/Staff-Sections/G3-Operations/Marine-Officer/">MCRC officer programs</a>
   </div>
 </div></section>
 
@@ -183,11 +183,11 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
  <div class="fnote"><div class="wrap"><p>Codes checked against FY26–FY27 official messages, as of 2 Dec 2026. Grade windows are typical, not a guarantee; cards marked Confirm need a check with your SPC. OSO links go to official Marine Corps recruiting sites. Insignia art by Draw Your MOS; the OC compass bar is an original mark, not an official insignia. <a href="/#legal">Sources and terms</a></p></div></div>
  <div class="fmap"><div class="wrap">
   <nav aria-label="Sitemap: explore"><h4>Explore</h4><ul><li><a href="/#assess">Butter Bar Compass</a></li><li><a href="/#sample">The report</a></li><li><a href="/#explore">Field guide</a></li><li><a href="/#deck">The deck</a></li><li><a href="/#career">Career map</a></li><li><a href="/rank-ladder/" aria-current="page">Rank ladder</a></li><li><a href="/#tracker">Path tracker</a></li></ul></nav>
-  <nav aria-label="Sitemap: understand"><h4>Understand</h4><ul><li><a href="/#ops">Ops terms &amp; graphics</a></li><li><a href="/#change">Outlook</a></li><li><a href="/#compete">Standing &amp; competitiveness</a></li><li><a href="/#story">My story</a></li><li><a href="/#how">How it works</a></li><li><a href="/#mentor">Find a mentor</a></li></ul></nav>
+  <nav aria-label="Sitemap: understand"><h4>Understand</h4><ul><li><a href="/#ops">Ops terms &amp; graphics</a></li><li><a href="/#change">Outlook</a></li><li><a href="/#compete">Standing &amp; competitiveness</a></li><li><a href="/#story">My story</a></li><li><a href="/#how">How it works</a></li><li><a href="/#mentor">Find a mentor</a></li><li><a href="/share-your-story/">Share your Sea Story</a></li></ul></nav>
   <nav aria-label="Sitemap: Colonel of Cards"><h4>Colonel of Cards</h4><ul><li><a href="https://colonelofcards.com">First Hand</a></li><li><a href="https://colonelofcards.com">Drone Deck</a></li><li><a href="https://colonelofcards.com">Commission Series</a></li><li><a href="https://milmentor.com">Find a mentor (MilMentor)</a></li></ul></nav>
   <nav aria-label="Sitemap: legal"><h4>Legal</h4><ul><li><a href="/#legal">Terms of use</a></li><li><a href="/#legal">Privacy</a></li><li><a href="/#legal">Analytics settings</a></li><li><a href="/#legal">Disclaimers</a></li><li><a href="/#legal">Sources</a></li></ul></nav>
  </div></div>
- <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.2 · 2 Dec 2026</span></div></div>
+ <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.3 · 2 Dec 2026</span></div></div>
 </footer>
 
 <script>
@@ -263,12 +263,10 @@ const S={
  strat:["Strategist MOSs 0505, 0507–0509",U+"4038598/"],
  emso:["MARADMIN 377/25, EMSO Planner 1704",U+"4275553/"],
  intel:["Intelligence Division, PMOS 0202","https://www.intelligence.marines.mil/Careers/PMOS/0202"],
- occ:["MCRC officer contract agreements","https://www.mcrc.marines.mil/Marine-Officer/Officer-Selection/"],
+ occ:["MCRC officer selection","https://www.mcrc.marines.mil/Staff-Sections/G3-Operations/Marine-Officer/Officer-Selection/"],
  law:["MCRC PLC-Law program","https://www.mcrc.marines.mil/Staff-Sections/G3-Operations/Marine-Officer/PLC-Law-Program/"],
- cyb:["VMI: midshipmen selected for cyber contracts (2022)","https://vmi.edu/news/headlines/2021-2022/two-naval-rotc-marine-option-midshipmen-selected-for-cyberspace-officer-contracts-in-the-marine-corps.php"],
  cc:["MMOA company grade programs","https://www.manpower.marines.mil/Divisions/Manpower-Management/Officer-Assignments/Boards-and-Programs/Co-Grade-Programs/"],
 rocp:["Reserve Affairs, ROCP (RAC-2)","https://www.manpower.marines.mil/Divisions/Reserve-Affairs-Division/Reserve-Affairs-Careers-RAC/RAC-2-ROCP/"],
- ocr:["MARFORRES: the Reserve needs a few good lieutenants","https://www.marforres.marines.mil/News-Photos/MARFORRES-News/Article/521400/the-marine-corps-reserve-needs-a-few-good-lieutenants"],
  map:["Project file: Officer MOS Map and Career Paths",""]
 };
 /* k: contract, entry, nmos, any, board, col.  r: [first, last] rank index you can receive it.  tr: contracts that can reach it (blank = all). */
@@ -277,7 +275,7 @@ const D=[
  {c:"GRD",t:"Ground contract",k:"contract",r:[0,0],tr:["ground"],s:"&#9733;",h:"Most candidates. Your MOS is assigned near the end of TBS from your ranked preferences, standing and the needs of the service.",to:["0302","0202","0402","1702","7209"],src:["occ"]},
  {c:"AIR",t:"Air contract",k:"contract",r:[0,0],tr:["air"],s:"&#9829;",h:"Pilot or naval flight officer guaranteed before OCS. Needs ASTB scores and an aviation physical. Flight school follows TBS.",to:["7599","75XX"],src:["occ"]},
  {c:"LAW",t:"Law contract",k:"contract",r:[0,0],tr:["law"],s:"&#9827;",h:"PLC-Law before or during law school, or OCC-Law after it. Commission, finish law school and pass the bar, then TBS.",to:["4402"],src:["law"]},
- {c:"RES",t:"Reserve contract",k:"contract",r:[0,0],tr:["reserve"],s:"&#9733;",h:"OCC-R or PLC-R: same OCS and TBS as active duty, then you drill with a reserve unit. Your MOS is matched to open lieutenant billets near your home, your TBS performance and your preferences. Choose a GEO contract (unit within 150 miles of home) or a Flex contract (MOS first, may travel to drill). About four years in a reserve unit.",p:[[0,"Pick GEO or Flex contract with your OSO; OCS"],[1,"TBS, then MOS school; check in to your reserve unit"],[2,"Platoon or staff billet; optional 12-month active tour"],[3,"Company command or staff in the reserve; can compete for active duty programs"]],to:["0302","0202","0402","7209","PDT"],src:["rocp","ocr"]},
+ {c:"RES",t:"Reserve contract",k:"contract",r:[0,0],tr:["reserve"],s:"&#9733;",h:"OCC-R or PLC-R: same OCS and TBS as active duty, then you drill with a reserve unit. Your MOS is matched to open lieutenant billets near your home, your TBS performance and your preferences. Choose a GEO contract (unit within 150 miles of home) or a Flex contract (MOS first, may travel to drill). About four years in a reserve unit.",p:[[0,"Pick GEO or Flex contract with your OSO; OCS"],[1,"TBS, then MOS school; check in to your reserve unit"],[2,"Platoon or staff billet; optional 12-month active tour"],[3,"Company command or staff in the reserve; can compete for active duty programs"]],to:["0302","0202","0402","7209","PDT"],src:["rocp"]},
 
  {c:"0302",t:"Infantry",k:"entry",r:[1,1],tr:G,s:"&#9824;",h:"Infantry Officer Course, Quantico (about 84 training days). Rifle, weapons or mortar platoon.",p:[[1,"IOC, then rifle or weapons platoon"],[2,"Company XO; LAR, recon or JTAC options"],[3,"Company command; Raider screening"],[4,"Battalion ops or XO; 0505 planner"],[5,"Battalion command"]],to:["0303","0307","8002","0370","0505"],src:["map"]},
  {c:"0802",t:"Field Artillery",k:"entry",r:[1,1],tr:G,s:"&#9824;",h:"Artillery officer basic course, Fort Sill (about 125 days). Forward observer, fire direction officer, guns platoon.",p:[[1,"FO or FDO"],[3,"Battery command, liaison billets"],[4,"Planner (0505), fires staff"],[5,"Battalion command"]],to:["8002","0505"],src:["map"]},
@@ -299,7 +297,7 @@ const D=[
  {c:"7220",t:"Air Traffic Control",k:"entry",r:[1,1],tr:["ground"],s:"&#9829;",h:"Air traffic control course, Pensacola. Crew officer at an air traffic control facility.",to:["7202"],src:["map"]},
  {c:"7318",t:"MQ-9 Officer",k:"entry",r:[1,3],tr:["ground","air"],s:"&#9829;",h:"Flies the MQ-9 from a ground station. Confirm whether your TBS class has seats; ground officers can also apply by field accession board within 5 years of commissioning.",to:["7377"],src:["m599","m137"],f:1},
  {c:"7599",t:"Student Naval Aviator",k:"entry",r:[1,1],tr:["air"],s:"&#9829;",h:"After TBS: flight screening and primary flight training at Pensacola, Whiting or Corpus Christi, then an advanced pipeline.",to:["75XX"],src:["map"]},
- {c:"4402",t:"Judge Advocate",k:"entry",r:[1,3],tr:["law","ground"],s:"&#9827;",h:"Law contract: Basic Lawyer Course, Newport. Ground officers can reach it later through funded law school or the excess leave program.",p:[[1,"Trial, defense or legal assistance counsel"],[3,"LL.M. specialties, litigator levels"],[5,"Staff judge advocate; stays 4402 through colonel"]],to:["4411"],src:["law","map"]},
+ {c:"4402",t:"Judge Advocate",k:"entry",r:[1,2],tr:["law"],s:"&#9827;",h:"Basic Lawyer Course, Newport, after TBS. Ground officers can switch to it later through funded law school or the excess leave program (see FLEP).",p:[[1,"Trial, defense or legal assistance counsel"],[3,"LL.M. specialties, litigator levels"],[5,"Staff judge advocate; stays 4402 through colonel"]],to:["4411"],src:["law","map"]},
 
  {c:"0203",t:"Ground Intel track",k:"nmos",r:[1,1],tr:G,s:"&#9830;",h:"Under 0202. IOC first, then Ground Intelligence Officer Course. Battalion S-2, recon or sensor platoon.",src:["intel","map"]},
  {c:"0204",t:"CI/HUMINT track",k:"nmos",r:[1,1],tr:G,s:"&#9830;",h:"Under 0202. MAGTF CI/HUMINT course. Very few seats; extra screening.",src:["intel","map"]},
@@ -320,7 +318,7 @@ const D=[
  {c:"7577",t:"WTI, Aviation",k:"nmos",r:[3,5],tr:["air"],s:"&#9829;",h:"Weapons and Tactics Instructor for pilots and NFOs. Also test pilot (7595) and safety officer (7596).",src:["map"]},
  {c:"4505",t:"Comm Strategy Planner",k:"nmos",r:[3,5],tr:["ground"],s:"&#9830;",h:"Communication strategy officers at the planner level.",src:["map"]},
  {c:"6607",t:"Aviation Logistician",k:"nmos",r:[3,5],tr:G,s:"&#9829;",h:"Aviation supply and maintenance officers. Also 6608 AIRSpeed.",src:["map"]},
- {c:"4411",t:"Military Judge",k:"nmos",r:[4,6],tr:["law","ground"],s:"&#9827;",h:"Senior judge advocates. LL.M. specialties 4405–4417 and litigator levels 4450–4453 sit beside it.",src:["map"]},
+ {c:"4411",t:"Military Judge",k:"nmos",r:[4,6],tr:["law"],s:"&#9827;",h:"Senior judge advocates. LL.M. specialties 4405–4417 and litigator levels 4450–4453 sit beside it.",src:["map"]},
 
  {c:"FAO",t:"Foreign Area Officer",k:"any",r:[1,6],s:"&#9733;",h:"Codes 8240–8248 by region. Additional MOS under the International Affairs Program. Study track: graduate school and in-country training via the education board. Experience track: quarterly panel on language, degree and time abroad. One recent panel picked a 2ndLt.",p:[[1,"Experience track panel possible with language and time abroad"],[3,"Study track: NPS + in-country year, then payback tour"],[4,"Attaché, security cooperation office, COCOM staff"],[5,"Senior attaché or political-military billets"]],src:["iap","iapq"]},
  {c:"RAO",t:"Regional Affairs Officer",k:"any",r:[1,6],s:"&#9733;",h:"Codes 8220–8228 by region. Regional expertise without full language fluency. Same two tracks as FAO: graduate study or the experience panel.",src:["iap","iapq"]},
@@ -337,7 +335,7 @@ const D=[
  {c:"1706",t:"Maritime Space Officer",k:"board",r:[3,5],tr:AC,s:"&#9830;",h:"17XX panel, career-designated Capt to LtCol. 5 selected for FY27.",src:["m080","m312"]},
  {c:"1707",t:"Influence Officer",k:"board",r:[3,5],tr:AC,s:"&#9830;",h:"17XX panel, career-designated Capt to LtCol. 18 selected for FY27 from 12 different fields.",src:["m080","m312"]},
  {c:"FAB",t:"Field accession to aviation",k:"board",r:[1,3],tr:["ground"],s:"&#9829;",h:"Ground officers under 5 years' commissioned service and under 29 can compete for MQ-9 (7318) or naval aviator (75XX).",to:["7318","75XX"],src:["m137"]},
- {c:"FLEP",t:"Funded law school",k:"board",r:[2,3],tr:["ground"],s:"&#9827;",h:"Funded Law Education Program or Excess Leave Program, then a lateral move to judge advocate.",to:["4402"],src:["map"]},
+ {c:"FLEP",t:"Funded law school",k:"board",r:[2,3],tr:["ground"],s:"&#9827;",h:"Funded Law Education Program or Excess Leave Program, then a lateral move to judge advocate (4402) on the Law track.",to:["4402"],src:["map"]},
  {c:"0370",t:"Raider Officer",k:"board",r:[3,3],s:"&#9824;",h:"Assessment and selection, then the individual training course; awarded by the special operations command.",src:["map"]},
  {c:"0605",t:"Cyber Network Operations",k:"board",r:[3,5],tr:G,s:"&#9830;",h:"Communications officers moving into network operations at captain.",src:["map"]},
  {c:"1705",t:"Cyber Warfare Development",k:"board",r:[3,5],tr:["ground"],s:"&#9830;",h:"Cyber officers who move into capability development at captain.",src:["map"]},
@@ -346,14 +344,14 @@ const D=[
  {c:"8059",t:"Acquisition Officer",k:"board",r:[4,5],tr:AC,s:"&#9733;",h:"8059 ground or 8061 aviation. Selection panel for major-selects to lieutenant colonels under 24 years' service.",src:["m408"]},
  {c:"8899",t:"Career PhD, Technical",k:"board",r:[5,6],s:"&#9733;",h:"New for FY27. Officers with a technical doctorate kept as a career field.",src:["m288"]},
  {c:"PDT",t:"Professional Development Tour",k:"board",r:[2,2],tr:["reserve"],s:"&#9733;",h:"After MOS school a reserve lieutenant may get orders for a 12-month active-duty tour to build experience before drilling.",src:["rocp"]},
- {c:"8040",t:"Colonel MOSs",k:"col",r:[6,6],s:"&#9733;",h:"8040–8044 replace the field MOS at colonel: sustainment; ground maneuver and fires; aviation; information, intel and C2; command element.",src:["mos","map"]}
+ {c:"8040",t:"Colonel MOSs",k:"col",r:[6,6],tr:["ground","air","reserve"],s:"&#9733;",h:"8040–8044 replace the field MOS at colonel: sustainment; ground maneuver and fires; aviation; information, intel and C2; command element.",src:["mos","map"]}
 ];
 const GROUPS=[["contract","Contract choice","picked before OCS"],["entry","Primary MOS on entry","assigned at TBS or set by contract"],["nmos","Earned inside your field","needs that field's PMOS first"],["any","Open to any field","schools, panels or a tour; added on top of your PMOS"],["board","By board, panel or lateral move","you apply; selection is competitive"],["col","At colonel",""]];
 const KIND={contract:"Contract",entry:"Primary MOS",nmos:"Necessary MOS",any:"Free or additional MOS",board:"Board, panel or lateral move",col:"Colonel MOS"};
 const st={rank:1,track:"ground",sel:"0302"};
 const byC=Object.fromEntries(D.map(d=>[d.c,d]));
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[m]);
-const PC={"7318":"air","FAB":"air","FLEP":"law","LAT":"any","1702L":"any","1706":"any","1707":"any","8059":"any"};
+const PC={"7318":"air","7377":"air","FAB":"air","FLEP":"law","LAT":"any","1702L":"any","1706":"any","1707":"any","8059":"any"};
 const pc=d=>PC[d.c]||(d.tr?d.tr[0]:"any");
 const ok=(d,r,t)=>d.r[0]<=r&&r<=d.r[1]&&(!d.tr||d.tr.includes(t));
 const RN=["","Second lieutenant","First lieutenant","Captain","Major","Lieutenant colonel","Colonel"];
@@ -379,15 +377,15 @@ function pan(){
  if(!d){$("pan").innerHTML=`<p class="empty">Tap a card to see its pathway.</p>`;return}
  const lad=RANKS.map((r,i)=>`<div class="${i>=d.r[0]&&i<=d.r[1]?"on":""} ${i===st.rank?"here":""}">${r[1]}</div>`).join("");
  const steps=d.p?`<ol class="steps">${d.p.map(s=>`<li><b>${RANKS[s[0]][1]}</b><span>${esc(s[1])}</span></li>`).join("")}</ol>`:"";
- const onT=x=>!x.tr||x.tr.includes(st.track);const from=D.filter(x=>(x.to||[]).includes(d.c)&&onT(x));
- const ch=a=>a.filter(c=>byC[c]&&onT(byC[c])).map(c=>`<button class="chip" data-c="${esc(c)}">${esc(c.replace(/L$/,""))} ${esc(byC[c].t)}</button>`).join("");
+ const onT=x=>!x.tr||x.tr.includes(st.track);const from=D.filter(x=>(x.to||[]).includes(d.c)&&(onT(x)||x.k==="board"));
+ const cross=d.k==="board";const ch=(a,any)=>a.filter(c=>byC[c]&&(any||onT(byC[c]))).map(c=>`<button class="chip" data-c="${esc(c)}">${esc(c.replace(/L$/,""))} ${esc(byC[c].t)}</button>`).join("");
  const src=d.src.map(k=>S[k][1]?`<a href="${S[k][1]}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`:esc(S[k][0])).join("; ");
  const tr=d.tr?d.tr.map(t=>TRACKS.find(x=>x[0]===t)[1]).join(", "):"All contracts";
  $("pan").innerHTML=`<span class="c">${esc(d.c.replace(/L$/,""))}</span><h2>${esc(d.t)}</h2><span class="kind">${KIND[d.k]} · ${esc(tr)}</span>
  <div class="lad" aria-label="Ranks when you can receive it">${lad}</div><p class="src">Shaded = grades when you can receive it. The same window shows on the rank rail.</p>
  <p>${esc(d.h)}</p>${steps}
- ${from.length?`<h3>Comes from</h3><div class="chips">${ch(from.map(x=>x.c))}</div>`:""}
- ${d.to&&d.to.some(c=>byC[c]&&onT(byC[c]))?`<h3>Leads to</h3><div class="chips">${ch(d.to)}</div>`:""}
+ ${from.length?`<h3>Comes from</h3><div class="chips">${ch(from.map(x=>x.c),true)}</div>`:""}
+ ${d.to&&d.to.some(c=>byC[c]&&(cross||onT(byC[c])))?`<h3>Leads to</h3><div class="chips">${ch(d.to,cross)}</div>`:""}
  ${d.f?`<p class="src"><b>Confirm:</b> availability for your class or year isn't published; check with your SPC, OSO or the current manual.</p>`:""}
  <p class="src">Source: ${src}</p>`;
 }
