@@ -1,5 +1,12 @@
 # Changelog
 
+## v4.6 · 2 Dec 2026 (mentor form fixes)
+
+- **No more word caps.** Optional answers were capped at 280 to 800 characters (about 50 to 150 words), so the form stopped typing mid-thought. Every long answer now takes up to 4,000 characters; the Sea Story hint says there's no minimum and no word limit. Every long answer shows a word count, plus characters left near the end.
+- **Name is optional.** Email stays required (for the code, the copy of the card and introductions).
+- **Clear errors.** On "Send my mentor card", every missed required answer gets a red box and a plain reason under it ("Choose one of the options", "That email doesn't look right…"). Each section heading shows "N to fix". A red summary above the button lists every miss; tap one to jump to it. The page scrolls to the first miss, and boxes clear as each one is fixed.
+- GA4: `mentor_form_missing` (count).
+
 ## v4.5 · 2 Dec 2026 (mentor email confirmation)
 
 - **Mentor cards now confirm the email, same as the Compass report.** "Send my mentor card" emails a 6-digit code (`/api/send-code` with `purpose: 'mentor'`, so the email says "mentor card"). The mentor types the code on the page; a 6th digit submits automatically. "Send a new code" and "Change my email" links.
