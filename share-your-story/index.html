@@ -140,7 +140,7 @@ footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover,footer.site
 .fbrand b{font:700 clamp(30px,4vw,44px) "Barlow Condensed",Inter,sans-serif;color:#EDF0E9}
 .fnote{padding:20px max(5vw,16px) 0}.fnote p{margin:0;font-size:13px;line-height:1.5;color:#8b979b;max-width:90ch}.fnote a{text-decoration:underline!important}
 .fmap{padding:28px max(5vw,16px) 20px}
-.fmap .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.fmap .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
 .fmap h4{font:600 12px "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#C4AB70;margin:0 0 10px}
 .fmap ul{list-style:none;margin:0;padding:0}.fmap li{padding:5px 0}
 .fbar{border-top:1px solid #ffffff14;padding:16px max(5vw,16px) 26px;font:500 12px "IBM Plex Mono",ui-monospace,Menlo,monospace;color:#8b979b}
@@ -158,6 +158,23 @@ footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover,footer.site
 .vlinks button{background:none;border:0;padding:0;font:inherit;color:var(--teal);font-weight:600;text-decoration:underline;cursor:pointer}
 .vnote{font-size:14px;color:var(--soft)}
 .btn[disabled]{opacity:.6;cursor:progress}
+
+/* v4.6 clear required-field errors */
+.errsum{border:2px solid var(--bad);background:var(--badbg);border-radius:12px;padding:16px 18px;margin:14px 0 0}
+.errsum h3{margin:0 0 6px;font:700 22px "Barlow Condensed",Inter,sans-serif;color:var(--bad)}
+.errsum p{margin:0 0 8px}
+.errsum ul{margin:0;padding-left:20px}
+.errsum li{margin:4px 0}
+.errsum a{color:var(--bad);font-weight:700}
+.bad{outline:2px solid var(--bad);outline-offset:6px;border-radius:10px;background:var(--badbg)}
+.check.bad{padding:8px 10px;outline-offset:2px}
+.bad input[type=text],.bad input[type=email],.bad select,.bad textarea{border-color:var(--bad)}
+.fmsg{display:block;color:var(--bad);font-weight:700;font-size:15px;margin:8px 0 0}
+.fmsg::before{content:"! ";}
+legend .nfix{display:inline-block;margin-left:10px;vertical-align:middle;font:700 12.5px Inter,sans-serif;color:#fff;background:var(--bad);border-radius:999px;padding:3px 10px}
+:root{--bad:light-dark(#b42318,#ff8a7a);--badbg:light-dark(#fdeceb,#3a1d1a)}
+.fmap h4 svg{display:inline-block}
+@media (max-width:900px) and (min-width:601px){.fmap .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <script>
 /* GA4, same rules as index.html: drawyourmos.com only (or ?ga_debug=1), off with dym-ga-optout or Global Privacy Control. No personal data. */
@@ -213,7 +230,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
  <fieldset>
   <legend><span class="s">♠</span>About you</legend>
   <div class="two fq">
-   <div><label class="l" for="name">Name *<span class="hint">For us only. Not shown on your card.</span></label><input type="text" id="name" name="name" autocomplete="name" required></div>
+   <div><label class="l" for="name">Name <span class="opt">(optional)</span><span class="hint">For us only. Never shown on your card unless you choose that below.</span></label><input type="text" id="name" name="name" autocomplete="name"></div>
    <div><label class="l" for="email">Email *<span class="hint">For follow-up and introductions.</span></label><input type="email" id="email" name="email" autocomplete="email" required></div>
   </div>
   <div class="two fq">
@@ -249,7 +266,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
     <label class="pick"><input type="radio" name="first-billet" value="Other"><span>Other</span></label>
    </div></div>
   <div class="two fq">
-   <div><label class="l" for="billetName">Billet, and who you worked for <span class="opt">(optional)</span><span class="hint">e.g. "Rifle platoon commander, worked for the company CO"</span></label><input type="text" id="billetName" name="billet-detail" maxlength="140"></div>
+   <div><label class="l" for="billetName">Billet, and who you worked for <span class="opt">(optional)</span><span class="hint">e.g. "Rifle platoon commander, worked for the company CO"</span></label><input type="text" id="billetName" name="billet-detail" maxlength="400"></div>
    <div><span class="l" id="ledL">Marines you led or worked with</span>
     <div class="picks" role="radiogroup" aria-labelledby="ledL">
      <label class="pick"><input type="radio" name="marines-led" value="Under 10"><span>Under 10</span></label>
@@ -259,14 +276,14 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
     </div></div>
   </div>
   <div class="fq"><label class="l" for="week">A typical week as a lieutenant <span class="opt">(optional)</span><span class="hint">What filled your days? Training, briefs, maintenance, paperwork, the field.</span></label>
-   <textarea id="week" name="typical-week" maxlength="1200"></textarea></div>
+   <textarea id="week" name="typical-week" maxlength="4000"></textarea><span class="count" data-for="week"></span></div>
  </fieldset>
 
  <fieldset>
   <legend><span class="s">♣</span>Schools and duty stations</legend>
   <p class="answers">What's the hardest school, and how do I prepare? Where could I be stationed?</p>
-  <div class="fq"><label class="l" for="pipe">Your school pipeline after TBS <span class="opt">(optional)</span><span class="hint">Name the courses in order.</span></label><input type="text" id="pipe" name="pipeline" maxlength="200"></div>
-  <div class="fq"><label class="l" for="hard">The hardest part, and how to prepare <span class="opt">(optional)</span></label><textarea class="short" id="hard" name="hardest-and-prep" maxlength="800"></textarea></div>
+  <div class="fq"><label class="l" for="pipe">Your school pipeline after TBS <span class="opt">(optional)</span><span class="hint">Name the courses in order.</span></label><input type="text" id="pipe" name="pipeline" maxlength="600"></div>
+  <div class="fq"><label class="l" for="hard">The hardest part, and how to prepare <span class="opt">(optional)</span></label><textarea class="short" id="hard" name="hardest-and-prep" maxlength="4000"></textarea><span class="count" data-for="hard"></span></div>
   <div class="fq"><span class="l" id="whereL">Where you served <span class="opt">(optional, pick any)</span></span>
    <div class="picks" role="group" aria-labelledby="whereL">
     <label class="pick"><input type="checkbox" name="stations" value="Camp Lejeune"><span>Camp Lejeune</span></label>
@@ -287,9 +304,9 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
  <fieldset>
   <legend><span class="s">♥</span>Your stories</legend>
   <p class="answers">What's the job really like? What do people get wrong? What if I don't get my pick?</p>
-  <div class="fq"><label class="l" for="sea">Your Sea Story *<span class="hint">One real moment that shows what your job is actually like. Around 150 words is plenty.</span></label>
-   <textarea id="sea" name="sea-story" maxlength="2000" required></textarea><span class="count" data-for="sea"></span></div>
-  <div class="fq"><label class="l" for="wrong">What people get wrong about your MOS <span class="opt">(optional)</span></label><textarea class="short" id="wrong" name="misconceptions" maxlength="800"></textarea></div>
+  <div class="fq"><label class="l" for="sea">Your Sea Story *<span class="hint">One real moment that shows what your job is actually like. A few sentences is enough. There's no minimum and no word limit.</span></label>
+   <textarea id="sea" name="sea-story" maxlength="4000" required></textarea><span class="count" data-for="sea"></span></div>
+  <div class="fq"><label class="l" for="wrong">What people get wrong about your MOS <span class="opt">(optional)</span></label><textarea class="short" id="wrong" name="misconceptions" maxlength="4000"></textarea><span class="count" data-for="wrong"></span></div>
   <div class="fq"><span class="l" id="topL">Was your MOS on your TBS list? *</span>
    <div class="picks" role="radiogroup" aria-labelledby="topL">
     <label class="pick"><input type="radio" name="tbs-list" value="My first choice" required><span>My first choice</span></label>
@@ -298,19 +315,19 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
     <label class="pick"><input type="radio" name="tbs-list" value="Contracted (air or law)"><span>Contracted (air or law)</span></label>
    </div></div>
   <div class="fq"><label class="l" for="nottop">Not My Top 10 <span class="opt">(optional)</span><span class="hint">If you didn't get your pick, how did it turn out? What would you tell a lieutenant who just got a field they didn't want?</span></label>
-   <textarea id="nottop" name="not-my-top-10" maxlength="2000"></textarea></div>
+   <textarea id="nottop" name="not-my-top-10" maxlength="4000"></textarea><span class="count" data-for="nottop"></span></div>
   <div class="two fq">
-   <div><label class="l" for="thrive">Who thrives here <span class="opt">(optional)</span></label><textarea class="short" id="thrive" name="who-thrives" maxlength="500"></textarea></div>
-   <div><label class="l" for="twice">Who should think twice <span class="opt">(optional)</span></label><textarea class="short" id="twice" name="think-twice" maxlength="500"></textarea></div>
+   <div><label class="l" for="thrive">Who thrives here <span class="opt">(optional)</span></label><textarea class="short" id="thrive" name="who-thrives" maxlength="4000"></textarea><span class="count" data-for="thrive"></span></div>
+   <div><label class="l" for="twice">Who should think twice <span class="opt">(optional)</span></label><textarea class="short" id="twice" name="think-twice" maxlength="4000"></textarea><span class="count" data-for="twice"></span></div>
   </div>
  </fieldset>
 
  <fieldset>
   <legend><span class="s">♠</span>Your advice</legend>
   <p class="answers">How do I stand out? What would you do differently? What should I ask?</p>
-  <div class="fq"><label class="l" for="stand">How to stand out, before the MOS board and in the first tour <span class="opt">(optional)</span></label><textarea class="short" id="stand" name="stand-out" maxlength="800"></textarea></div>
-  <div class="fq"><label class="l" for="wish">One thing you wish you'd known as a lieutenant <span class="opt">(optional)</span></label><input type="text" id="wish" name="wish-i-knew" maxlength="280"></div>
-  <div class="fq"><label class="l" for="askme">Questions a lieutenant should ask you <span class="opt">(optional)</span><span class="hint">The questions that would get the most useful answer out of you.</span></label><input type="text" id="askme" name="ask-me-about" maxlength="280"></div>
+  <div class="fq"><label class="l" for="stand">How to stand out, before the MOS board and in the first tour <span class="opt">(optional)</span></label><textarea class="short" id="stand" name="stand-out" maxlength="4000"></textarea><span class="count" data-for="stand"></span></div>
+  <div class="fq"><label class="l" for="wish">One thing you wish you'd known as a lieutenant <span class="opt">(optional)</span></label><input type="text" id="wish" name="wish-i-knew" maxlength="1000"></div>
+  <div class="fq"><label class="l" for="askme">Questions a lieutenant should ask you <span class="opt">(optional)</span><span class="hint">The questions that would get the most useful answer out of you.</span></label><input type="text" id="askme" name="ask-me-about" maxlength="1000"></div>
  </fieldset>
 
  <aside class="preview" aria-label="Preview of your mentor card">
@@ -345,7 +362,8 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
   <p class="note">We review every card before it goes up, and you can ask us to change or remove yours at any time: <a href="mailto:info@adigenigroup.com">info@adigenigroup.com</a>.</p>
  </fieldset>
 
- <div class="go" id="goRow"><button class="btn" type="submit" id="sendBtn">Send my mentor card</button><p class="err" id="err" role="alert">Please fill in the starred questions.</p></div>
+ <div class="go" id="goRow"><button class="btn" type="submit" id="sendBtn">Send my mentor card</button></div>
+ <div class="errsum" id="err" role="alert" tabindex="-1" hidden></div>
  <div class="verify" id="verify" hidden>
   <p class="vk">Last step · confirm your email</p>
   <h3>Check your inbox</h3>
@@ -364,12 +382,13 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
   <div class="row" style="justify-content:flex-start"><a class="btn" href="/#assess" >Take the Butter Bar Compass →</a><a class="btn ghost" href="https://colonelofcards.com" >Shop Colonel of Cards</a></div>
  </div></div>
  <div class="fmap"><div class="wrap">
-  <nav aria-label="Sitemap: explore"><h4>Explore</h4><ul><li><a href="/#assess">Butter Bar Compass</a></li><li><a href="/#sample">The report</a></li><li><a href="/#explore">Field guide</a></li><li><a href="/#deck">The deck</a></li><li><a href="/#career">Career map</a></li><li><a href="/rank-ladder/">Rank ladder</a></li><li><a href="/#tracker">Path tracker</a></li></ul></nav>
-  <nav aria-label="Sitemap: understand"><h4>Understand</h4><ul><li><a href="/#ops">Ops terms &amp; graphics</a></li><li><a href="/#change">Outlook</a></li><li><a href="/#compete">Standing &amp; competitiveness</a></li><li><a href="/#story">My story</a></li><li><a href="/#how">How it works</a></li><li><a href="/#mentor">Find a mentor</a></li><li><a href="/share-your-story/" aria-current="page">Share your Sea Story</a></li></ul></nav>
-  <nav aria-label="Sitemap: Colonel of Cards"><h4>Colonel of Cards</h4><ul><li><a href="https://colonelofcards.com">First Hand</a></li><li><a href="https://colonelofcards.com">Drone Deck</a></li><li><a href="https://colonelofcards.com">Commission Series</a></li><li><a href="https://milmentor.com">Find a mentor (MilMentor)</a></li></ul></nav>
-  <nav aria-label="Sitemap: legal"><h4>Legal</h4><ul><li><a href="/#legal">Terms of use</a></li><li><a href="/#legal">Privacy</a></li><li><a href="/#legal">Analytics settings</a></li><li><a href="/#legal">Disclaimers</a></li><li><a href="/#legal">Sources</a></li></ul></nav>
+  <nav aria-label="Sitemap: Draw Your MOS"><h4><svg viewBox="0 0 40 40" aria-hidden="true" style="width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:6px"><rect x="8" y="3" width="24" height="34" rx="4" fill="none" stroke="#C4AB70" stroke-width="2.6"/><rect x="13.5" y="16.5" width="13" height="7" rx="1.2" fill="#C4AB70"/></svg>Draw Your MOS</h4><ul><li><a href="/">Home</a></li><li><a href="/share-your-story/" aria-current="page">Become a mentor</a></li><li><a href="/#mentor">Find a mentor</a></li><li><a href="/#story">Why I built this</a></li><li><a href="mailto:info@adigenigroup.com">Contact us</a></li></ul></nav>
+  <nav aria-label="Sitemap: Explore"><h4>Explore</h4><ul><li><a href="/#assess">Butter Bar Compass</a></li><li><a href="/#sample">The report</a></li><li><a href="/#explore">Field guide</a></li><li><a href="/#deck">The deck</a></li><li><a href="/#career">Career map</a></li><li><a href="/rank-ladder/">Rank ladder</a></li><li><a href="/#tracker">Path tracker</a></li></ul></nav>
+  <nav aria-label="Sitemap: Understand"><h4>Understand</h4><ul><li><a href="/#how">How it works</a></li><li><a href="/#ops">Ops terms &amp; graphics</a></li><li><a href="/#change">Outlook</a></li><li><a href="/#compete">Standing &amp; competitiveness</a></li></ul></nav>
+  <nav aria-label="Sitemap: Colonel of Cards"><h4>Colonel of Cards</h4><ul><li><a href="https://colonelofcards.com">First Hand</a></li><li><a href="https://colonelofcards.com">Drone Deck</a></li><li><a href="https://colonelofcards.com">Commission Series</a></li><li><a href="https://milmentor.com">MilMentor</a></li></ul></nav>
+  <nav aria-label="Sitemap: Legal"><h4>Legal</h4><ul><li><a href="/#legal">Terms of use</a></li><li><a href="/#legal">Privacy</a></li><li><a href="/#legal">Analytics settings</a></li><li><a href="/#legal">Disclaimers</a></li><li><a href="/#legal">Sources and data notes</a></li></ul></nav>
  </div></div>
- <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.5 · 2 Dec 2026</span></div></div>
+ <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.7 · 2 Dec 2026</span></div></div>
 </footer>
 
 <script>
@@ -480,9 +499,44 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
  f.addEventListener('focusin',function(e){var t=SEC[e.target.name];if(t&&live.getAttribute('data-tab')!==t){live.setAttribute('data-tab',t);draw()}});
 
  /* form plumbing */
- var err=document.getElementById('err');
+ var err=document.getElementById('err'),tried=false;
+ /* v4.6: show every missed required answer with a red box, the reason, and a clickable list */
+ var NAMES={'publish-consent':'Permission to publish','opsec':'OPSEC confirmation'};
+ function box(el){return el.type==='checkbox'?el.closest('.check'):(el.closest('.two > div')||el.closest('.fq'))}
+ function title(el,b){if(NAMES[el.name])return NAMES[el.name];var l=b.querySelector('.l');if(!l)return el.name;var t=l.cloneNode(true);t.querySelectorAll('.hint,.opt').forEach(function(x){x.remove()});return t.textContent.replace(/\*/g,'').trim()}
+ function why(el){
+  if(el.type==='radio')return 'Choose one of the options.';
+  if(el.tagName==='SELECT')return 'Choose one from the list.';
+  if(el.type==='checkbox')return 'Check this box to send your card.';
+  if(el.type==='email')return el.value.trim()?'That email doesn\u2019t look right. Use the format name@example.com.':'Add your email so we can send your code and a copy of your card.';
+  if(el.tagName==='TEXTAREA')return 'Share one moment from your career. A few sentences is plenty.';
+  if(el.name==='primary-mos')return 'Type your MOS code or name, like 0302 Infantry.';
+  return 'This one is required.';
+ }
+ function check(){
+  f.querySelectorAll('.bad').forEach(function(b){b.classList.remove('bad')});f.querySelectorAll('.fmsg').forEach(function(m){m.remove()});f.querySelectorAll('legend .nfix').forEach(function(m){m.remove()});
+  var miss=[],seen=[];
+  f.querySelectorAll('[required]').forEach(function(el){
+   if(el.closest('[hidden]'))return;
+   var b=box(el);if(!b||seen.indexOf(b)>-1)return;
+   var ok=el.type==='radio'?!!f.querySelector('[name="'+el.name+'"]:checked'):el.checkValidity()&&String(el.value).trim()!=='';
+   if(el.type==='checkbox')ok=el.checked;
+   if(ok)return;seen.push(b);
+   if(!b.id)b.id='q-'+el.name;
+   b.classList.add('bad');var m=document.createElement('span');m.className='fmsg';m.textContent=why(el);b.appendChild(m);
+   miss.push({b:b,t:title(el,b),w:why(el),fs:b.closest('fieldset')});
+  });
+  var per=new Map();miss.forEach(function(x){if(x.fs)per.set(x.fs,(per.get(x.fs)||0)+1)});
+  per.forEach(function(n,fs){var lg=fs.querySelector('legend');if(lg){var s=document.createElement('span');s.className='nfix';s.textContent=n+' to fix';lg.appendChild(s)}});
+  if(miss.length){
+   err.innerHTML='<h3>'+(miss.length===1?'One thing to fix':miss.length+' things to fix')+' before we can send your card</h3><p>Each one is boxed in red above. Tap a line to jump to it.</p><ul>'+miss.map(function(x){return '<li><a href="#'+x.b.id+'">'+esc(x.t)+'</a><br><span>'+esc(x.w)+'</span></li>'}).join('')+'</ul>';
+   err.hidden=false;
+  }else{err.hidden=true;err.innerHTML=''}
+  return miss;
+ }
+ err.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();var b=document.getElementById(a.getAttribute('href').slice(1));if(b){b.scrollIntoView({behavior:'smooth',block:'center'});var i=b.querySelector('input,select,textarea');if(i)setTimeout(function(){i.focus({preventScroll:true})},350)}});
  try{document.getElementById('src').value=(new URLSearchParams(location.search).get('src')||document.referrer||'direct').slice(0,120)}catch(e){}
- document.querySelectorAll('.count').forEach(function(c){var t=document.getElementById(c.dataset.for);function u(){var w=(t.value.trim().match(/\S+/g)||[]).length;c.textContent=w+' words'}t.addEventListener('input',u);u()});
+ document.querySelectorAll('.count').forEach(function(c){var t=document.getElementById(c.dataset.for);function u(){var w=(t.value.trim().match(/\S+/g)||[]).length;var left=(t.maxLength>0?t.maxLength:4000)-t.value.length;c.textContent=w+(w===1?' word':' words')+(left<400?' \u00b7 '+left+' characters left':'')}t.addEventListener('input',u);u()});
  /* v4.5: confirm the email with a code (same /api/send-code as the Compass), then send the card */
  var vBox=document.getElementById('verify'),vCode=document.getElementById('vCode'),vErr=document.getElementById('vErr'),vGo=document.getElementById('vGo'),sendBtn=document.getElementById('sendBtn'),tok='',native=false;
  function persona(){var code=((v('primary-mos').match(/^\s*([0-9]{4}|75XX)/i)||[])[1]||'').toUpperCase(),i=P[code];return i?i[2]:''}
@@ -501,7 +555,8 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
  f.addEventListener('submit',async function(e){
   if(native)return;
   e.preventDefault();
-  if(!f.checkValidity()){err.style.display='block';var bad=f.querySelector(':invalid');if(bad){bad.focus();bad.scrollIntoView({block:'center'})}return}
+  tried=true;var miss=check();
+  if(miss.length){if(window.trk)trk('mentor_form_missing',{count:miss.length});miss[0].b.scrollIntoView({behavior:'smooth',block:'center'});var i=miss[0].b.querySelector('input,select,textarea');if(i)setTimeout(function(){i.focus({preventScroll:true})},400);return}
   busy(sendBtn,true,'Sending your code\u2026');
   var shown=await sendCode();busy(sendBtn,false,'Send my mentor card');
   if(!shown)return;
@@ -525,7 +580,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
  });
  document.getElementById('vResend').addEventListener('click',async function(){vCode.value='';if(await sendCode()&&!vErr.textContent){vErr.textContent='';vErr.style.color='';var n=document.querySelector('.vnote');n.textContent='New code sent. It works for 15 minutes.'}});
  document.getElementById('vEdit').addEventListener('click',function(){vBox.hidden=true;document.getElementById('goRow').hidden=false;var em=document.getElementById('email');em.focus();em.scrollIntoView({block:'center'})});
- f.addEventListener('input',function(){if(f.checkValidity())err.style.display='none'});
+ function recheck(){if(tried)check()}f.addEventListener('input',recheck);f.addEventListener('change',recheck);
 })();
 </script>
 </body>

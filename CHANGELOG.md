@@ -1,5 +1,18 @@
 # Changelog
 
+## v4.7 · 2 Dec 2026 (clean sitemap)
+
+- **One clean sitemap on every page** (home, Rank Ladder, mentor page, thank-you page), now five columns: **Draw Your MOS** (logo mark: Home, Become a mentor, Find a mentor, Why I built this, Contact us), Explore, Understand, Colonel of Cards, Legal. Mentor links moved out of Understand; "Find a mentor (MilMentor)" is now just "MilMentor". Three columns on tablets, two on phones.
+- **Rank Ladder footer note removed.** The "Codes checked against FY26–FY27 official messages…" text now lives in Terms & sources as **Data notes: Rank Ladder**; the sitemap links to it as "Sources and data notes".
+- Rank Ladder "Build my mentor card" button is the gold primary button (was showing as a blue link).
+
+## v4.6 · 2 Dec 2026 (mentor form fixes)
+
+- **No more word caps.** Optional answers were capped at 280 to 800 characters (about 50 to 150 words), so the form stopped typing mid-thought. Every long answer now takes up to 4,000 characters; the Sea Story hint says there's no minimum and no word limit. Every long answer shows a word count, plus characters left near the end.
+- **Name is optional.** Email stays required (for the code, the copy of the card and introductions).
+- **Clear errors.** On "Send my mentor card", every missed required answer gets a red box and a plain reason under it ("Choose one of the options", "That email doesn't look right…"). Each section heading shows "N to fix". A red summary above the button lists every miss; tap one to jump to it. The page scrolls to the first miss, and boxes clear as each one is fixed.
+- GA4: `mentor_form_missing` (count).
+
 ## v4.5 · 2 Dec 2026 (mentor email confirmation)
 
 - **Mentor cards now confirm the email, same as the Compass report.** "Send my mentor card" emails a 6-digit code (`/api/send-code` with `purpose: 'mentor'`, so the email says "mentor card"). The mentor types the code on the page; a 6th digit submits automatically. "Send a new code" and "Change my email" links.
