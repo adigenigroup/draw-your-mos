@@ -1,5 +1,14 @@
 # Changelog
 
+## v4.8 · 2 Dec 2026 (contact & updates hub)
+
+- **/contact/ is now "Contact & updates"** with two paths side by side:
+  - **Get updates (mailing list):** email, optional first name and role, and topics (Compass and MOS data, mentor program, Colonel of Cards decks and TDGs, Adigeni news). The team gets "New updates signup: …" at info@adigenigroup.com; the subscriber gets a welcome email (unsubscribe by replying). Saved to the Netlify form `updates` too, so the list downloads as CSV.
+  - **Send a message:** as before, plus a new "Custom decks or games (Adigeni)" topic and an "Also add me to the updates list" box.
+- **"A publication of Adigeni LLC"** section on the contact page: built by Tim Gick, the Colonel of Cards; published by Adigeni, an SDVOSB creative studio. Buttons: Visit Adigeni (adigenigroup.com) and Shop Colonel of Cards.
+- Every page footer now reads "A publication of Adigeni LLC" (linked), and the sitemap adds Adigeni LLC under Colonel of Cards. "Contact us" is renamed "Contact & updates".
+- GA4: `updates_signup` (interests); Adigeni links carry `utm_source=drawyourmos`.
+
 ## v4.7.1 · 2 Dec 2026 (contact page)
 
 - **"Contact us" now works.** The sitemap link was a `mailto:` that did nothing in browsers without a mail app. It now opens a new **/contact/** page: the address with Copy and Open in mail app buttons, plus a short form (name optional, email, topic, message) with red-box errors.
