@@ -10,6 +10,9 @@
 
 If the functions are missing (for example, a drag-and-drop deploy), the site still works: it falls back to the old gate and records `verified = no`.
 
+## Mentor cards (v4.5)
+The mentor form at `/share-your-story/` uses the same code step. `/api/send-code` (with `purpose: 'mentor'`) sends the code, then `/api/mentor-submit` checks it, emails the mentor a copy of their card, and emails the full card to NOTIFY_EMAIL with JSON and CSV attachments. No new environment variables are needed.
+
 ## One-time setup (about 20 minutes)
 1. **Resend** (resend.com, free tier is 3,000 emails a month): create an account, then go to **Domains → Add domain → drawyourmos.com**.
 2. Add the DNS records Resend shows (SPF/DKIM) in **Netlify → Domains → drawyourmos.com → DNS records**. Wait until Resend shows "Verified".
@@ -28,4 +31,5 @@ If the functions are missing (for example, a drag-and-drop deploy), the site sti
 - `index.html`: the site (v2.1)
 - `netlify/functions/send-code.mjs`: emails the code (rate-limited to 5 a minute per IP)
 - `netlify/functions/verify-code.mjs`: checks the code, notifies the team (10 a minute per IP)
+- `netlify/functions/mentor-submit.mjs`: checks a mentor's code, emails them a copy of their card and emails the team the full card with JSON + CSV (10 a minute per IP)
 - `netlify.toml`: tells Netlify where the functions live
