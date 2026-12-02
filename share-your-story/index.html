@@ -128,7 +128,7 @@ footer a{color:#EDF0E9;text-decoration:none}
 @media(max-width:1020px){.herogrid,.layout{grid-template-columns:minmax(0,1fr)}.car{max-width:420px;margin:0 auto;width:100%}aside.preview{grid-column:1;grid-row:auto;position:static;max-width:420px;margin:0 auto 22px;width:100%}}
 @media(max-width:620px){.two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.mc .row{transition:none}}
-/* site footer: same as drawyourmos.com (v4.3) */
+/* site footer: same as drawyourmos.com (v4.5) */
 footer.site{background:#0f1518;color:#b7c2c4;font-size:14px;padding:0;border:0}
 footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover,footer.site a[aria-current]{color:#C4AB70}
 .fcta{background:#151D21;border-bottom:1px solid #C4AB7044;padding:clamp(28px,5vw,56px) max(5vw,16px)}
@@ -146,6 +146,18 @@ footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover,footer.site
 .fbar{border-top:1px solid #ffffff14;padding:16px max(5vw,16px) 26px;font:500 12px "IBM Plex Mono",ui-monospace,Menlo,monospace;color:#8b979b}
 .fbar .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media(max-width:760px){.fcta .wrap{grid-template-columns:minmax(0,1fr)}.fmap .wrap{grid-template-columns:1fr 1fr}}
+
+/* v4.5 email confirmation */
+.verify{border:2px solid var(--gold);background:var(--card);border-radius:14px;padding:22px clamp(16px,3vw,28px);margin-top:8px}
+.verify .vk{font:600 12.5px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--goldd);margin:0 0 6px}
+.verify h3{font:700 28px "Barlow Condensed",Inter,sans-serif;margin:0 0 8px}
+.verify p{margin:0 0 12px}
+.vrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#vCode{max-width:220px;font:700 28px ui-monospace,Menlo,monospace;letter-spacing:.3em;text-align:center}
+.verr{color:light-dark(#9b2c1f,#f08a78);font-weight:600;min-height:1.2em;margin:10px 0 4px!important}
+.vlinks button{background:none;border:0;padding:0;font:inherit;color:var(--teal);font-weight:600;text-decoration:underline;cursor:pointer}
+.vnote{font-size:14px;color:var(--soft)}
+.btn[disabled]{opacity:.6;cursor:progress}
 </style>
 <script>
 /* GA4, same rules as index.html: drawyourmos.com only (or ?ga_debug=1), off with dym-ga-optout or Global Privacy Control. No personal data. */
@@ -194,6 +206,8 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
 <form name="sea-story" method="POST" action="/share-your-story/thanks/" data-netlify="true" netlify-honeypot="bot-field" id="storyForm" novalidate>
  <input type="hidden" name="form-name" value="sea-story">
  <input type="hidden" name="src" id="src" value="">
+ <input type="hidden" name="verified" id="verified" value="no">
+ <input type="hidden" name="persona" id="persona" value="">
  <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
  <fieldset>
@@ -331,7 +345,16 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
   <p class="note">We review every card before it goes up, and you can ask us to change or remove yours at any time: <a href="mailto:info@adigenigroup.com">info@adigenigroup.com</a>.</p>
  </fieldset>
 
- <div class="go"><button class="btn" type="submit">Send my mentor card</button><p class="err" id="err" role="alert">Please fill in the starred questions.</p></div>
+ <div class="go" id="goRow"><button class="btn" type="submit" id="sendBtn">Send my mentor card</button><p class="err" id="err" role="alert">Please fill in the starred questions.</p></div>
+ <div class="verify" id="verify" hidden>
+  <p class="vk">Last step · confirm your email</p>
+  <h3>Check your inbox</h3>
+  <p>We sent a 6-digit code to <b id="vEmail"></b>. Enter it to send your card. We'll email you a copy of it, and this is the address we'll use for introductions.</p>
+  <div class="vrow"><input type="text" id="vCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" aria-label="6-digit code"><button class="btn" type="button" id="vGo">Confirm and send my card</button></div>
+  <p class="verr" id="vErr" role="alert"></p>
+  <p class="vlinks"><button type="button" id="vResend">Send a new code</button> · <button type="button" id="vEdit">Change my email</button></p>
+  <p class="vnote">Can't find it? Check spam or promotions for a message from report@drawyourmos.com. The code works for 15 minutes.</p>
+ </div>
 </form>
 </div></main>
 
@@ -346,7 +369,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
   <nav aria-label="Sitemap: Colonel of Cards"><h4>Colonel of Cards</h4><ul><li><a href="https://colonelofcards.com">First Hand</a></li><li><a href="https://colonelofcards.com">Drone Deck</a></li><li><a href="https://colonelofcards.com">Commission Series</a></li><li><a href="https://milmentor.com">Find a mentor (MilMentor)</a></li></ul></nav>
   <nav aria-label="Sitemap: legal"><h4>Legal</h4><ul><li><a href="/#legal">Terms of use</a></li><li><a href="/#legal">Privacy</a></li><li><a href="/#legal">Analytics settings</a></li><li><a href="/#legal">Disclaimers</a></li><li><a href="/#legal">Sources</a></li></ul></nav>
  </div></div>
- <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.3 · 2 Dec 2026</span></div></div>
+ <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.5 · 2 Dec 2026</span></div></div>
 </footer>
 
 <script>
@@ -460,10 +483,48 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
  var err=document.getElementById('err');
  try{document.getElementById('src').value=(new URLSearchParams(location.search).get('src')||document.referrer||'direct').slice(0,120)}catch(e){}
  document.querySelectorAll('.count').forEach(function(c){var t=document.getElementById(c.dataset.for);function u(){var w=(t.value.trim().match(/\S+/g)||[]).length;c.textContent=w+' words'}t.addEventListener('input',u);u()});
- f.addEventListener('submit',function(e){
-  if(!f.checkValidity()){e.preventDefault();err.style.display='block';var bad=f.querySelector(':invalid');if(bad){bad.focus();bad.scrollIntoView({block:'center'})}return}
-  if(window.trk)trk('mentor_card_submit',{tbs_list:v('tbs-list'),intro:v('match-intro')});
+ /* v4.5: confirm the email with a code (same /api/send-code as the Compass), then send the card */
+ var vBox=document.getElementById('verify'),vCode=document.getElementById('vCode'),vErr=document.getElementById('vErr'),vGo=document.getElementById('vGo'),sendBtn=document.getElementById('sendBtn'),tok='',native=false;
+ function persona(){var code=((v('primary-mos').match(/^\s*([0-9]{4}|75XX)/i)||[])[1]||'').toUpperCase(),i=P[code];return i?i[2]:''}
+ function card(){var o={};new FormData(f).forEach(function(val,k){if(k==='bot-field'||k==='form-name')return;if(o[k]!==undefined){o[k]=[].concat(o[k],val)}else o[k]=val});if(o.stations&&!Array.isArray(o.stations))o.stations=[o.stations];o.persona=persona();return o}
+ function busy(b,on,t){b.disabled=on;if(t)b.textContent=t}
+ function fallback(){native=true;document.getElementById('verified').value='no';document.getElementById('persona').value=persona();if(window.trk)trk('mentor_card_submit',{tbs_list:v('tbs-list'),intro:v('match-intro'),verified:'no'});HTMLFormElement.prototype.submit.call(f)}
+ async function sendCode(){
+  vErr.textContent='';
+  try{var r=await fetch('/api/send-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v('email'),name:v('name'),purpose:'mentor'})});
+   var j=await r.json().catch(function(){return{}});
+   if(r.status===503||r.status===404){fallback();return false}
+   if(!r.ok){vErr.textContent=j.error||'We couldn\u2019t send the code. Try again in a minute.';return true}
+   tok=j.token;if(window.trk)trk('mentor_code_sent',{});return true
+  }catch(e){fallback();return false}
+ }
+ f.addEventListener('submit',async function(e){
+  if(native)return;
+  e.preventDefault();
+  if(!f.checkValidity()){err.style.display='block';var bad=f.querySelector(':invalid');if(bad){bad.focus();bad.scrollIntoView({block:'center'})}return}
+  busy(sendBtn,true,'Sending your code\u2026');
+  var shown=await sendCode();busy(sendBtn,false,'Send my mentor card');
+  if(!shown)return;
+  document.getElementById('vEmail').textContent=v('email');vBox.hidden=false;document.getElementById('goRow').hidden=true;
+  vBox.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){vCode.focus()},300);
  });
+ vCode.addEventListener('input',function(){vCode.value=vCode.value.replace(/\D/g,'').slice(0,6);vErr.textContent='';if(vCode.value.length===6)vGo.click()});
+ vGo.addEventListener('click',async function(){
+  if(vCode.value.length!==6){vErr.textContent='Enter the 6 digits from the email.';return}
+  busy(vGo,true,'Sending your card\u2026');
+  try{
+   var r=await fetch('/api/mentor-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v('email'),code:vCode.value,token:tok,card:card()})});
+   var j=await r.json().catch(function(){return{}});
+   if(r.status===503||r.status===404){fallback();return}
+   if(!r.ok){vErr.textContent=j.error||'Something went wrong. Try again.';busy(vGo,false,'Confirm and send my card');return}
+   document.getElementById('verified').value='yes';document.getElementById('persona').value=persona();
+   if(window.trk)trk('mentor_card_submit',{tbs_list:v('tbs-list'),intro:v('match-intro'),verified:'yes'});
+   await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).catch(function(){});
+   location.href='/share-your-story/thanks/?v=1';
+  }catch(e){vErr.textContent='Connection problem. Check your signal and try again.';busy(vGo,false,'Confirm and send my card')}
+ });
+ document.getElementById('vResend').addEventListener('click',async function(){vCode.value='';if(await sendCode()&&!vErr.textContent){vErr.textContent='';vErr.style.color='';var n=document.querySelector('.vnote');n.textContent='New code sent. It works for 15 minutes.'}});
+ document.getElementById('vEdit').addEventListener('click',function(){vBox.hidden=true;document.getElementById('goRow').hidden=false;var em=document.getElementById('email');em.focus();em.scrollIntoView({block:'center'})});
  f.addEventListener('input',function(){if(f.checkValidity())err.style.display='none'});
 })();
 </script>
