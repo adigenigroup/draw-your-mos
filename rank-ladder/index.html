@@ -208,7 +208,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
   <nav aria-label="Sitemap: Colonel of Cards"><h4>Colonel of Cards</h4><ul><li><a href="https://colonelofcards.com">First Hand</a></li><li><a href="https://colonelofcards.com">Drone Deck</a></li><li><a href="https://colonelofcards.com">Commission Series</a></li><li><a href="https://milmentor.com">MilMentor</a></li><li><a href="https://adigenigroup.com/?utm_source=drawyourmos&amp;utm_medium=sitemap">Adigeni LLC</a></li></ul></nav>
   <nav aria-label="Sitemap: Legal"><h4>Legal</h4><ul><li><a href="/#legal">Terms of use</a></li><li><a href="/#legal">Privacy</a></li><li><a href="/#legal">Analytics settings</a></li><li><a href="/#legal">Disclaimers</a></li><li><a href="/#legal">Sources and data notes</a></li></ul></nav>
  </div></div>
- <div class="fbar"><div class="wrap"><span>A publication of <a href="https://adigenigroup.com/?utm_source=drawyourmos&amp;utm_medium=footer" style="color:#C4AB70">Adigeni LLC</a> · © 2026 · Colonel of Cards</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.8 · 2 Dec 2026</span></div></div>
+ <div class="fbar"><div class="wrap"><span>A publication of <a href="https://adigenigroup.com/?utm_source=drawyourmos&amp;utm_medium=footer" style="color:#C4AB70">Adigeni LLC</a> · © 2026 · Colonel of Cards</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.9 · 2 Dec 2026</span></div></div>
 </footer>
 
 <script>
@@ -426,6 +426,7 @@ $("rail").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="Arrow
 const fromHash=()=>{const i=RANKS.findIndex(r=>"#"+r[0]===location.hash);if(i>=0)st.rank=i};
 try{const t=localStorage.getItem("rl-track");if(t&&TRACKS.some(x=>x[0]===t))st.track=t}catch(_){}
 fromHash();addEventListener("hashchange",()=>{fromHash();draw()});
+try{const q=(new URLSearchParams(location.search).get("mos")||"").toUpperCase().replace(/[^0-9A-Z]/g,"");const d=byC[q]||byC[q+"L"];if(d){st.sel=d.c;if(d.tr&&!d.tr.includes(st.track))st.track=d.tr[0];if(!location.hash||!ok(d,st.rank,st.track))st.rank=d.r[0]}}catch(_){}
 draw();
 }
 </script>

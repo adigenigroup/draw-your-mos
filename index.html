@@ -720,6 +720,43 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
 @media (max-width:600px){.mpts{grid-template-columns:1fr;gap:8px}.mpts li{display:flex;gap:10px;align-items:baseline;padding:10px 12px}.mpts b{font-size:20px;min-width:74px}.mcta .row .btn{width:100%}.mstack{max-width:300px}.mcd p{font-size:13px}}
 .fmap h4 svg{display:inline-block}
 @media (max-width:900px) and (min-width:601px){.fmap .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* v4.9 Rank Ladder callouts */
+.newpill{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 12px 6px 6px;border-radius:999px;background:#ffffff12;border:1px solid #C4AB7066;color:#ECE7DC!important;text-decoration:none!important;font-size:14px;font-weight:600}
+.newpill b{background:#C4AB70;color:#151D21;border-radius:999px;padding:2px 8px;font:700 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.newpill:hover{background:#ffffff1f;border-color:#C4AB70}
+.navlinks a.navnew{color:#C4AB70;font-weight:600}
+.navlinks a.navnew sup{font:700 9.5px var(--mono);letter-spacing:.05em;background:#C4AB70;color:#151D21;border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:2px}
+.rlband{background:#C4AB70;color:#151D21;position:relative;overflow:hidden}
+.rlband::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#151D2112 1px,transparent 1px),linear-gradient(90deg,#151D2112 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.rlgrid{position:relative;display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(24px,4vw,56px);align-items:center}
+.rlband .tag{display:inline-block;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:#151D21;color:#C4AB70;padding:5px 10px;border-radius:4px}
+.rlband h2{font-size:clamp(40px,5.6vw,68px);line-height:1;margin:14px 0 12px;color:#151D21}
+.rlband .lead{color:#2a3439;max-width:560px}
+.rlchips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.rlchips a{font-size:14px;font-weight:600;color:#151D21!important;text-decoration:none!important;border:1.5px solid #151D2255;border-radius:999px;padding:6px 12px;background:#ffffff40}
+.rlchips a:hover{background:#ffffff80;border-color:#151D21}
+.rlband .btn.navy{background:#151D21;border-color:#151D21;color:#EDF0E9!important;font-size:18px;min-height:56px;padding:14px 26px;box-shadow:0 10px 24px #151D2155}
+.rlband .btn.navy:hover{transform:translateY(-2px)}
+.rlband .btn.ghost{border-color:#151D21;color:#151D21!important}
+.rlband .micro{color:#3a464b}
+.stairs{display:grid;grid-template-columns:repeat(7,1fr);align-items:end;gap:8px;min-height:300px}
+.step{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;background:#151D21;color:#EDF0E9!important;text-decoration:none!important;border-radius:10px 10px 0 0;padding:12px 4px 10px;box-shadow:0 -1px 0 #C4AB70 inset;transition:transform .15s,background .15s}
+.step:hover,.step:focus-visible{transform:translateY(-6px);background:#22323a}
+.step .ins{height:40px;display:flex;align-items:center;justify-content:center}
+.step img{max-height:40px;max-width:100%;width:auto}
+.step b{font:700 15px 'Barlow Condensed',Inter,sans-serif;letter-spacing:.02em}
+.step small{font:500 10.5px var(--mono);color:#C4AB70;text-align:center;line-height:1.2}
+.step:nth-child(1){height:96px}.step:nth-child(2){height:126px}.step:nth-child(3){height:156px}.step:nth-child(4){height:186px}.step:nth-child(5){height:216px}.step:nth-child(6){height:246px}.step:nth-child(7){height:276px}
+.stairs-cap{grid-column:1/-1;text-align:center;font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#151D21;margin-top:8px}
+.careerrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:22px;padding:14px 18px;border-radius:12px;background:#151D21;color:#ECE7DC!important;text-decoration:none!important;border-left:6px solid #C4AB70}
+.careerrl b{color:#C4AB70}.careerrl span.go{margin-left:auto;font-weight:700;color:#C4AB70}
+.drank{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:16px;padding:14px 16px;border-radius:12px;background:#C4AB70;color:#151D21!important;text-decoration:none!important}
+.drank b{margin-left:auto}.drank + .dmentor{margin-top:10px}
+@media (max-width:900px){.rlgrid{grid-template-columns:1fr}.stairs{min-height:250px}}
+@media (max-width:600px){.stairs{gap:4px;min-height:220px}.step{padding:8px 2px}.step img{max-height:26px}.step .ins{height:28px}.step b{font-size:13px}.step small{display:none}
+ .step:nth-child(1){height:70px}.step:nth-child(2){height:92px}.step:nth-child(3){height:114px}.step:nth-child(4){height:136px}.step:nth-child(5){height:158px}.step:nth-child(6){height:180px}.step:nth-child(7){height:202px}
+ .rlband .row .btn{width:100%}}
 </style>
 <!-- Google Analytics 4 · property "Draw Your MOS" · stream drawyourmos.com
      Loads only on drawyourmos.com (or any host with ?ga_debug=1, which also turns on DebugView).
@@ -763,7 +800,7 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
    <span>DrawYour<span style="color:#C4AB70">MOS</span></span>
   </a>
   <div class="navlinks">
-   <a href="#how">How it works</a><a href="#sample">The Report</a><a href="#explore">Field Guide</a><a href="#deck">The Deck</a><a href="#tracker">Path Tracker</a><a href="#mentor" class="navmentor">Mentors</a>
+   <a href="#how">How it works</a><a href="#sample">The Report</a><a href="#explore">Field Guide</a><a href="#deck">The Deck</a><a href="/rank-ladder/?src=nav" class="navnew">Rank Ladder<sup>New</sup></a><a href="#tracker">Path Tracker</a><a href="#mentor" class="navmentor">Mentors</a>
   </div>
   <a class="mtrk" href="#tracker">Path Tracker</a><button class="menubtn" id="menubtn" aria-expanded="false" aria-controls="mmenu">Menu</button><a class="btn sm" href="#assess">Draw my free hand</a>
  </div>
@@ -772,6 +809,7 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
 <div id="landing">
 
 <header id="top" class="band navyband hero-band"><div class="wrap hero"><div>
+   <a class="newpill" href="/rank-ladder/?src=hero_pill" data-from="hero_pill"><b>New</b>Rank Ladder: every MOS that opens, OC to Col →</a><br>
    <div class="eyebrow">The Butter Bar Compass · a free career-fit assessment</div>
    <h1>Your first MOS is a big call. <span style="color:#C4AB70">Make it an informed one.</span></h1>
    <p class="lead">For Marine officer candidates and lieutenants. In ten minutes, the Butter Bar Compass matches you against all 24 officer career fields and gives you a free report<span class="mhide">: your five best fits, a realism check on each, and a 30-year career map</span>.</p>
@@ -882,6 +920,25 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
    <a class="gt" href="#compete"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="28" width="9" height="13" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="20" y="18" width="9" height="23" fill="#C4AB70"/><rect x="33" y="8" width="9" height="33" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><b>Standing</b><span>How the cards get dealt</span><em>→</em></a>
    <a class="gt" href="#tracker"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 17l3 3 6-6M15 29l3 3 6-6" fill="none" stroke="#C4AB70" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 17h6M28 29h6" stroke="currentColor" stroke-width="2.4"/></svg><b>Path Tracker</b><span>Check off your gates</span><em>→</em></a>
   </div>
+ </div>
+</section>
+
+<!-- RANK LADDER CALLOUT (v4.9) -->
+<section class="band rlband" id="rank-ladder-cta">
+ <div class="wrap rlgrid">
+  <div>
+   <span class="tag">New · Rank Ladder MOS Explorer</span>
+   <h2>See every rung before you climb.</h2>
+   <p class="lead">Pick your contract, tap a rank from OC to Colonel, and see every MOS that opens on the way up: advisor and FAO tracks, Military Judge, career PhD, and the colonel MOSs. Each card shows where it comes from and where it leads.</p>
+   <div class="rlchips" aria-label="Jump to a rank">
+    <a href="/rank-ladder/?src=home_chip#2ndlt" data-from="home_chip">What opens at 2ndLt?</a>
+    <a href="/rank-ladder/?src=home_chip#capt" data-from="home_chip">What opens at Capt?</a>
+    <a href="/rank-ladder/?src=home_chip#col" data-from="home_chip">What opens at Col?</a>
+   </div>
+   <div class="row" style="justify-content:flex-start"><a class="btn navy" href="/rank-ladder/?src=home_band" data-from="home_band">Climb the Rank Ladder →</a></div>
+   <div class="micro">Free · Ground, Air, Law and Reserve · OC to Colonel</div>
+  </div>
+  <div class="stairs" role="list" aria-label="Officer ranks from candidate to colonel"><a class="step" href="/rank-ladder/?src=home_stairs#oc" data-from="home_stairs" aria-label="Open the Rank Ladder at OC"><span class="ins"><svg viewBox="0 0 64 40" width="44" height="28" aria-hidden="true"><rect x="4" y="12" width="56" height="16" rx="3" fill="#C4AB70" stroke="#EDF0E9" stroke-width="2"/><circle cx="32" cy="20" r="5" fill="#151D21"/></svg></span><b>OC</b><small>Candidate</small></a><a class="step" href="/rank-ladder/?src=home_stairs#2ndlt" data-from="home_stairs" aria-label="Open the Rank Ladder at 2ndLt"><span class="ins"><img src="/rank-ladder/ranks/o1.png" alt="" loading="lazy"></span><b>2ndLt</b><small>0–2 yrs</small></a><a class="step" href="/rank-ladder/?src=home_stairs#1stlt" data-from="home_stairs" aria-label="Open the Rank Ladder at 1stLt"><span class="ins"><img src="/rank-ladder/ranks/o2.png" alt="" loading="lazy"></span><b>1stLt</b><small>2–4 yrs</small></a><a class="step" href="/rank-ladder/?src=home_stairs#capt" data-from="home_stairs" aria-label="Open the Rank Ladder at Capt"><span class="ins"><img src="/rank-ladder/ranks/o3.png" alt="" loading="lazy"></span><b>Capt</b><small>4–10 yrs</small></a><a class="step" href="/rank-ladder/?src=home_stairs#maj" data-from="home_stairs" aria-label="Open the Rank Ladder at Maj"><span class="ins"><img src="/rank-ladder/ranks/o4.png" alt="" loading="lazy"></span><b>Maj</b><small>10–16 yrs</small></a><a class="step" href="/rank-ladder/?src=home_stairs#ltcol" data-from="home_stairs" aria-label="Open the Rank Ladder at LtCol"><span class="ins"><img src="/rank-ladder/ranks/o5.png" alt="" loading="lazy"></span><b>LtCol</b><small>16–22 yrs</small></a><a class="step" href="/rank-ladder/?src=home_stairs#col" data-from="home_stairs" aria-label="Open the Rank Ladder at Col"><span class="ins"><img src="/rank-ladder/ranks/o6.png" alt="" loading="lazy"></span><b>Col</b><small>22+ yrs</small></a><div class="stairs-cap">Tap a rank to see what opens there</div></div>
  </div>
 </section>
 
@@ -1015,6 +1072,7 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
    <p>The research is consistent. Your first MOS matters less than lieutenants fear. Getting a preferred field shows a modest, statistically significant link to later fitness-report standing, and it doesn't reliably predict who stays in. What moves careers is performance, schooling and billet choices. In one long-running study, TBS <em>leadership</em> rank was the best single predictor of promotion to major. For combat-arms officers, a captain B-billet tied to the PMOS, instructor duty, recruiting station command and earning the operational planner MOS (0505) were all associated with command selection.</p>
    <p class="note">Sources: NPS thesis on MOS match quality (2021); NPS command screening study (2023); NPS thesis on TBS performance and promotion (2004). Associations, not guarantees.</p>
   </div>
+  <a class="careerrl" href="/rank-ladder/?src=career_map" data-from="career_map"><span><b>Want it MOS by MOS?</b> The Rank Ladder shows every code that opens at each grade, with its pathway.</span><span class="go">Climb the Rank Ladder →</span></a>
  </div>
 </section>
 
@@ -1297,7 +1355,7 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
   <nav aria-label="Sitemap: Colonel of Cards"><h4>Colonel of Cards</h4><ul><li><a href="https://colonelofcards.com">First Hand</a></li><li><a href="https://colonelofcards.com">Drone Deck</a></li><li><a href="https://colonelofcards.com">Commission Series</a></li><li><a href="https://milmentor.com">MilMentor</a></li><li><a href="https://adigenigroup.com/?utm_source=drawyourmos&amp;utm_medium=sitemap">Adigeni LLC</a></li></ul></nav>
   <nav aria-label="Sitemap: Legal"><h4>Legal</h4><ul><li><a href="#legal">Terms of use</a></li><li><a href="#legal">Privacy</a></li><li><a href="#legal">Analytics settings</a></li><li><a href="#legal">Disclaimers</a></li><li><a href="#legal">Sources and data notes</a></li></ul></nav>
  </div></div>
- <div class="fbar"><div class="wrap"><span>A publication of <a href="https://adigenigroup.com/?utm_source=drawyourmos&amp;utm_medium=footer" style="color:#C4AB70">Adigeni LLC</a> · © 2026 · Colonel of Cards</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.8 · 2 Dec 2026</span></div></div>
+ <div class="fbar"><div class="wrap"><span>A publication of <a href="https://adigenigroup.com/?utm_source=drawyourmos&amp;utm_medium=footer" style="color:#C4AB70">Adigeni LLC</a> · © 2026 · Colonel of Cards</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.9 · 2 Dec 2026</span></div></div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 <form name="compass-report" data-netlify="true" netlify-honeypot="bot-field" hidden>
@@ -1778,7 +1836,7 @@ function openMOS(m){
  <div class="two"><div><h4>First two years</h4><p class="small">${esc(m.first)}</p><p class="small"><b>School:</b> ${esc(m.sch)}</p></div><div><h4>Who it fits</h4><p class="small">${esc(m.thr)}</p><p class="small">${esc(m.str)}</p></div></div>${m.ff?`<div class="ffbox"><div class="ffk">From the field</div><p class="small"><b>First-tour reality:</b> ${esc(m.ff.first)}</p><div class="two"><div><h4>A day looks like</h4><ul class="small">${m.ff.day.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>What people get wrong</h4><ul class="small">${m.ff.myth.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><p class="note" style="margin:6px 0 0">${esc(m.ff.who)} <a href="#mentor">Talk to an officer in this field →</a></p></div>`:''}
  <h4>Career path</h4><div class="path">${m.path.map((p,k)=>`<div><b>${['Lieutenant','Captain','Major','Lt Col +'][k]}</b>${esc(p)}</div>`).join('')}</div>
  <h4>Field profile</h4><div class="bars">${m.p.map((v,i)=>`<div class="bar"><span>${DIMS[i].n}</span><div class="tr"><i style="width:${v}%"></i>${S.done?`<em style="left:calc(${profile()[i]}% - 2px)"></em>`:''}</div></div>`).join('')}</div>
- <p class="note" style="margin-top:8px">${S.done?'The gold tick shows your score on each dimension. ':''}Profiles are an expert draft, being calibrated with officers from each field. Seat levels are qualitative estimates, not quotas.</p>`:`<p>${esc(m.n)}</p>`}<a class="dmentor" href="/share-your-story/?src=deck_card&mos=${encodeURIComponent(m.c)}" data-aud="mentor" data-from="deck_card"><span>Wear ${esc(m.c)}? Tell lieutenants what it's really like.</span><b>Build the mentor card →</b></a></div>`;
+ <p class="note" style="margin-top:8px">${S.done?'The gold tick shows your score on each dimension. ':''}Profiles are an expert draft, being calibrated with officers from each field. Seat levels are qualitative estimates, not quotas.</p>`:`<p>${esc(m.n)}</p>`}<a class="drank" href="/rank-ladder/?src=deck_card&mos=${encodeURIComponent(m.c)}" data-from="deck_card"><span>Where can ${esc(m.c)} take you?</span><b>See it on the Rank Ladder →</b></a><a class="dmentor" href="/share-your-story/?src=deck_card&mos=${encodeURIComponent(m.c)}" data-aud="mentor" data-from="deck_card"><span>Wear ${esc(m.c)}? Tell lieutenants what it's really like.</span><b>Build the mentor card →</b></a></div>`;
  d.showModal();d.querySelector('.close').onclick=()=>d.close();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-c],[data-l]');if(!b||!b.closest('.deck'))return;const m=b.dataset.c?M.find(x=>x.c===b.dataset.c):LATER.find(x=>x.c===b.dataset.l);if(m)openMOS(m)});
@@ -1961,7 +2019,7 @@ if(S.unlocked&&S.done&&S.pri.length===3)deal(true);
   try{await navigator.clipboard.writeText(t+' '+u);(typeof toast==='function'?toast:function(){})('Link copied. Send it to an officer you know.')}catch(e){location.href='mailto:?subject='+encodeURIComponent('Be someone\'s Captain Cogan')+'&body='+encodeURIComponent(t+'\n\n'+u)}
  });
 })();
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="/share-your-story/"]');if(a&&window.trk)trk('become_mentor_click',{from:a.dataset.from||'link',link_text:a.textContent.trim().slice(0,80)})},true);
+document.addEventListener('click',function(e){var r=e.target.closest&&e.target.closest('a[href*="/rank-ladder/"]');if(r&&window.trk)trk('rank_ladder_cta_click',{from:r.dataset.from||'link'});var a=e.target.closest&&e.target.closest('a[href*="/share-your-story/"]');if(a&&window.trk)trk('become_mentor_click',{from:a.dataset.from||'link',link_text:a.textContent.trim().slice(0,80)})},true);
 </script>
 </body>
 </html>
