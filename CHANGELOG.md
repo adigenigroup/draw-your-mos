@@ -1,5 +1,16 @@
 # Changelog
 
+## v4.3 · 2 Dec 2026
+
+- **Become a Compass mentor** (`/share-your-story/`): mentor intake built on the questions a TBS lieutenant actually asked (Dec 2026 call). Click through 4 example mentor cards (one per suit) with Snapshot, Day to day, Stories and Advice tabs; "What lieutenants ask" chips jump to the answer on the card. The form is grouped by those questions (first tour, schools and duty stations, stories, advice), with a live preview of the officer's own card, a MilMentor sign-up step, an introduction opt-in for matching with lieutenants, persona-only credit by default, and publish and OPSEC consent. Submissions go to the Netlify form `sea-story`; thank-you page at `/share-your-story/thanks/`. Use `?src=` to tag shared links.
+- Footer sitemap (main page, Rank Ladder, Share your story and its thank-you page) links to the new page; the new pages use the same sitemap footer.
+
+- Rank Ladder: 4402 Judge Advocate and 4411 Military Judge now sit on the Law track only (no longer under Ground). Ground officers reach them through FLEP, whose "Leads to" chip switches to Law. Colonel MOSs (8040) no longer shown on Law (judge advocates stay 4402). 7377 WTI Unmanned colored as Air.
+- Board cards (FLEP, FAB, etc.) can link across contracts in "Comes from" / "Leads to".
+- Link scrub: fixed two dead MCRC links (officer selection, officer programs); removed two dead source links (MARFORRES article, VMI article).
+- Mentor page: removed the broken "Copy the script ↓" link (the "Copy message" button stays).
+- Click-through test: all 703 card and chip clicks across 28 contract × rank views pass; every internal link on every main-site view checked.
+
 ## v4.2 · 2 Dec 2026
 
 - **Rank Ladder fix:** switching contract (Air, Law, Reserve) or rank now moves the pathway panel to a card that's actually open on that contract and rank. It no longer keeps showing a Ground card (such as 0302 Infantry with "Ground contract" chips). "Comes from" and "Leads to" chips only list pathways on the selected contract. Checked for all 28 contract × rank combinations.
