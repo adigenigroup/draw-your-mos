@@ -2,7 +2,9 @@
 
 Source for **drawyourmos.com**: the free Butter Bar Compass officer career-fit assessment, from Colonel of Cards (a brand of Adigeni LLC).
 
-- Single static page: `index.html` (all CSS and JS inline, no build step).
+- Main page: `index.html` (all CSS and JS inline, no build step).
+- v4.0+: Rank Ladder MOS Explorer at `/rank-ladder/` (`rank-ladder/index.html`, insignia art in `rank-ladder/ranks/`). It uses the same colour tokens and type as the main page (navy `#151D21`, gold `#C4AB70`, paper `#EDF0E9`, teal `#477C80`; Barlow Condensed + Inter). Keep them in step when either page changes.
+- Release history: see `CHANGELOG.md`. Bump `<meta name="version">` and the footer version on each release.
 - Assessment answers are scored and stored in the visitor's browser (localStorage). Individual answers never leave the device.
 - v2.0+: the report is email-gated. On unlock, a Netlify Form (`compass-report`) receives email, optional first name, stage, standing, contract and top five fields. Submissions appear under Netlify → Forms. Form detection must stay enabled.
 - v2.0+: Pathway Tracker at `#tracker` (checklist saved in the visitor's browser).
@@ -42,5 +44,6 @@ Google Analytics 4, property **Draw Your MOS** (account NAVGT Analytics), web st
 | `shop_click` | Any colonelofcards.com link (`section`, `link_text`) **key event** |
 | `mentor_click` | Any milmentor.com link **key event** |
 | `compass_cta_click` | Any "Take the Compass" link |
+| `rank_ladder_rank` / `rank_ladder_track` / `rank_ladder_card` | Rank Ladder page: rank tapped, contract changed, MOS card opened (`mos_code`, `mos_title`) |
 
-Enhanced measurement also records scrolls, outbound clicks, file downloads and form interactions automatically.
+Enhanced measurement also records scrolls, outbound clicks, file downloads and form interactions automatically. The Rank Ladder page sends its own standard page view.
