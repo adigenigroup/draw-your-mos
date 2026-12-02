@@ -34,7 +34,7 @@ const clean = (raw, em) => {
 const csvCell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
 const b64 = (s) => Buffer.from(s, 'utf8').toString('base64');
 const shell = (inner) => `<div style="font-family:Inter,Arial,sans-serif;max-width:620px;margin:auto;color:#151D21">
-  <div style="background:#151D21;color:#C4AB70;padding:18px 22px;border-bottom:4px solid #C4AB70;font-weight:700;font-size:18px">Draw Your MOS · Mentor cards</div>
+  <div style="background:#151D21;color:#C4AB70;padding:18px 22px;border-bottom:4px solid #C4AB70;font-weight:700;font-size:18px">Draw Your MOS™ · Mentor cards</div>
   <div style="padding:22px;background:#EDF0E9">${inner}</div>
   <p style="font-size:11px;color:#7b878b;padding:0 22px">Draw Your MOS · Colonel of Cards · Adigeni LLC · independent and unofficial · not affiliated with the Department of War or any service</p></div>`;
 const table = (c, { skip = [] } = {}) => SECTIONS.map(([title, f]) => {

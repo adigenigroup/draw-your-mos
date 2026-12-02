@@ -1,5 +1,11 @@
 # Changelog
 
+## v4.9.1 · 2 Dec 2026 (trademarks)
+
+- **DrawYourMOS™:** gold ™ above and after the S on every wordmark (nav, footers, PDF report header) on every page.
+- **Butter Bar Compass™** on its visible mentions (hero eyebrow and lede, buttons, footers, sitemap, report title, legal, contact page). Left off aria-labels and the prefilled lieutenant-to-mentor messages.
+- Emails: header reads "Draw Your MOS™"; Butter Bar Compass™ in report, code and welcome emails.
+
 ## v4.9 · 2 Dec 2026 (Rank Ladder callouts)
 
 - **New gold home-page band "See every rung before you climb."** (`#rank-ladder-cta`, between the Field Guide and the mentor band): a staircase of rank insignia from OC to Col (each step opens the Rank Ladder at that rank), quick chips ("What opens at 2ndLt / Capt / Col?") and a navy "Climb the Rank Ladder →" button.
