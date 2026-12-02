@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="3.2">
+<meta name="version" content="3.8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Draw Your MOS</title>
 <meta name="description" content="Draw your MOS. Don't leave it to chance. Take the free Butter Bar Compass and get your hand: five best-fit officer career fields, a realism read on each, and a 30-year career map.">
@@ -578,6 +578,46 @@ footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover{color:#C4AB
 .ofread h4{color:#fff;font-size:24px;margin:2px 0 4px}
 .ofread p{margin:0;font-size:13.5px;color:#c9d1d3;line-height:1.4}.ofread p b{color:#8FC3C6;font-weight:600}
 .cnote{text-align:center;font:500 12.5px var(--mono);color:#c9d1d3;margin-top:4px}
+/* v3.6: mentor page, Not My Top 10, from the field */
+.pstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.pstrip>div{padding:12px 14px;border-left:1px solid var(--line)}.pstrip>div:first-child{border-left:0}
+.pstrip span{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pstrip b{font-family:"Barlow Condensed",Inter,sans-serif;font-size:20px;line-height:1.15;font-weight:700}
+.pstrip .on{background:#151D21;color:#ECE7DC}.pstrip .on span{color:#C4AB70}
+.arc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:10px 0 22px}
+.arc>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}.arc .last{grid-column:1/-1;border-left:4px solid #C4AB70;border-radius:0 12px 12px 0}
+.arc h3,.msteps h3{margin:4px 0 6px}.arc p,.msteps p{margin:0}
+.an{font-family:var(--mono);font-weight:600;font-size:12.5px;color:var(--goldt)}
+.msteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.msteps>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.msteps .an{width:28px;height:28px;display:grid;place-items:center;background:#151D21;color:#C4AB70;border-radius:6px}
+.msteps a{margin-top:auto;font-weight:600}
+.script{font-size:15px;background:var(--soft);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;margin:0 0 12px}
+.qlist,.plist{margin:0;padding-left:20px}.qlist li,.plist li{margin:0 0 8px}
+.tagx{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:4px;padding:2px 6px;color:var(--muted);vertical-align:middle}
+.protect{border-left:4px solid #9b2f2f;border-radius:0 14px 14px 0}
+.ffbox{margin:14px 0;padding:12px 14px;background:var(--soft);border-left:4px solid #477C80}
+.ffbox .ffk{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#477C80;margin-bottom:4px}
+.ffbox ul{margin:4px 0 0;padding-left:18px}
+/* audience colors: mentee = brass, mentor = teal */
+.aud2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.aud{display:flex;flex-direction:column;gap:8px;padding:22px 24px;border-radius:14px;text-decoration:none;border:2px solid;transition:transform .15s}
+.aud:hover{transform:translateY(-2px)}
+.aud b{font-family:"Barlow Condensed",Inter,sans-serif;font-size:34px;line-height:1}
+.aud .audp{font-size:16px;line-height:1.45}
+.aud .audgo{margin-top:auto;font-weight:700}
+.audtag{display:inline-block;align-self:flex-start;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:4px}
+.aud.mentee{background:#C4AB70;border-color:#C4AB70;color:#151D21}.aud.mentee .audtag{background:#151D21;color:#C4AB70}
+.aud.mentor{background:#477C80;border-color:#477C80;color:#fff}.aud.mentor .audtag{background:#fff;color:#2f5a5d}
+.navyband .aud.mentee,.navyband .aud.mentee b{color:#151D21}.navyband .aud.mentor,.navyband .aud.mentor b{color:#fff}
+.split{background:var(--navy);color:#ECE7DC}.split h2{color:#fff}.split .kicker{color:var(--gold)}
+.mentorband{background:#477C80;color:#fff}.mentorband h2{color:#fff;margin:10px 0 8px}.mentorband .audtag{background:#fff;color:#2f5a5d}
+.mentorband .btn.mbtn{background:#fff;border-color:#fff;color:#2f5a5d}.mentorband .btn.ghost{color:#fff;border-color:#fff;background:transparent}
+.btn.teal,.navyband .btn.teal{background:#477C80;border-color:#477C80;color:#fff}.btn.teal:hover{background:#3c6265;border-color:#3c6265}
+.navyband .btn.ghost.menteeg{border-color:#C4AB70;color:#C4AB70}
+nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;padding:6px 12px}
+@media(max-width:700px){.aud2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.pstrip{grid-template-columns:1fr 1fr}.pstrip>div:nth-child(3){border-left:0}.pstrip>div:nth-child(n+3){border-top:1px solid var(--line)}.arc,.msteps{grid-template-columns:minmax(0,1fr)}}
 </style>
 <!-- Google Analytics 4 · property "Draw Your MOS" · stream drawyourmos.com
      Loads only on drawyourmos.com (or any host with ?ga_debug=1, which also turns on DebugView).
@@ -621,11 +661,11 @@ footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover{color:#C4AB
    <span>DrawYour<span style="color:#C4AB70">MOS</span></span>
   </a>
   <div class="navlinks">
-   <a href="#how">How it works</a><a href="#sample">The Report</a><a href="#explore">Field Guide</a><a href="#deck">The Deck</a><a href="#tracker">Path Tracker</a><a href="https://milmentor.com">Find a Mentor</a>
+   <a href="#how">How it works</a><a href="#sample">The Report</a><a href="#explore">Field Guide</a><a href="#deck">The Deck</a><a href="#tracker">Path Tracker</a><a href="#mentor" class="navmentor">Mentors</a>
   </div>
   <a class="mtrk" href="#tracker">Path Tracker</a><button class="menubtn" id="menubtn" aria-expanded="false" aria-controls="mmenu">Menu</button><a class="btn sm" href="#assess">Draw my free hand</a>
  </div>
- <div class="mmenu" id="mmenu"><a href="#assess">Take the Compass</a><a href="#sample">The Report</a><a href="#explore">Field Guide</a><a href="#deck">The Deck</a><a href="#career">Career Map</a><a href="#change">Outlook</a><a href="#compete">Standing</a><a href="#tracker">Path Tracker</a><a href="#story">My Story</a><a href="https://milmentor.com">Find a mentor</a><a href="#legal">Terms &amp; sources</a><a href="https://colonelofcards.com">Colonel of Cards</a></div>
+ <div class="mmenu" id="mmenu"><a href="#assess">Take the Compass</a><a href="#sample">The Report</a><a href="#explore">Field Guide</a><a href="#deck">The Deck</a><a href="#career">Career Map</a><a href="#change">Outlook</a><a href="#compete">Standing</a><a href="#tracker">Path Tracker</a><a href="#story">My Story</a><a href="#mentor">Find a mentor</a><a href="#legal">Terms &amp; sources</a><a href="https://colonelofcards.com">Colonel of Cards</a></div>
 </nav>
 <div id="landing">
 
@@ -633,7 +673,7 @@ footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover{color:#C4AB
    <div class="eyebrow">The Butter Bar Compass · a free career-fit assessment</div>
    <h1>Your first MOS is a big call. <span style="color:#C4AB70">Make it an informed one.</span></h1>
    <p class="lead">For Marine officer candidates and lieutenants. In ten minutes, the Butter Bar Compass matches you against all 24 officer career fields and gives you a free report: your five best fits, a realism check on each, and a 30-year career map.</p>
-   <div class="row"><a class="btn" href="#assess">Take the free assessment →</a><a class="btn ghost" href="https://milmentor.com">Talk to a mentor</a></div>
+   <div class="row"><a class="btn" href="#assess">Take the free assessment →</a><a class="btn ghost menteeg" href="#mentor" data-aud="mentee" data-from="hero">Find a mentor</a><a class="btn teal" href="#become-a-mentor" data-aud="mentor" data-from="hero">Become a mentor →</a></div>
    <div class="micro">Free · about 10 minutes · no account · email unlocks your report</div>
    <div class="forrow" aria-label="Who it's for"><span class="fl">Built for</span><span class="pill"><i></i>Pre-OCS</span><span class="pill"><i></i>At OCS</span><span class="pill"><i></i>Commissioned</span><span class="pill on"><i></i>At TBS</span></div>
   </div><div class="visC" id="cmp"><div class="dialw"><svg viewBox="-20 -20 500 500" role="img" aria-label="The Butter Bar Compass. Officer occupational fields sit around the dial like a clock; the needle shows each field's unit symbol and warfighting function.">
@@ -744,6 +784,18 @@ footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover{color:#C4AB
 </section>
 
 <!-- FINAL: TWO CTAS -->
+<!-- MENTOR / MENTEE SPLIT CTA (v3.6) -->
+<section class="band split" id="mentors">
+ <div class="wrap">
+  <div class="kicker">Mentorship · two ways in</div>
+  <h2>Every lieutenant deserves someone senior in their corner.</h2>
+  <div class="aud2">
+   <a class="aud mentee" href="#mentor" data-aud="mentee" data-from="landing_split"><span class="audtag">For candidates &amp; lieutenants</span><b>Find a mentor</b><span class="audp">Bring your Compass hand to an officer who's done the job. Free on MilMentor.</span><span class="audgo">Get matched →</span></a>
+   <a class="aud mentor" href="#become-a-mentor" data-aud="mentor" data-from="landing_split"><span class="audtag">For officers &amp; veterans</span><b>Become a mentor</b><span class="audp">One call can change a first tour. Mentor on MilMentor and share your story.</span><span class="audgo">How to mentor →</span></a>
+  </div>
+ </div>
+</section>
+
 <section class="band final" id="final">
  <div class="wrap">
   <div class="minihand" id="minihand" aria-hidden="true"></div>
@@ -761,8 +813,8 @@ footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover{color:#C4AB
     <div class="dk">Move 2 · one call</div>
     <h3>Get someone senior in your corner</h3>
     <blockquote>"My MOS wasn't in my top ten. My SPC, Captain Cogan, saw the fit before I did. Every lieutenant deserves a Captain Cogan."<cite>Tim Gick, the Colonel of Cards · <a href="#story">read the story</a></cite></blockquote>
-    <a class="btn ghost" href="https://milmentor.com">Find a mentor on MilMentor →</a>
-    <p class="small" style="margin:10px 0 0;color:#b7c2c4">MilMentor is free for the military community.</p>
+    <a class="btn ghost" href="#mentor">Find a mentor →</a>
+    <p class="small" style="margin:10px 0 0;color:#b7c2c4">Mentoring happens on MilMentor, free for the military community.</p>
    </div>
   </div>
  </div>
@@ -968,6 +1020,73 @@ footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover{color:#C4AB
 <div class="sticky" id="sticky"><span>Free Butter Bar Compass · 10 min</span><a class="btn sm" href="#assess">Draw my hand</a></div>
 
 
+<!-- FIND A MENTOR VIEW -->
+<main id="mentorview" hidden>
+ <section class="band navyband">
+  <div class="wrap">
+   <div class="kicker">Mentorship · through MilMentor</div>
+   <h1 style="font-size:clamp(36px,5vw,58px)">Get someone senior <span style="color:#C4AB70">in your corner.</span></h1>
+   <p class="lead" style="max-width:760px">Every lieutenant deserves a Captain Cogan. Draw Your MOS gets you ready; MilMentor is where you meet the mentor. It's free for the military community.</p>
+   <div class="aud2 hero2">
+    <a class="aud mentee" href="https://milmentor.com" data-aud="mentee" data-from="mentor_hero"><span class="audtag">For candidates &amp; lieutenants</span><b>Find a mentor</b><span class="audp">Take the Compass first, then bring your hand.</span><span class="audgo">Find a mentor on MilMentor →</span></a>
+    <a class="aud mentor" href="#mentor" data-scroll="mentorside" data-aud="mentor" data-from="mentor_hero"><span class="audtag">For officers &amp; veterans</span><b>Become a mentor</b><span class="audp">Captains, majors and above: steer the next class.</span><span class="audgo">How to mentor ↓</span></a>
+   </div>
+  </div>
+ </section>
+ <section class="band">
+  <div class="wrap">
+   <div class="kicker">Three moves</div>
+   <h2>Walk in with your hand, not a blank page.</h2>
+   <div class="msteps">
+    <div><div class="an">1</div><h3>Draw your hand</h3><p>Take the Butter Bar Compass. Your report lists your five best-fit fields and the evidence behind them.</p><a href="#assess">Take the Compass →</a></div>
+    <div><div class="an">2</div><h3>Find officers in your top fields</h3><p>On MilMentor, look for one officer in your Ace field and one in your second card. Two views beat one.</p><a href="https://milmentor.com" data-aud="mentee" data-from="mentor_step2">Open MilMentor →</a></div>
+    <div><div class="an">3</div><h3>Send a first message</h3><p>Use the script below. Attach your Compass report and three questions so the call starts where it matters.</p><a href="#mscript">Copy the script ↓</a></div>
+   </div>
+   <div class="grid2" style="margin-top:26px">
+    <div class="panel" id="mscript"><div class="kicker">First message · copy and send on MilMentor</div><p id="mscripttext" class="script"></p><button class="btn" id="mcopy" type="button">Copy message</button><p class="small muted" id="mscriptnote" style="margin:10px 0 0"></p></div>
+    <div class="panel"><div class="kicker">Questions to ask your mentor</div><ol class="qlist">
+     <li>What does a normal week look like for a lieutenant in your field, and what does a bad one look like?</li>
+     <li>How likely is a platoon first, or will I start on staff?</li>
+     <li>What do people get wrong about this field?</li>
+     <li>What's hardest in the school pipeline, and how should I prepare now?</li>
+     <li>What would you do differently if you were back at TBS?</li>
+     <li>Looking at my report, what would set me apart before the board?</li>
+     <li>Who else should I talk to?</li>
+    </ol></div>
+   </div>
+  </div>
+ </section>
+ <section class="band soft">
+  <div class="wrap">
+   <div class="kicker">Before the board</div>
+   <h2>Set yourself apart.</h2>
+   <div class="grid2">
+    <div class="panel"><h3 style="margin-top:0">Habits that move the needle</h3><ul class="plist">
+     <li><b>Do the unrequired thing.</b> Extra help, self-started work and volunteering are what SPCs notice.</li>
+     <li><b>Build relationships with your instructors.</b> Advocates matter at selection time and later.</li>
+     <li><b>Keep maximizing TBS.</b> It's the foundation for every school that follows.</li>
+     <li><b>Ask for opportunities in the fleet.</b> Exercises, missions and platoon billets often go to whoever asks and is ready.</li>
+     <li><b>Do collateral duties well.</b> Good work there gets noticed and copied up the chain.</li>
+    </ul></div>
+    <div class="panel"><h3 style="margin-top:0">The unit white paper <span class="tagx">Optional</span></h3><ol class="plist">
+     <li>Pick about ten units you could realistically join.</li>
+     <li>Research each from open sources only: public news, unit pages, announced exercises.</li>
+     <li>Narrow to your top three.</li>
+     <li>Write a short, IPB-style paper on how you'd support each unit's requirements.</li>
+     <li>Share it with your course's lead instructor.</li>
+    </ol><p class="small muted" style="margin:8px 0 0">Public, open-source material only. The point is the method, not inside information.</p></div>
+   </div>
+  </div>
+ </section>
+ <section class="band mentorband" id="mentorside">
+  <div class="wrap grid2" style="align-items:center">
+   <div><span class="audtag">For officers &amp; veterans</span><h2>Become a mentor.</h2><p>One call can change a lieutenant's first tour. Sign up to mentor on MilMentor, and send us a moment from your career so the next class can read it.</p></div>
+   <div class="row"><a class="btn mbtn" href="https://milmentor.com" data-aud="mentor" data-from="mentor_band">Mentor on MilMentor →</a><a class="btn ghost" href="mailto:info@adigenigroup.com?subject=Sea%20Story" data-aud="mentor" data-from="mentor_story">Share your story</a></div>
+   <p class="small" style="grid-column:1/-1;margin:0;color:#d7e6e6">Prefer email? info@adigenigroup.com</p>
+  </div>
+ </section>
+</main>
+
 <!-- PATHWAY TRACKER VIEW -->
 <main id="trackerview" hidden>
  <section class="band navyband">
@@ -1049,15 +1168,15 @@ footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover{color:#C4AB
  </div></div>
  <div class="fmap"><div class="wrap">
   <nav aria-label="Sitemap: explore"><h4>Explore</h4><ul><li><a href="#assess">Butter Bar Compass</a></li><li><a href="#sample">The report</a></li><li><a href="#explore">Field guide</a></li><li><a href="#deck">The deck</a></li><li><a href="#career">Career map</a></li><li><a href="#tracker">Path tracker</a></li></ul></nav>
-  <nav aria-label="Sitemap: understand"><h4>Understand</h4><ul><li><a href="#ops">Ops terms &amp; graphics</a></li><li><a href="#change">Outlook</a></li><li><a href="#compete">Standing &amp; competitiveness</a></li><li><a href="#story">My story</a></li><li><a href="#how">How it works</a></li><li><a href="https://milmentor.com">Find a mentor</a></li></ul></nav>
+  <nav aria-label="Sitemap: understand"><h4>Understand</h4><ul><li><a href="#ops">Ops terms &amp; graphics</a></li><li><a href="#change">Outlook</a></li><li><a href="#compete">Standing &amp; competitiveness</a></li><li><a href="#story">My story</a></li><li><a href="#how">How it works</a></li><li><a href="#mentor">Find a mentor</a></li></ul></nav>
   <nav aria-label="Sitemap: Colonel of Cards"><h4>Colonel of Cards</h4><ul><li><a href="https://colonelofcards.com">First Hand</a></li><li><a href="https://colonelofcards.com">Drone Deck</a></li><li><a href="https://colonelofcards.com">Commission Series</a></li><li><a href="https://milmentor.com">Find a mentor (MilMentor)</a></li></ul></nav>
   <nav aria-label="Sitemap: legal"><h4>Legal</h4><ul><li><a href="#legal">Terms of use</a></li><li><a href="#legal">Privacy</a></li><li><a href="#legal">Analytics settings</a></li><li><a href="#legal">Disclaimers</a></li><li><a href="#legal">Sources</a></li></ul></nav>
  </div></div>
- <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v3.7 · 1 Dec 2026</span></div></div>
+ <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v3.8 · 1 Dec 2026</span></div></div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 <form name="compass-report" data-netlify="true" netlify-honeypot="bot-field" hidden>
- <input name="bot-field"><input name="first-name"><input name="email" type="email"><input name="stage"><input name="standing"><input name="contract"><input name="hand"><input name="consent"><input name="marketing"><input name="verified">
+ <input name="bot-field"><input name="first-name"><input name="email" type="email"><input name="stage"><input name="standing"><input name="contract"><input name="hand"><input name="consent"><input name="marketing"><input name="verified"><input name="src">
 </form>
 
 <script>
@@ -1087,7 +1206,7 @@ const M=[
 {c:'1302',t:'Combat Engineer',f:'G',per:'The Builder-Breacher',p:[80,55,65,75,80,70,40,55],s:'M',o:'S',on:'Bridging companies were cut in 2020. Expeditionary basing, obstacles and counter-mobility for island and littoral fights keep engineers in demand.',sch:'Combat Engineer Officer Course, Camp Lejeune (about 112 training days)',first:'Engineer platoon commander in a combat engineer, support or wing support unit.',thr:'Thrives: problem-solvers who like building and breaking things in the field.',str:'Struggles: people who want pure maneuver, or pure desk work.',path:['Engineer platoon; demolition, breaching, construction','Company command, engineer staff, instructor B-billet','Engineer battalion staff, facilities, expeditionary basing planner','Engineer battalion command, installations leadership']},
 {c:'1803',t:'Assault Amphibian',f:'G',per:'The Shore Connector',p:[80,45,70,75,80,75,35,30],s:'L',o:'T',on:'The field is moving from the old amphibious vehicle to the amphibious combat vehicle. It’s small and specialized, and it’s closely tied to the service’s ship-to-shore identity.',sch:'Assault Amphibian Officer Course, Camp Pendleton (about 77 training days)',first:'Amphibious vehicle platoon commander attached to infantry.',thr:'Thrives: officers who like vehicles, water, crews and maintenance discipline.',str:'Struggles: people who dislike heavy maintenance cycles or want variety of unit types.',path:['Vehicle platoon; JTAC possible','Company command, B-billet, instructor','Battalion staff, mechanized and amphibious planner','Battalion command, amphibious operations leadership']},
 {c:'7204',t:'Low Altitude Air Defense',f:'A',per:'The Sky Shield',p:[75,60,75,70,65,75,30,40],s:'M',o:'G',on:'Counter-drone is now a top priority. LAAD fields MADIS and counter-sUAS systems, and the 2026 plan adds air-defense and installation counter-drone capacity.',sch:'LAAD Officer Course, Twentynine Palms (about 40 + 24 common days)',first:'Section leader or platoon commander in a LAAD battalion.',thr:'Thrives: people who want field leadership plus high-tech systems and fast engagements.',str:'Struggles: people who want large maneuver formations.',path:['LAAD section or platoon; counter-sUAS employment','Battery command, air-defense planner, WTI','Air-defense and C2 planner; command and control officer (7202)','Battalion command, integrated air and missile defense leadership']},
-{c:'0203',t:'Intelligence · Ground track',f:'I',per:'The Tactical Hunter',p:[85,40,80,90,60,70,55,35],s:'M',o:'G',on:'Intelligence officers enter as 0202 with a track. Ground intel goes through the Infantry Officer Course and supports maneuver up close. Sensing and ISR are growing across the force.',sch:'Infantry Officer Course + Tactical Intelligence Officer Course + Ground Intelligence Officer Course',first:'Battalion S-2, reconnaissance or sensor platoon.',thr:'Thrives: physically strong analysts who want to be near the fight and think like the enemy.',str:'Struggles: people who dread the infantry pipeline or want a pure desk analyst role.',path:['Battalion intelligence; recon or sensor platoon','Regimental intel, company leadership, ITI or WTI','MEU or division intelligence; MAGTF intelligence planner (0209)','Senior G-2, intelligence battalion command']},
+{c:'0203',t:'Intelligence · Ground track',f:'I',per:'The Tactical Hunter',p:[85,40,80,90,60,70,55,35],s:'M',o:'G',on:'Intelligence officers enter as 0202 with a track. Ground intel goes through the Infantry Officer Course and supports maneuver up close. Sensing and ISR are growing across the force.',sch:'Infantry Officer Course + Tactical Intelligence Officer Course + Ground Intelligence Officer Course',first:'Battalion S-2, reconnaissance or sensor platoon.',ff:{first:'Many new ground intel officers start on battalion staff as the assistant intel officer (the 2A) before any platoon. Some go to a scout sniper, recon or sensor platoon; it depends on the unit and timing.',day:['A battalion S-2 shop is small: about 3 to 8 Marines.','Workups toward a deployment or MEU, with daily and weekly intel briefs to the battalion commander alongside the S-3 and S-4.','Platoon time means ranges, and a lot of the job is scheduling, ammunition and resources.'],myth:['It isn\'t as glamorous as it sounds: expect staff and analyst work early.','You get assigned, but initiative shapes the tour: exercises and missions go to whoever asks.','It goes fast: lieutenant and captain are your field years.'],who:'One officer\'s experience: LtCol Tim Gick, ground intel. Your unit may differ.'},thr:'Thrives: physically strong analysts who want to be near the fight and think like the enemy.',str:'Struggles: people who dread the infantry pipeline or want a pure desk analyst role.',path:['Battalion intelligence; recon or sensor platoon','Regimental intel, company leadership, ITI or WTI','MEU or division intelligence; MAGTF intelligence planner (0209)','Senior G-2, intelligence battalion command']},
 {c:'0204',t:'Intelligence · CI/HUMINT',f:'I',per:'The Human-Domain Specialist',p:[60,30,65,55,35,55,95,50],s:'V',o:'S',on:'Very few seats, with extra screening and suitability requirements. Pairs well with languages, foreign area and interagency work.',sch:'Tactical Intelligence Officer Course + CI/HUMINT officer course (about 139 days)',first:'Platoon or team leadership in an intelligence battalion CI/HUMINT company.',thr:'Thrives: discreet, mature, culturally fluent people who read others well.',str:'Struggles: people who want large-unit command or bristle at tight oversight rules.',path:['CI/HUMINT team or platoon','CI/HUMINT company leadership, interagency tour','CI/HUMINT planning, foreign area or regional affairs','Senior CI/HUMINT and intelligence leadership']},
 {c:'0206',t:'Intelligence · SIGINT / EW',f:'I',per:'The Signal Hunter',p:[55,85,60,45,55,45,35,75],s:'L',o:'G',on:'Electromagnetic warfare and spectrum sensing matter more every year as drones and networks multiply. This track leads cryptologic specialists. It isn’t cyber.',sch:'Tactical Intelligence Officer Course + Signals Intelligence Officer Course (about 133 days)',first:'Platoon commander in a radio battalion.',thr:'Thrives: systems thinkers with technical curiosity who still want to lead.',str:'Struggles: people expecting to code all day, or who want heavy field maneuver.',path:['Radio battalion platoon','Cryptologic or EW leadership; JOCCP possible','Joint technical intelligence planning, national agency tours','Radio battalion command, enterprise intelligence leadership']},
 {c:'0207',t:'Intelligence · Air track',f:'I',per:'The Air Mission Analyst',p:[35,60,55,35,30,40,45,60],s:'L',o:'S',on:'Supports aviation planning and targeting. The early billets are staff-heavy, and WTI is the big competitive qualifier.',sch:'Tactical Intelligence Officer Course + Air Intelligence Officer Course (about 74 days)',first:'Squadron S-2 or aircraft group intelligence.',thr:'Thrives: precise briefers who love aviation and targeting puzzles.',str:'Struggles: people who want to lead a large platoon right away.',path:['Squadron intelligence','Aircraft group intelligence; WTI','Wing or joint air operations intelligence','Senior aviation intelligence leadership']},
@@ -1283,7 +1402,7 @@ function renderGate(){
   <button class="btn ghost" type="button" id="gback">Back to my answers</button>
  </form></div>`;
  $('#gback').onclick=()=>{S.gate=false;save();renderTool()};
- const lead=(em,verified)=>{const hand=score(profile()).slice(0,5).map(r=>r.m.c+' '+r.m.t).join(' | ');return{'first-name':$('#gname')?.value.trim()||S.name||'',email:em,stage:S.stage,standing:S.third,contract:S.con,hand,consent:'yes',marketing:S.mkt?'yes':'no',verified}};
+ const lead=(em,verified)=>{const hand=score(profile()).slice(0,5).map(r=>r.m.c+' '+r.m.t).join(' | ');return{'first-name':$('#gname')?.value.trim()||S.name||'',email:em,stage:S.stage,standing:S.third,contract:S.con,hand,consent:'yes',marketing:S.mkt?'yes':'no',verified,src:SRC}};
  const unlock=async(em,verified)=>{const body=new URLSearchParams({'form-name':'compass-report',...lead(em,verified)});
   try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()})}catch(x){console.log('[compass] form submit failed',x)}
   trk('generate_lead',{verified:verified,lead_source:'compass_report',marketing_opt_in:S.mkt?'yes':'no'});S.unlocked=true;S.email=em;save();deal();renderTool()};
@@ -1362,7 +1481,7 @@ function buildReport(mode){
  const who=S.name?esc(S.name)+'’s':'Your';
  const con=S.con==='air'?'Air contract':S.con==='law'?'Law contract':'Ground MOS candidate';
  // worksheet evidence from screen inputs if edited
- const foot=n=>`<div class="foot"><span>Butter Bar Compass · Career Pathway Report · drawyourmos.com</span><span>Independent and unofficial · a self-reflection aid, not an assignment prediction</span><span>${n} / 5</span></div>`;
+ const foot=n=>`<div class="foot"><span>Butter Bar Compass · Career Pathway Report · drawyourmos.com</span><span>Independent and unofficial · a self-reflection aid, not an assignment prediction</span><span>${n} / 6</span></div>`;
  const hdr=`<div class="hdr"><div class="bbcw"><svg class="bbc" viewBox="0 0 160 160" role="img" aria-label="Butter bar compass"><defs><linearGradient id="bbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1E2B8"/><stop offset=".45" stop-color="#D4BC80"/><stop offset="1" stop-color="#8F7A45"/></linearGradient></defs><circle cx="80" cy="80" r="70" fill="none" stroke="#C4AB70" stroke-opacity=".55" stroke-width="1.5"/><circle cx="80" cy="80" r="58" fill="none" stroke="#C4AB70" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 5"/><g stroke="#EDF0E9" stroke-width="2.2" stroke-linecap="round"><line x1="80" y1="4" x2="80" y2="18"/><line x1="80" y1="142" x2="80" y2="156"/><line x1="4" y1="80" x2="18" y2="80"/><line x1="142" y1="80" x2="156" y2="80"/></g><text x="80" y="32" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="600" fill="#C4AB70">N</text><g transform="rotate(-18 80 80)"><polygon points="80,26 88,62 72,62" fill="#C4AB70"/><polygon points="80,134 88,98 72,98" fill="#477C80"/><rect x="38" y="64" width="84" height="32" rx="4" fill="url(#bbg)" stroke="#F6EBCB" stroke-width="1.5"/><rect x="43" y="68" width="74" height="5" rx="2" fill="#FBF3DC" fill-opacity=".85"/><rect x="43" y="88" width="74" height="4" rx="2" fill="#7A6638" fill-opacity=".6"/></g></svg></div><div><div class="k" style="font-family:'IBM Plex Mono',monospace;letter-spacing:.08em">CAREER PATHWAY REPORT · ${who.toUpperCase()} HAND</div><h1>Butter Bar Compass</h1><div class="chips"><span class="hchip">${esc(S.stage||'')}</span><span class="hchip">${tl}</span><span class="hchip">${con}</span><span class="hchip">${date}</span></div></div><div class="brand">DrawYour<span style="color:#EDF0E9">MOS</span><small>drawyourmos.com<br>a Colonel of Cards initiative</small></div></div>`;
  const tag=m=>{const r=realism(m);return `<span class="tg ${r[1]}">${esc(r[0].split(':')[0])}</span>`};
  const p1=`<section class="pg">${hdr}
@@ -1440,7 +1559,24 @@ function buildReport(mode){
  </div>
  <p class="note" style="margin-top:12px">Draw Your MOS and the Butter Bar Compass are independent and unofficial. They are not affiliated with, endorsed by, or sponsored by the Department of War or any military service. Field profiles are an expert draft being calibrated with officers from each field. Seat levels are qualitative estimates, not quotas. The needs of the service decide assignments.</p>
  ${foot(5)}</section>`;
- return p1+p2+p3+p4+p5;
+ // page 6
+ const ffc=hand.map(r=>r.m).find(m=>m.ff);
+ const msg=`Hi [name], I'm a lieutenant at TBS. My Butter Bar Compass report put ${ace.m.c} ${ace.m.t} and ${hand[1].m.c} ${hand[1].m.t} at the top, and I'm trying to understand what a first tour in ${ace.m.c} really looks like. Would you have 30 minutes for a call in the next two weeks? I've attached my report and three questions. Thank you.`;
+ const p6=`<section class="pg"><div class="sec" style="margin-top:4px"><h2>Before the board</h2><span>GET A MENTOR · SET YOURSELF APART</span></div>
+ <div class="two" style="grid-template-columns:1.1fr 1fr">
+ <div><h3>Get a mentor through MilMentor</h3>${['Find one officer in '+ace.m.c+' and one in '+hand[1].m.c+' on MilMentor (free for the military community).','Send the first message below. Attach this report and three questions.','After the call, update your worksheet on page 5 with what you learned.'].map((t,k)=>`<div class="chk" style="grid-template-columns:18px 1fr"><b style="color:#C4AB70">${k+1}</b><span>${esc(t)}</span></div>`).join('')}
+ <div class="box" style="margin-top:8px"><div class="note" style="margin:0 0 4px;letter-spacing:.06em">FIRST MESSAGE</div><p style="margin:0;font-size:11px">${esc(msg)}</p></div>
+ <h3 style="margin-top:12px">Questions to ask your mentor</h3>${['What does a normal week look like for a lieutenant in your field, and a bad one?','How likely is a platoon first, or will I start on staff?','What do people get wrong about this field?','What would you do differently if you were back at TBS?','Looking at my report, what would set me apart before the board?'].map((q,k)=>`<div class="chk" style="grid-template-columns:18px 1fr"><b style="color:#C4AB70">${k+1}</b><span>${esc(q)}</span></div>`).join('')}</div>
+ <div><h3>Set yourself apart</h3>${['Do the unrequired thing: extra help and self-started work are what SPCs notice','Build relationships with your instructors','Keep maximizing TBS: it is the foundation for every school after','Optional: write an open-source unit white paper on your top three units','In the fleet, ask for the exercises, missions and platoon billets'].map(t=>`<div class="chk"><i></i><span>${esc(t)}</span></div>`).join('')}
+ ${ffc?`<div class="box" style="margin-top:10px;border-left:3px solid #477C80"><b>From the field · ${ffc.c}</b><p class="note" style="margin:4px 0">${esc(ffc.ff.first)}</p><p class="note" style="margin:0">${esc(ffc.ff.myth[0])} ${esc(ffc.ff.myth[1])}</p></div>`:''}
+ </div></div></div>
+ <div class="ctas">
+  <a class="cta3" href="https://milmentor.com" style="background:#C4AB70;color:#151D21"><b style="color:#151D21">Find a mentor</b>One officer in ${ace.m.c}, one in ${hand[1].m.c}. Free on MilMentor.<div class="u" style="color:#151D21">milmentor.com</div></a>
+  <a class="cta3" href="https://colonelofcards.com"><b>Practice the decisions</b>First Hand and the Drone Deck: tactical decision games.<div class="u">colonelofcards.com</div></a>
+  <a class="cta3" href="#tracker" data-trk="${ace.m.c}" style="background:#C4AB70;color:#151D21"><b style="color:#151D21">Track your path</b>Company grade to field grade, milestone by milestone.<div class="u" style="color:#151D21">drawyourmos.com/#tracker</div></a>
+ </div>
+ ${foot(6)}</section>`;
+ return p1+p2+p3+p4+p5+p6;
 }
 window.addEventListener('beforeprint',buildPrint);
 window.DYM={setLast:(o)=>{LAST=o;buildPrint()},M,score,why,realism,S:()=>S};
@@ -1474,7 +1610,7 @@ function openMOS(m){
  trk('mos_view',{mos_code:m.c,mos_title:m.t});const d=$('#dlg');
  const y=symOf(m.c);$('#dlgc').innerHTML=`<div class="mhead">${y?`<div class="symlg">${y.svg}</div>`:''}<div class="bigcode">${m.c}</div><div><div style="color:var(--gold);font-size:14px">${SUIT[m.f]} ${FAM[m.f]}</div><h3 id="dlgt" style="color:#fff;margin:0">${esc(m.t)}</h3><div>${esc(m.per)}</div></div><button class="close" aria-label="Close">×</button></div>
  <div class="mbody">${y?`<p style="display:flex;gap:8px;flex-wrap:wrap"><span class="wfchip">OccFld ${y.of} · ${esc(y.ofn)}</span><span class="wfchip">WF · ${esc(y.wf)}</span></p><p class="note">Representative symbol: ${esc(y.ent)} · 2525 code ${y.sidc} (friendly land unit, no echelon). Pending formal symbology review.</p>`:''}${m.p?`<p><span class="tag ${OUT[m.o][1]}">${OUT[m.o][0]}</span> <span class="tag">${SEATS[m.s]}</span></p><p>${esc(m.on)}</p>
- <div class="two"><div><h4>First two years</h4><p class="small">${esc(m.first)}</p><p class="small"><b>School:</b> ${esc(m.sch)}</p></div><div><h4>Who it fits</h4><p class="small">${esc(m.thr)}</p><p class="small">${esc(m.str)}</p></div></div>
+ <div class="two"><div><h4>First two years</h4><p class="small">${esc(m.first)}</p><p class="small"><b>School:</b> ${esc(m.sch)}</p></div><div><h4>Who it fits</h4><p class="small">${esc(m.thr)}</p><p class="small">${esc(m.str)}</p></div></div>${m.ff?`<div class="ffbox"><div class="ffk">From the field</div><p class="small"><b>First-tour reality:</b> ${esc(m.ff.first)}</p><div class="two"><div><h4>A day looks like</h4><ul class="small">${m.ff.day.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>What people get wrong</h4><ul class="small">${m.ff.myth.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><p class="note" style="margin:6px 0 0">${esc(m.ff.who)} <a href="#mentor">Talk to an officer in this field →</a></p></div>`:''}
  <h4>Career path</h4><div class="path">${m.path.map((p,k)=>`<div><b>${['Lieutenant','Captain','Major','Lt Col +'][k]}</b>${esc(p)}</div>`).join('')}</div>
  <h4>Field profile</h4><div class="bars">${m.p.map((v,i)=>`<div class="bar"><span>${DIMS[i].n}</span><div class="tr"><i style="width:${v}%"></i>${S.done?`<em style="left:calc(${profile()[i]}% - 2px)"></em>`:''}</div></div>`).join('')}</div>
  <p class="note" style="margin-top:8px">${S.done?'The gold tick shows your score on each dimension. ':''}Profiles are an expert draft, being calibrated with officers from each field. Seat levels are qualitative estimates, not quotas.</p>`:`<p>${esc(m.n)}</p>`}</div>`;
@@ -1589,10 +1725,19 @@ function renderTracker(){
  $('#gloss').innerHTML=G.map(g=>`<div><i>${esc(g[1])}</i><b>${esc(g[0])}</b><span class="small">${esc(g[2])}</span></div>`).join('');}
 /* mobile menu */
 {const b=$('#menubtn'),mm=$('#mmenu');b.onclick=()=>{const o=mm.classList.toggle('open');b.setAttribute('aria-expanded',o)};mm.addEventListener('click',e=>{if(e.target.closest('a')){mm.classList.remove('open');b.setAttribute('aria-expanded','false')}})}
+/* ---------- SOURCE + EVENTS (v3.6) ---------- */
+const SRC=(()=>{let v='';try{v=new URLSearchParams(location.search).get('src')||'';if(v){v=v.replace(/[^a-z0-9_-]/gi,'').slice(0,40);localStorage.setItem('dym-src',v)}else{v=localStorage.getItem('dym-src')||''}}catch(e){}return v})();
+const track=(name,p={})=>{try{const q=Object.assign({src:SRC||'direct'},p);if(typeof window.trk==='function')window.trk(name,q);else if(window.__gaOn&&typeof window.gtag==='function')window.gtag('event',name,q)}catch(e){}};
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-aud],a[href*="milmentor.com"]');if(!a)return;const aud=a.dataset.aud||'unknown';track(aud==='mentor'?'mentor_cta_click':'mentee_cta_click',{from:a.dataset.from||'site',audience:aud,milmentor:/milmentor\.com/.test(a.href)})});
+function fillMentor(){const t=$('#mscripttext');if(!t)return;let a='[your Ace field]',b='[your second card]',note='Take the Compass first and this message fills in with your top two fields.';
+ try{if(S.done){const h=score(profile()).slice(0,2);a=h[0].m.c+' '+h[0].m.t;b=h[1].m.c+' '+h[1].m.t;note='Filled in from your Compass hand. Edit before you send.'}}catch(e){}
+ t.textContent=`Hi [name], I'm a lieutenant at TBS. My Butter Bar Compass report put ${a} and ${b} at the top, and I'm trying to understand what a first tour in ${S.done?a.split(' ')[0]:'that field'} really looks like. Would you have 30 minutes for a call in the next two weeks? I've attached my report and three questions. Thank you.`;$('#mscriptnote').textContent=note}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-scroll]');if(!a)return;const t=document.getElementById(a.dataset.scroll);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}});
+$('#mcopy')?.addEventListener('click',()=>{const t=$('#mscripttext').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Message copied'),()=>toast('Select the text to copy'));track('mentor_script_copy')});
 /* ---------- VIEW ROUTING ---------- */
 const XV=['explore','deck','career','ops','change','compete','story','train'];
-function route(){const h=location.hash.slice(1),t=h==='tracker',lg=h==='legal',x=XV.includes(h);dymView(t||lg||x?h:'home');$('#landing').hidden=t||lg||x;$('#trackerview').hidden=!t;$('#legalview').hidden=!lg;$('#explore').hidden=!x;
- if(lg||h==='explore'){window.scrollTo(0,0)}else if(t){renderTracker();window.scrollTo(0,0)}else if(h){const el=document.getElementById(h);if(el)setTimeout(()=>el.scrollIntoView(),0)}}
+function route(){const h=location.hash.slice(1),t=h==='tracker',lg=h==='legal',bm=h==='become-a-mentor',mn=h==='mentor'||bm,x=XV.includes(h);dymView(mn?'mentor':(t||lg||x?h:'home'));$('#landing').hidden=t||lg||x||mn;$('#trackerview').hidden=!t;$('#legalview').hidden=!lg;$('#mentorview').hidden=!mn;$('#explore').hidden=!x;
+ document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(mn){fillMentor();track(bm?'become_mentor_view':'mentor_view');if(bm){setTimeout(()=>$('#mentorside')?.scrollIntoView(),0)}else{window.scrollTo(0,0)}}else if(lg||h==='explore'){window.scrollTo(0,0)}else if(t){renderTracker();window.scrollTo(0,0)}else if(h){const el=document.getElementById(h);if(el)setTimeout(()=>el.scrollIntoView(),0)}}
 window.addEventListener('hashchange',route);
 /* sample report */
 {const pick=[['0402',91,'Strong draw','g'],['0302',88,'Strong draw','g'],['0602',85,'In play','t'],['0203',83,'In play','t'],['7204',81,'In play','t']];const RK=['A','K','Q','J','10'];
