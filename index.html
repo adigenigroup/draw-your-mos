@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="4.0">
+<meta name="version" content="4.1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Draw Your MOS</title>
 <meta name="description" content="Draw your MOS. Don't leave it to chance. Take the free Butter Bar Compass and get your hand: five best-fit officer career fields, a realism read on each, and a 30-year career map.">
@@ -628,6 +628,51 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
 @media(max-width:640px){.rsumhand{grid-template-columns:repeat(3,minmax(0,1fr))}.rsumact .btn{width:100%;justify-content:center}}
 .mentorstrip{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding:14px 18px;border-radius:12px;background:#477C80;color:#fff!important;text-decoration:none}
 .mentorstrip .audtag{background:#fff;color:#2f5a5d}.mentorstrip .go{margin-left:auto;font-weight:700}.mentorstrip:hover{background:#3c6265}
+
+/* ---------- v4.1 MOBILE: tighter phone layout; desktop unchanged ---------- */
+.dialw{touch-action:none;-webkit-user-select:none;user-select:none}
+.mhide{display:inline}
+@media(max-width:600px){
+ .band{padding-top:36px;padding-bottom:36px}
+ .mhide{display:none}
+ h2{font-size:clamp(26px,7.4vw,32px)}
+ .hero-band{padding-top:24px}
+ .hero h1{font-size:clamp(32px,9.4vw,40px)}
+ .hero .lead{font-size:16.5px;margin-bottom:16px}
+ .hero .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .hero .row .btn:first-child{grid-column:1/-1}
+ .hero .row .btn:not(:first-child){font-size:14.5px;padding:8px 10px;min-height:42px}
+ .forrow{display:none}
+ .micro{font-size:12.5px}
+ .dialw{max-width:340px}
+ .ofn{width:15%;font-size:14px}
+ .nums{padding:12px 16px}
+ .steps{margin-top:18px;gap:14px}
+ .steps .node{width:40px;height:40px;margin-bottom:6px}
+ .steps p{margin:4px 0 0;font-size:15px}
+ #sample .sgrid{display:none}
+ #sample .rpv{padding:16px}
+ .incg{grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 18px}
+ .incg div{display:block;padding:10px 12px}
+ .incg .n{display:none}
+ .incg b{display:block;font-size:15.5px}
+ .incg small{font-size:12.5px;line-height:1.35;display:block}
+ #assess .note{font-size:11.5px}
+ .gtop .btn{width:100%}
+ .gtiles{gap:8px}
+ .gt{padding:12px 12px 12px}
+ .gt svg{display:none}
+ .gt b{font-size:19px;padding-right:18px}
+ .gt:last-child{grid-column:1/-1}
+ .minihand{height:84px;margin:0 0 14px}
+ .minihand .pc{width:58px;margin:0 -10px}
+ .final h2{font-size:clamp(28px,8vw,34px)}
+ .dcard{padding:16px;gap:8px}
+ .dcard>svg{display:none}
+ .dcard blockquote{font-size:15.5px;margin:10px 0 14px}
+ .dcard .small{display:none}
+ .mentorstrip{padding:12px 14px;gap:8px}
+}
 </style>
 <!-- Google Analytics 4 · property "Draw Your MOS" · stream drawyourmos.com
      Loads only on drawyourmos.com (or any host with ?ga_debug=1, which also turns on DebugView).
@@ -682,7 +727,7 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
 <header id="top" class="band navyband hero-band"><div class="wrap hero"><div>
    <div class="eyebrow">The Butter Bar Compass · a free career-fit assessment</div>
    <h1>Your first MOS is a big call. <span style="color:#C4AB70">Make it an informed one.</span></h1>
-   <p class="lead">For Marine officer candidates and lieutenants. In ten minutes, the Butter Bar Compass matches you against all 24 officer career fields and gives you a free report: your five best fits, a realism check on each, and a 30-year career map.</p>
+   <p class="lead">For Marine officer candidates and lieutenants. In ten minutes, the Butter Bar Compass matches you against all 24 officer career fields and gives you a free report<span class="mhide">: your five best fits, a realism check on each, and a 30-year career map</span>.</p>
    <div class="row"><a class="btn" href="#assess">Take the free assessment →</a><a class="btn ghost menteeg" href="#mentor" data-aud="mentee" data-from="hero">Find a mentor</a><a class="btn teal" href="#become-a-mentor" data-aud="mentor" data-from="hero">Become a mentor →</a></div>
    <div class="micro">Free · about 10 minutes · no account · email unlocks your report</div>
    <div class="forrow" aria-label="Who it's for"><span class="fl">Built for</span><span class="pill"><i></i>Pre-OCS</span><span class="pill"><i></i>At OCS</span><span class="pill"><i></i>Commissioned</span><span class="pill on"><i></i>At TBS</span></div>
@@ -1171,7 +1216,7 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
   <nav aria-label="Sitemap: Colonel of Cards"><h4>Colonel of Cards</h4><ul><li><a href="https://colonelofcards.com">First Hand</a></li><li><a href="https://colonelofcards.com">Drone Deck</a></li><li><a href="https://colonelofcards.com">Commission Series</a></li><li><a href="https://milmentor.com">Find a mentor (MilMentor)</a></li></ul></nav>
   <nav aria-label="Sitemap: legal"><h4>Legal</h4><ul><li><a href="#legal">Terms of use</a></li><li><a href="#legal">Privacy</a></li><li><a href="#legal">Analytics settings</a></li><li><a href="#legal">Disclaimers</a></li><li><a href="#legal">Sources</a></li></ul></nav>
  </div></div>
- <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.0 · 2 Dec 2026</span></div></div>
+ <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.1 · 2 Dec 2026</span></div></div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 <form name="compass-report" data-netlify="true" netlify-honeypot="bot-field" hidden>
@@ -1808,10 +1853,17 @@ if(S.unlocked&&S.done&&S.pri.length===3)deal(true);
  function to(i){idx=i;go(cur+norm(i*step-cur))}
  show(0);lock();let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(lock,150)});if(document.fonts)document.fonts.ready.then(lock);
  const hero=document.getElementById('top');
- hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;hover=true;const r=svg.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;const a=Math.atan2(e.clientX-cx,cy-e.clientY)*180/Math.PI;go(cur+norm(a-cur));idx=hit(a)});
+ const aim=e=>{const r=svg.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;const a=Math.atan2(e.clientX-cx,cy-e.clientY)*180/Math.PI;go(cur+norm(a-cur));idx=hit(a)};
+ hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;hover=true;aim(e)});
+ /* touch and pen: drag anywhere on the dial to swing the needle (v4.1) */
+ const dial=box.querySelector('.dialw');let drag=null,moved=false,dragged=false;
+ dial.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;drag=e.pointerId;moved=false;dragged=false;pause=Date.now()+9000});
+ dial.addEventListener('pointermove',e=>{if(e.pointerId!==drag)return;if(!moved){moved=true;try{dial.setPointerCapture(e.pointerId)}catch(_){}}dragged=true;aim(e);pause=Date.now()+9000});
+ const end=e=>{if(e.pointerId!==drag)return;drag=null;if(dragged){trk('compass_drag',{occfld:F[idx].of});setTimeout(()=>{dragged=false},0)}};
+ dial.addEventListener('pointerup',end);dial.addEventListener('pointercancel',end);
  hero.addEventListener('pointerleave',()=>{hover=false});
- ring.addEventListener('click',e=>{const b=e.target.closest('.ofn');if(b){to(+b.dataset.i);pause=Date.now()+9000;trk('compass_field_click',{occfld:F[+b.dataset.i].of})}});
-  if(!matchMedia('(hover:hover)').matches)document.getElementById('cnote').textContent='Tap a field on the compass to see its unit symbol and warfighting function.';
+ ring.addEventListener('click',e=>{if(dragged)return;const b=e.target.closest('.ofn');if(b){to(+b.dataset.i);pause=Date.now()+9000;trk('compass_field_click',{occfld:F[+b.dataset.i].of})}});
+  if(!matchMedia('(hover:hover)').matches)document.getElementById('cnote').textContent='Drag the needle around the compass, or tap a field.';
 })();
 }
 
