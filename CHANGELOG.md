@@ -1,5 +1,16 @@
 # Changelog
 
+## v4.5 · 2 Dec 2026 (mentor email confirmation)
+
+- **Mentor cards now confirm the email, same as the Compass report.** "Send my mentor card" emails a 6-digit code (`/api/send-code` with `purpose: 'mentor'`, so the email says "mentor card"). The mentor types the code on the page; a 6th digit submits automatically. "Send a new code" and "Change my email" links.
+- **New function `/api/mentor-submit`:** checks the code, then sends two emails through Resend:
+  - **To the mentor:** "Your 0302 mentor card is in. Thank you." What happens next (review, introductions per their choice, MilMentor sign-up if they aren't on it yet, change or remove any time) and a full copy of their answers. Reply goes to info@adigenigroup.com.
+  - **To NOTIFY_EMAIL (info@adigenigroup.com):** "New verified mentor card: LtCol, 0302 Infantry (open to intros)", every answer grouped by section, and two attachments for building the published cards: `MOS-lastname-date.json` and `MOS-lastname-date.csv` (same columns every time, so they stack into one sheet). Reply goes straight to the mentor.
+- Netlify form `sea-story` now also records `verified` (yes/no) and `persona`.
+- If the functions aren't available, the form falls back to a plain Netlify form submission marked `verified = no`, like the Compass.
+- Thank-you page mentions the emailed copy only after a verified submission (`?v=1`).
+- GA4: `mentor_code_sent`; `mentor_card_submit` now carries `verified`.
+
 ## v4.4 · 2 Dec 2026 (mentor CTAs)
 
 - **New home-page band "Be someone's Captain Cogan."** (`#mentor-cta`, above the final CTAs): three proof points (10 minutes, persona not name, MilMentor introduction), a big "Build my mentor card →" button, an example 0302 mentor card that links to the four examples, and "Send to an officer you know" (native share, or copies the link; `?src=officer_share`).

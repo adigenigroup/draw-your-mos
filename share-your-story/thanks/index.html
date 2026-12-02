@@ -20,7 +20,7 @@ p{color:#c9d1d3;margin:16px 0 0}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 a.btn{display:inline-block;background:#C4AB70;color:#151D21;font-weight:700;text-decoration:none;border-radius:10px;padding:14px 24px}
 a.btn.ghost{background:transparent;color:#EDF0E9;border:1.5px solid #C4AB7088}
-/* site footer: same as drawyourmos.com (v4.3) */
+/* site footer: same as drawyourmos.com (v4.5) */
 footer.site{background:#0f1518;color:#b7c2c4;font-size:14px;padding:0;border:0}
 footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover,footer.site a[aria-current]{color:#C4AB70}
 .fcta{background:#151D21;border-bottom:1px solid #C4AB7044;padding:clamp(28px,5vw,56px) max(5vw,16px)}
@@ -43,7 +43,7 @@ footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover,footer.site
 <body><div class="box">
  <svg width="64" height="64" viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="3" width="24" height="34" rx="4" fill="none" stroke="#C4AB70" stroke-width="2.2"/><rect x="13.5" y="16.5" width="13" height="7" rx="1.2" fill="#C4AB70"/></svg>
  <h1>Story received. <em>Thank you for the azimuth.</em></h1>
- <p>We read every story before it goes up, and we'll email you if we have a question. Know another officer whose story a lieutenant needs to hear? Send them this page.</p>
+ <p><span id="vcopy" hidden>We sent a copy of your card to your inbox. </span>We read every card before it goes up, and we'll email you if we have a question. Know another officer whose story a lieutenant needs to hear? Send them this page.</p>
  <div class="row"><a class="btn" href="https://milmentor.com">Mentor on MilMentor</a><a class="btn ghost" href="/share-your-story/">Share another story</a><a class="btn ghost" href="/">Back to Draw Your MOS</a></div>
 </div><footer class="site" id="sitefoot">
  <div class="fcta"><div class="wrap">
@@ -56,7 +56,8 @@ footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover,footer.site
   <nav aria-label="Sitemap: Colonel of Cards"><h4>Colonel of Cards</h4><ul><li><a href="https://colonelofcards.com">First Hand</a></li><li><a href="https://colonelofcards.com">Drone Deck</a></li><li><a href="https://colonelofcards.com">Commission Series</a></li><li><a href="https://milmentor.com">Find a mentor (MilMentor)</a></li></ul></nav>
   <nav aria-label="Sitemap: legal"><h4>Legal</h4><ul><li><a href="/#legal">Terms of use</a></li><li><a href="/#legal">Privacy</a></li><li><a href="/#legal">Analytics settings</a></li><li><a href="/#legal">Disclaimers</a></li><li><a href="/#legal">Sources</a></li></ul></nav>
  </div></div>
- <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.3 · 2 Dec 2026</span></div></div>
+ <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.5 · 2 Dec 2026</span></div></div>
 </footer>
+<script>try{if(/[?&]v=1/.test(location.search))document.getElementById('vcopy').hidden=false}catch(e){}</script>
 </body>
 </html>
