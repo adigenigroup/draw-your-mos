@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="3.8">
+<meta name="version" content="3.9">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Draw Your MOS</title>
 <meta name="description" content="Draw your MOS. Don't leave it to chance. Take the free Butter Bar Compass and get your hand: five best-fit officer career fields, a realism read on each, and a 30-year career map.">
@@ -511,15 +511,15 @@ footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover{color:#C4AB
 .num b{font:700 30px/1 "Barlow Condensed",Inter,sans-serif}
 .num span{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.05em}
 @media(min-width:861px){.num+.num::before{content:"";position:absolute;left:-5px;top:12%;bottom:12%;border-left:2px dotted #151D2155}}
-.steps{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);position:relative}
-.steps::before{content:"";position:absolute;top:26px;left:8%;right:8%;border-top:2.5px dashed #8FC3C6;z-index:0}
+.steps{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));--g:clamp(16px,3vw,40px);gap:var(--g);position:relative}
+.steps li:not(:last-child)::before{content:"";position:absolute;top:26px;left:62px;right:calc(10px - var(--g));border-top:2.5px dashed #8FC3C6;z-index:0}
 .steps li{position:relative;z-index:1}
 .steps .node{width:52px;height:52px;display:grid;place-items:center;background:var(--bg);border-radius:50%;margin-bottom:12px}
 .steps .node svg{width:44px;height:44px}
 .steps .ph{display:block;font:600 11.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--tealt);margin-bottom:4px}
 .steps h3{margin-bottom:6px}
 .steps p{color:var(--muted);margin:0;font-size:15.5px}
-@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.steps::before{top:20px;bottom:20px;left:25px;right:auto;border-top:0;border-left:2.5px dashed #8FC3C6}.steps li{padding-left:70px}.steps .node{position:absolute;left:0;top:0}}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.steps li:not(:last-child)::before{top:58px;bottom:calc(6px - var(--g));left:25px;right:auto;border-top:0;border-left:2.5px dashed #8FC3C6}.steps li{padding-left:70px}.steps .node{position:absolute;left:0;top:0}}
 .rpv .sh{margin-bottom:12px}
 .fr{display:grid;gap:9px;margin-top:6px}
 .fr div{display:grid;grid-template-columns:3em minmax(0,1fr);gap:8px;align-items:center;font:600 12.5px var(--mono)}
@@ -618,6 +618,16 @@ footer.site a{color:#EDF0E9;text-decoration:none}footer.site a:hover{color:#C4AB
 nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;padding:6px 12px}
 @media(max-width:700px){.aud2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.pstrip{grid-template-columns:1fr 1fr}.pstrip>div:nth-child(3){border-left:0}.pstrip>div:nth-child(n+3){border-top:1px solid var(--line)}.arc,.msteps{grid-template-columns:minmax(0,1fr)}}
+/* v3.9: report summary (full report is PDF only) */
+.rsum{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px);max-width:980px;margin:0 auto}
+.rsum h2{margin:0 0 8px}
+.rsumhand{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+.rsumact{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.rsumact .btn{font-size:17px;padding:14px 22px}
+.rsumsec{margin-top:16px;gap:8px}
+@media(max-width:640px){.rsumhand{grid-template-columns:repeat(3,minmax(0,1fr))}.rsumact .btn{width:100%;justify-content:center}}
+.mentorstrip{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding:14px 18px;border-radius:12px;background:#477C80;color:#fff!important;text-decoration:none}
+.mentorstrip .audtag{background:#fff;color:#2f5a5d}.mentorstrip .go{margin-left:auto;font-weight:700}.mentorstrip:hover{background:#3c6265}
 </style>
 <!-- Google Analytics 4 · property "Draw Your MOS" · stream drawyourmos.com
      Loads only on drawyourmos.com (or any host with ?ga_debug=1, which also turns on DebugView).
@@ -784,18 +794,6 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
 </section>
 
 <!-- FINAL: TWO CTAS -->
-<!-- MENTOR / MENTEE SPLIT CTA (v3.6) -->
-<section class="band split" id="mentors">
- <div class="wrap">
-  <div class="kicker">Mentorship · two ways in</div>
-  <h2>Every lieutenant deserves someone senior in their corner.</h2>
-  <div class="aud2">
-   <a class="aud mentee" href="#mentor" data-aud="mentee" data-from="landing_split"><span class="audtag">For candidates &amp; lieutenants</span><b>Find a mentor</b><span class="audp">Bring your Compass hand to an officer who's done the job. Free on MilMentor.</span><span class="audgo">Get matched →</span></a>
-   <a class="aud mentor" href="#become-a-mentor" data-aud="mentor" data-from="landing_split"><span class="audtag">For officers &amp; veterans</span><b>Become a mentor</b><span class="audp">One call can change a first tour. Mentor on MilMentor and share your story.</span><span class="audgo">How to mentor →</span></a>
-  </div>
- </div>
-</section>
-
 <section class="band final" id="final">
  <div class="wrap">
   <div class="minihand" id="minihand" aria-hidden="true"></div>
@@ -817,6 +815,7 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
     <p class="small" style="margin:10px 0 0;color:#b7c2c4">Mentoring happens on MilMentor, free for the military community.</p>
    </div>
   </div>
+  <a class="mentorstrip" href="#become-a-mentor" data-aud="mentor" data-from="final_strip"><span class="audtag">For officers &amp; veterans</span><span>Been there? <b>Become a mentor</b> and steer the next class.</span><span class="go">Become a mentor →</span></a>
  </div>
 </section>
 
@@ -1172,7 +1171,7 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
   <nav aria-label="Sitemap: Colonel of Cards"><h4>Colonel of Cards</h4><ul><li><a href="https://colonelofcards.com">First Hand</a></li><li><a href="https://colonelofcards.com">Drone Deck</a></li><li><a href="https://colonelofcards.com">Commission Series</a></li><li><a href="https://milmentor.com">Find a mentor (MilMentor)</a></li></ul></nav>
   <nav aria-label="Sitemap: legal"><h4>Legal</h4><ul><li><a href="#legal">Terms of use</a></li><li><a href="#legal">Privacy</a></li><li><a href="#legal">Analytics settings</a></li><li><a href="#legal">Disclaimers</a></li><li><a href="#legal">Sources</a></li></ul></nav>
  </div></div>
- <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v3.8 · 1 Dec 2026</span></div></div>
+ <div class="fbar"><div class="wrap"><span>© 2026 Adigeni LLC · Colonel of Cards · drawyourmos.com</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v3.9 · 1 Dec 2026</span></div></div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 <form name="compass-report" data-netlify="true" netlify-honeypot="bot-field" hidden>
@@ -1435,7 +1434,7 @@ function renderGate(){
    const btn=$('#cbtn');btn.disabled=true;btn.textContent='Checking…';
    const r=await fetch('/api/verify-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,code,token,lead:lead(em,'yes')})}).catch(()=>null);
    const d=r?await r.json().catch(()=>({})):{};
-   if(r&&r.ok&&d.ok){unlock(em,'yes')}else{trk('email_code_invalid');btn.disabled=false;btn.textContent='Verify and turn over my cards →';err.textContent=d.error||'That code didn’t work. Check it, or resend a new one.'}});
+   if(r&&r.ok&&d.ok){if(d.reportToken){S.rtok=d.reportToken;save()}unlock(em,'yes')}else{trk('email_code_invalid');btn.disabled=false;btn.textContent='Verify and turn over my cards →';err.textContent=d.error||'That code didn’t work. Check it, or resend a new one.'}});
  }
 }
 function deal(quiet){
@@ -1449,14 +1448,54 @@ function deal(quiet){
  const tl={top:'top third',mid:'middle third',bot:'bottom third',unk:'unknown standing'}[S.third];
  LAST={u,res,hand,wild,discards};
  const sec=$('#hand');sec.hidden=false;$('#report').innerHTML='';
- $('#report').innerHTML=`<div class="rtool noprint"><div><div class="kicker">Career pathway report</div><h2 style="margin:0">Your Butter Bar Compass is ready</h2></div><div class="row"><button class="btn" id="print">Download PDF</button><button class="btn ghost" id="copy">Copy my hand</button><a class="btn ghost" href="#tracker" data-trk="${hand[0].m.c}">Track my Ace</a><button class="btn ghost" id="retake">Retake</button></div></div>
- <div class="pr screen" id="prscreen">${buildReport('screen')}</div>
- <p class="note" style="margin-top:14px">Edit the worksheet on the last page, then download the PDF to bring it to your SPC.</p>`;
+ $('#report').innerHTML=`<div class="rsum">
+  <div class="kicker">Career pathway report · ready</div>
+  <h2>Your Butter Bar Compass is ready.</h2>
+  <p class="lead">Your full six-page report is a PDF: why each card fits, a realism read at your standing, a 30-year path, your SPC worksheet and a mentor plan.</p>
+  <div class="rsumhand">${hand.map((r,i)=>`<div class="pc">${pcard(r.m,RK[i],`<div class="pct">${r.pct}%</div>`)}</div>`).join('')}</div>
+  <p class="small muted" style="margin:6px 0 0">Wild card: <b>${wild.m.c} ${esc(wild.m.t)}</b> · Ace: <b>${hand[0].m.c} ${esc(hand[0].m.t)}</b></p>
+  <div class="rsumact">
+   <button class="btn" id="pdfdl" type="button">Download my report (PDF)</button>
+   <button class="btn ghost" id="pdfmail" type="button">Email me the PDF</button>
+  </div>
+  <p class="small" id="pdfstat" role="status" style="margin:8px 0 0;min-height:1.2em"></p>
+  <div class="row rsumsec"><a class="btn ghost sm" href="#tracker" data-trk="${hand[0].m.c}">Track my Ace</a><a class="btn ghost sm" href="#mentor" data-aud="mentee" data-from="report">Find a mentor</a><button class="btn ghost sm" id="copy" type="button">Copy my hand</button><button class="btn ghost sm" id="retake" type="button">Retake</button></div>
+ </div>`;
  if(!quiet){trk('report_view');sec.scrollIntoView({behavior:'smooth'})}
- $('#print').onclick=()=>{trk('report_download');buildPrint();try{window.print()}catch(e){}toast('If nothing opened, use Copy. Printing works on the live site.')};
+ const stat=t=>{$('#pdfstat').textContent=t};
+ $('#pdfdl').onclick=async()=>{const b=$('#pdfdl');b.disabled=true;stat('Building your PDF…');trk('report_download');
+  try{const pdf=await makePdf();pdf.save('Butter-Bar-Compass-Report.pdf');stat('Downloaded. Check your downloads folder.')}
+  catch(e){console.log('[pdf]',e);stat('Couldn’t build the PDF here. Opening the print dialog instead: choose “Save as PDF”.');buildPrint();try{window.print()}catch(x){}}
+  b.disabled=false};
+ $('#pdfmail').onclick=async()=>{const b=$('#pdfmail');if(!S.email){stat('We don’t have a confirmed email for this report. Download it instead.');return}
+  b.disabled=true;stat('Building your PDF and sending it to '+S.email+'…');trk('report_email_request');
+  try{const pdf=await makePdf();const data=pdf.output('datauristring').split(',')[1];
+   const r=await fetch('/api/send-report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:S.email,token:S.rtok||'',name:S.name||'',ace:hand[0].m.c+' '+hand[0].m.t,pdf:data})}).catch(()=>null);
+   const d=r?await r.json().catch(()=>({})):{};
+   if(r&&r.ok&&d.ok){trk('report_email_sent');stat('Sent to '+S.email+'. It can take a minute; check spam if you don’t see it.')}
+   else{trk('report_email_error',{status:r?r.status:0});stat(d.error||'Couldn’t email it right now. Use Download instead.')}}
+  catch(e){console.log('[pdf]',e);stat('Couldn’t build the PDF here. Use Download instead.')}
+  b.disabled=false};
  $('#retake').onclick=()=>{trk('compass_retake');S.gate=false;S.step=1;save();renderTool();$('#assess').scrollIntoView({behavior:'smooth'})};
  $('#copy').onclick=async()=>{trk('report_copy');const txt=`BUTTER BAR COMPASS · Career Pathway Report · drawyourmos.com\n`+hand.map((r,i)=>`${RK[i]}: ${r.m.c} ${r.m.t} (${r.pct}% match, ${realism(r.m)[0]})`).join('\n')+`\nWild card: ${wild.m.c} ${wild.m.t}\nDiscards: ${discards.map(r=>r.m.c+' '+r.m.t).join(', ')}`;try{await navigator.clipboard.writeText(txt);toast('Hand copied')}catch(e){toast('Copy was blocked. Select the text and copy it manually.')}};
 }
+
+/* ---------- PDF (v3.9): build the six-page report as a real PDF file ---------- */
+const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`)){ok();return}const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=()=>no(new Error('load '+src));document.head.appendChild(t)});
+async function makePdf(){
+ await loadJs('vendor-html2canvas.min.js');
+ await loadJs('vendor-jspdf.umd.min.js');
+ if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+ const host=document.createElement('div');host.className='pr';host.setAttribute('aria-hidden','true');
+ host.style.cssText='position:fixed;left:-10000px;top:0;width:8.5in;background:#fff;z-index:-1';
+ host.innerHTML=buildReport('print');document.body.appendChild(host);
+ try{const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'in',format:'letter',compress:true});
+  const pages=[...host.querySelectorAll('section.pg')];
+  for(let i=0;i<pages.length;i++){const c=await html2canvas(pages[i],{scale:1.6,backgroundColor:'#ffffff',useCORS:true,logging:false});
+   if(i)pdf.addPage('letter');pdf.addImage(c.toDataURL('image/jpeg',0.86),'JPEG',0,0,8.5,11,undefined,'FAST')}
+  pdf.setProperties({title:'Butter Bar Compass · Career Pathway Report',author:'Draw Your MOS · drawyourmos.com'});
+  return pdf}
+ finally{host.remove()}}
 
 /* ---------- PRINT REPORT ---------- */
 let LAST=null;const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
@@ -1569,7 +1608,7 @@ function buildReport(mode){
  <h3 style="margin-top:12px">Questions to ask your mentor</h3>${['What does a normal week look like for a lieutenant in your field, and a bad one?','How likely is a platoon first, or will I start on staff?','What do people get wrong about this field?','What would you do differently if you were back at TBS?','Looking at my report, what would set me apart before the board?'].map((q,k)=>`<div class="chk" style="grid-template-columns:18px 1fr"><b style="color:#C4AB70">${k+1}</b><span>${esc(q)}</span></div>`).join('')}</div>
  <div><h3>Set yourself apart</h3>${['Do the unrequired thing: extra help and self-started work are what SPCs notice','Build relationships with your instructors','Keep maximizing TBS: it is the foundation for every school after','Optional: write an open-source unit white paper on your top three units','In the fleet, ask for the exercises, missions and platoon billets'].map(t=>`<div class="chk"><i></i><span>${esc(t)}</span></div>`).join('')}
  ${ffc?`<div class="box" style="margin-top:10px;border-left:3px solid #477C80"><b>From the field · ${ffc.c}</b><p class="note" style="margin:4px 0">${esc(ffc.ff.first)}</p><p class="note" style="margin:0">${esc(ffc.ff.myth[0])} ${esc(ffc.ff.myth[1])}</p></div>`:''}
- </div></div></div>
+ </div></div>
  <div class="ctas">
   <a class="cta3" href="https://milmentor.com" style="background:#C4AB70;color:#151D21"><b style="color:#151D21">Find a mentor</b>One officer in ${ace.m.c}, one in ${hand[1].m.c}. Free on MilMentor.<div class="u" style="color:#151D21">milmentor.com</div></a>
   <a class="cta3" href="https://colonelofcards.com"><b>Practice the decisions</b>First Hand and the Drone Deck: tactical decision games.<div class="u">colonelofcards.com</div></a>
@@ -1579,7 +1618,7 @@ function buildReport(mode){
  return p1+p2+p3+p4+p5+p6;
 }
 window.addEventListener('beforeprint',buildPrint);
-window.DYM={setLast:(o)=>{LAST=o;buildPrint()},M,score,why,realism,S:()=>S};
+window.DYM={setLast:(o)=>{LAST=o;buildPrint()},M,score,why,realism,S:()=>S,makePdf:()=>makePdf()};
 
 /* ---------- RADAR ---------- */
 const ROS={};
