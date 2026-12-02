@@ -451,6 +451,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
   document.getElementById('pvMode').textContent=(mos||d.rank||d.sea)?'Live preview':'Fill in the form';
   render(live,d,{ph:1});
  }
+ try{var qm=(new URLSearchParams(location.search).get('mos')||'').trim().toUpperCase();if(/^[0-9X]{4}$/.test(qm)){var mi=document.getElementById('mos');if(!mi.value){var op=[].find.call(document.querySelectorAll('#mosList option'),function(o){return o.value.toUpperCase().indexOf(qm+' ')===0});mi.value=op?op.value:qm}}}catch(e){}
  f.addEventListener('input',draw);f.addEventListener('change',draw);draw();
  var SEC={'first-billet':'snap','billet-detail':'snap','marines-led':'snap','pipeline':'snap','hardest-and-prep':'snap','stations':'snap','who-thrives':'snap','think-twice':'snap','typical-week':'day','misconceptions':'day','sea-story':'story','not-my-top-10':'story','tbs-list':'story','stand-out':'adv','wish-i-knew':'adv','ask-me-about':'adv'};
  f.addEventListener('focusin',function(e){var t=SEC[e.target.name];if(t&&live.getAttribute('data-tab')!==t){live.setAttribute('data-tab',t);draw()}});
