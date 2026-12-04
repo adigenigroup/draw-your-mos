@@ -9,7 +9,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const shell = (inner) => `<div style="font-family:Inter,Arial,sans-serif;max-width:620px;margin:auto;color:#151D21">
   <div style="background:#151D21;color:#C4AB70;padding:18px 22px;border-bottom:4px solid #C4AB70;font-weight:700;font-size:18px">Draw Your MOS™</div>
   <div style="padding:22px;background:#EDF0E9">${inner}</div>
-  <p style="font-size:11px;color:#7b878b;padding:0 22px">Draw Your MOS is a publication of Adigeni LLC · Colonel of Cards · independent and unofficial · not affiliated with the Department of War or any service</p></div>`;
+  <p style="font-size:11px;color:#7b878b;padding:0 22px">Draw Your MOS is a publication of Adigeni LLC · Colonel of Cards · independent and unofficial<br>Neither the United States Marine Corps nor any other component of the Department of War has approved, endorsed, or authorized this service.</p></div>`;
 
 export default async (req) => {
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
@@ -50,7 +50,7 @@ export default async (req) => {
         <p style="margin:0 0 12px">Thanks for joining. We’ll send a short email when something changes${interests.length ? `: ${esc(interests.join(', ').toLowerCase())}` : ''}. Not often, and never spam.</p>
         <p style="margin:0 0 12px">While you’re here: <a href="https://drawyourmos.com/#assess" style="color:#477C80">take the Butter Bar Compass™</a>, or if you’re a captain or above, <a href="https://drawyourmos.com/share-your-story/?src=welcome_email" style="color:#477C80">build your mentor card</a>.</p>
         <p style="margin:0 0 12px">To unsubscribe, just reply to this email and say so.</p>
-        <p style="margin:0">Semper Fidelis,<br>Tim Gick, the Colonel of Cards</p>`),
+        <p style="margin:0">Tim Gick, the Colonel of Cards</p>`),
       text: `Thanks for joining the Draw Your MOS updates list. Reply to this email any time to unsubscribe.`,
     });
     return json({ ok: true });

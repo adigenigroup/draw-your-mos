@@ -42,7 +42,7 @@ export default async (req) => {
 <p>Your Butter Bar Compass™ career pathway report is attached as a PDF${ace ? `. Your Ace: <b>${esc(ace)}</b>` : ''}.</p>
 <p>Bring the worksheet on page 5 to your SPC, and use page 6 to line up a mentor.</p>
 <p><a href="https://drawyourmos.com/#mentor" style="color:#477C80">Find a mentor</a> · <a href="https://drawyourmos.com/#tracker" style="color:#477C80">Track your path</a></p>
-<p style="color:#52636A;font-size:12px">Draw Your MOS is an independent, unofficial self-reflection aid, not an assignment prediction. You're getting this because you asked for your report at drawyourmos.com.</p>
+<p style="color:#52636A;font-size:12px">Draw Your MOS is an independent, unofficial self-reflection aid, not an assignment prediction. Neither the United States Marine Corps nor any other component of the Department of War has approved, endorsed, or authorized this service. You're getting this because you asked for your report at drawyourmos.com.</p>
 </div>`,
       attachments: [{ filename: 'Butter-Bar-Compass-Report.pdf', content: data }],
     }),

@@ -36,7 +36,7 @@ const b64 = (s) => Buffer.from(s, 'utf8').toString('base64');
 const shell = (inner) => `<div style="font-family:Inter,Arial,sans-serif;max-width:620px;margin:auto;color:#151D21">
   <div style="background:#151D21;color:#C4AB70;padding:18px 22px;border-bottom:4px solid #C4AB70;font-weight:700;font-size:18px">Draw Your MOS™ · Mentor cards</div>
   <div style="padding:22px;background:#EDF0E9">${inner}</div>
-  <p style="font-size:11px;color:#7b878b;padding:0 22px">Draw Your MOS · Colonel of Cards · Adigeni LLC · independent and unofficial · not affiliated with the Department of War or any service</p></div>`;
+  <p style="font-size:11px;color:#7b878b;padding:0 22px">Draw Your MOS · Colonel of Cards · Adigeni LLC · independent and unofficial<br>Neither the United States Marine Corps nor any other component of the Department of War has approved, endorsed, or authorized this service.</p></div>`;
 const table = (c, { skip = [] } = {}) => SECTIONS.map(([title, f]) => {
   const rows = f.filter(([k]) => !skip.includes(k) && c[k]).map(([k, l]) =>
     `<tr><td style="padding:6px 10px;color:#4d5a60;vertical-align:top;width:34%">${l}</td><td style="padding:6px 10px">${nl(c[k])}</td></tr>`).join('');
