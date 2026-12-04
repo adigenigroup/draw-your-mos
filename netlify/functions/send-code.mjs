@@ -35,7 +35,7 @@ export default async (req) => {
       <div style="font-size:34px;font-weight:700;letter-spacing:8px;text-align:center;background:#fff;border:2px solid #C6A46B;border-radius:10px;padding:14px">${code}</div>
       <p style="margin:16px 0 0;font-size:13px;color:#4d5a60">It expires in 15 minutes. If you didn't request it, you can ignore this email.</p>
     </div>
-    <p style="font-size:11px;color:#7b878b;padding:0 22px">Draw Your MOS · Colonel of Cards · Adigeni LLC · independent and unofficial</p></div>`;
+    <p style="font-size:11px;color:#7b878b;padding:0 22px">Draw Your MOS · Colonel of Cards · Adigeni LLC · independent and unofficial<br>Neither the United States Marine Corps nor any other component of the Department of War has approved, endorsed, or authorized this service.</p></div>`;
 
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',

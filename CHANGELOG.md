@@ -1,5 +1,16 @@
 # Changelog
 
+## v4.10 · 4 Dec 2026 (trademark hygiene)
+
+Audit against the Marine Corps Trademark Licensing Office FAQ. No Marine Corps marks are used as branding; these changes tighten disclaimers and accuracy.
+
+- **Standard disclaimer, word for word:** "Neither the United States Marine Corps nor any other component of the Department of War has approved, endorsed, or authorized this service." Added under the home hero, in every page footer, in Terms > Independent and unofficial, in the report PDF note, and in the footer of every email (code, report, welcome/contact, mentor).
+- **Rank Ladder OSO band:** the gold "Ready to start?" band with three recruiting buttons is now a quiet "Haven't applied yet?" note with one OSO link and "not affiliated with Marine Corps Recruiting Command." It no longer reads as a recruiting funnel next to "Shop Colonel of Cards."
+- **Data notes:** corrected the insignia line (O-1 to O-6 are standard insignia images, shown for reference only, never as a brand or on merchandise); added the MCRC non-affiliation line.
+- **Terms > Content and marks:** Marine Corps names are trademarks of the U.S. Marine Corps, used descriptively; no endorsement implied.
+- **No shopping CTAs (for now):** every "Shop Colonel of Cards" button is now "Visit Colonel of Cards"; the footer sitemap lists ColonelofCards.com instead of First Hand / Drone Deck / Commission Series; the home deck cards, career-map deck tiles and Path Tracker lose their Shop buttons; the report's "Practice the decisions" card is now "Meet the Colonel of Cards". GA4 event `shop_click` renamed `colonelofcards_click`.
+- **Welcome/updates email:** dropped the "Semper Fidelis" sign-off (the email promotes products). Kept it on the one-to-one mentor email.
+
 ## v4.9.1 · 2 Dec 2026 (trademarks)
 
 - **DrawYourMOS™:** gold ™ above and after the S on every wordmark (nav, footers, PDF report header) on every page.
