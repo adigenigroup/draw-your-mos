@@ -779,11 +779,11 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
  window.__gaOn=true;gtag('js',new Date());
  var cfg={send_page_view:false};if(dbg)cfg.debug_mode=true;gtag('config',ID,cfg);
  var sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(sc);
- /* site-wide clicks: shop and mentor CTAs, Track my Ace */
+ /* site-wide clicks: Colonel of Cards and mentor CTAs, Track my Ace */
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;
   var sec=(a.closest('section[id],main[id],footer[id],header,nav[aria-label]')||{});var where=sec.id||(sec.getAttribute&&sec.getAttribute('aria-label'))||(sec.tagName||'').toLowerCase();
   var h=a.getAttribute('href')||'';
-  if(/colonelofcards\.com/.test(h))trk('shop_click',{link_text:a.textContent.trim().slice(0,80),section:where});
+  if(/colonelofcards\.com/.test(h))trk('colonelofcards_click',{link_text:a.textContent.trim().slice(0,80),section:where});
   else if(/milmentor\.com/.test(h))trk('mentor_click',{link_text:a.textContent.trim().slice(0,80),section:where});
   else if(a.dataset.trk)trk('track_my_ace',{mos_code:a.dataset.trk});
   else if(h==='#assess')trk('compass_cta_click',{link_text:a.textContent.trim().slice(0,80),section:where});
@@ -826,7 +826,7 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
  <circle cx="230" cy="230" r="6" fill="#EDF0E9"/>
 </svg><div class="ring" id="ring"></div></div>
 <div class="ofread" id="ofread" aria-live="polite"></div>
-<div class="cnote" id="cnote">Move your cursor around the compass. Each occupational field shows its unit symbol and warfighting function.</div></div></div></header>
+<div class="cnote" id="cnote">Move your cursor around the compass. Each occupational field shows its unit symbol and warfighting function.</div></div></div><p class="tlo-hero" style="margin:14px auto 0;max-width:1180px;padding:0 max(5vw,16px);font-size:12px;opacity:.7;color:#fff">Independent and unofficial. Neither the United States Marine Corps nor any other component of the Department of War has approved, endorsed, or authorized this service.</p></header>
 
 <!-- BY THE NUMBERS -->
 <div class="nums" aria-label="The Compass by the numbers">
@@ -1053,10 +1053,10 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
    <div class="pme" style="--c:var(--fg)"><b>CSC · ILS</b>Command and Staff College, the intermediate-level school. SAW optional (0505)</div>
    <div class="pme" style="--c:var(--fg);grid-column:5/7"><b>War College · TLS</b>Top-level school: a senior service or war college, plus joint qualification</div>
    <div class="pme" style="--c:#C4AB70"><b>Capstone</b>Flag-officer joint education</div>
-   <a class="deckc co" style="--c:var(--co);grid-column:1/3" href="https://colonelofcards.com"><span class="mini">A♠</span><span><b>First Hand</b>TBS-level decision games</span></a>
-   <a class="deckc co" style="--c:var(--co)" href="https://colonelofcards.com"><span class="mini">K♦</span><span><b>High Stakes</b>EWS-level</span></a>
-   <a class="deckc" style="--c:var(--fg)" href="https://colonelofcards.com"><span class="mini">Q♣</span><span><b>Full House</b>CSC / ILS-level</span></a>
-   <a class="deckc" style="--c:var(--fg);grid-column:5/8;background:linear-gradient(90deg,var(--fg),#151D21)" href="https://colonelofcards.com"><span class="mini">J♥</span><span><b>The Long Game</b>War College / TLS and beyond</span></a>
+   <div class="deckc co" style="--c:var(--co);grid-column:1/3"><span class="mini">A♠</span><span><b>First Hand</b>TBS-level decision games</span></div>
+   <div class="deckc co" style="--c:var(--co)"><span class="mini">K♦</span><span><b>High Stakes</b>EWS-level</span></div>
+   <div class="deckc" style="--c:var(--fg)"><span class="mini">Q♣</span><span><b>Full House</b>CSC / ILS-level</span></div>
+   <div class="deckc" style="--c:var(--fg);grid-column:5/8;background:linear-gradient(90deg,var(--fg),#151D21)"><span class="mini">J♥</span><span><b>The Long Game</b>War College / TLS and beyond</span></div>
   </div></div>
   <p style="margin:10px 0"><a class="btn teal" href="#tracker">Track my own path →</a></p>
   <p class="note">The Commission Series follows the same color code: one deck per PME level. The Drone Deck cuts across every grade. Scroll sideways on a phone.</p>
@@ -1179,11 +1179,12 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
   <h2>Practice the decisions your future billets will make</h2>
   <p class="muted">The four scenarios in the Compass are short tactical decision games. The full sets follow your career: one deck for each level of professional military education.</p>
   <div class="prods" style="margin-top:18px">
-   <div class="prod" style="--c:var(--co)"><div class="lvl">Basic course · lieutenant</div><h3>First Hand</h3><p class="small">Small-unit decision games for the platoon commander you're about to become. Best for lieutenants waiting on MOS school.</p><a class="btn sm" href="https://colonelofcards.com">Shop First Hand →</a></div>
-   <div class="prod" style="--c:#9b2f2f"><div class="lvl">Unmanned and counter-unmanned · Group 1–2</div><h3>Drone Deck</h3><p class="small">sUAS and cUAS problems, updated from a weekly drone tactics scrub. Every field now has to answer them.</p><a class="btn sm" href="https://colonelofcards.com">Shop the Drone Deck →</a></div>
-   <div class="prod" style="--c:var(--co)"><div class="lvl">Captain · career-level school</div><h3>High Stakes</h3><p class="small">Company-grade decisions with larger forces and longer timelines.</p><a class="btn sm ghost" href="https://colonelofcards.com">See the series</a></div>
-   <div class="prod" style="--c:var(--fg)"><div class="lvl">Major and above · staff college to war college</div><h3>Full House · The Long Game</h3><p class="small">Field-grade and strategic play for when your career map says "plan, command, compete".</p><a class="btn sm ghost" href="https://colonelofcards.com">See the series</a></div>
+   <div class="prod" style="--c:var(--co)"><div class="lvl">Basic course · lieutenant</div><h3>First Hand</h3><p class="small">Small-unit decision games for the platoon commander you're about to become. Best for lieutenants waiting on MOS school.</p></div>
+   <div class="prod" style="--c:#9b2f2f"><div class="lvl">Unmanned and counter-unmanned · Group 1–2</div><h3>Drone Deck</h3><p class="small">sUAS and cUAS problems, updated from a weekly drone tactics scrub. Every field now has to answer them.</p></div>
+   <div class="prod" style="--c:var(--co)"><div class="lvl">Captain · career-level school</div><h3>High Stakes</h3><p class="small">Company-grade decisions with larger forces and longer timelines.</p></div>
+   <div class="prod" style="--c:var(--fg)"><div class="lvl">Major and above · staff college to war college</div><h3>Full House · The Long Game</h3><p class="small">Field-grade and strategic play for when your career map says "plan, command, compete".</p></div>
   </div>
+  <p style="margin:14px 0 0"><a href="https://colonelofcards.com">More from the Colonel of Cards →</a></p>
 
   <div class="cta" style="margin-top:36px">
    <div>
@@ -1305,16 +1306,16 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
  <section class="band"><div class="wrap">
   <h2>Terms of use</h2>
   <p>DrawYourMOS (drawyourmos.com) and the Butter Bar Compass<sup style="font-size:.55em;vertical-align:.7em;line-height:0;margin-left:.04em">™</sup> are provided by Adigeni LLC, through its Colonel of Cards brand, as a free educational and professional-development resource. By using the site you agree to these terms. If you don't agree, please don't use it.</p>
-  <ul><li><b>Educational use only.</b> Content is general information for reflection and planning. It isn't career, legal, financial or official military advice.</li><li><b>No guarantee.</b> Results, fit scores, realism tags and career paths are estimates. They don't predict or guarantee any assignment, promotion, school seat or outcome.</li><li><b>Your responsibility.</b> Confirm everything with official sources and your chain of command before you act on it.</li><li><b>Provided "as is".</b> The site is provided without warranties of any kind. To the extent the law allows, Adigeni LLC isn't liable for decisions made or losses arising from use of the site.</li><li><b>Content and marks.</b> Site design, text, assessment logic and Colonel of Cards product names belong to Adigeni LLC. Government publications cited here are public works, and third-party marks belong to their owners.</li><li><b>Changes.</b> We may update the site and these terms at any time. The version and date in the footer show the current release.</li></ul>
+  <ul><li><b>Educational use only.</b> Content is general information for reflection and planning. It isn't career, legal, financial or official military advice.</li><li><b>No guarantee.</b> Results, fit scores, realism tags and career paths are estimates. They don't predict or guarantee any assignment, promotion, school seat or outcome.</li><li><b>Your responsibility.</b> Confirm everything with official sources and your chain of command before you act on it.</li><li><b>Provided "as is".</b> The site is provided without warranties of any kind. To the extent the law allows, Adigeni LLC isn't liable for decisions made or losses arising from use of the site.</li><li><b>Content and marks.</b> Site design, text, assessment logic and Colonel of Cards product names belong to Adigeni LLC. Government publications cited here are public works. "Marine Corps," "Marines" and "USMC" are trademarks of the U.S. Marine Corps, used here only to describe the audience and subject; no endorsement is implied. Other third-party marks belong to their owners.</li><li><b>Changes.</b> We may update the site and these terms at any time. The version and date in the footer show the current release.</li></ul>
   <h2>Privacy</h2>
   <p>Your answers are scored in your browser and are never sent to us. To unlock your report, you give us your email and confirm it with a one-time code. We store your email, optional first name, stage, standing, contract type and top five fields, and we use them to send your report. If you tick the optional updates box, we also send occasional Colonel of Cards and Adigeni updates: new decision games, mentoring and career resources. You can unsubscribe at any time. We don't sell your information. To ask us to delete your data, email info@adigenigroup.com.</p>
   <h3 id="analytics">Analytics</h3>
   <p>We use Google Analytics to see how the site is used: pages viewed, how far people get through the Compass, and which buttons and links they click, along with general location, device and how you found us. It uses cookies. We never send your answers, name or email to Google Analytics. We honor Global Privacy Control. <button class="btn sm ghost" id="gaopt" type="button" onclick="dymOptToggle()">Turn off analytics on this device</button></p>
   <script>(function(){var b=document.getElementById('gaopt');if(b&&window.dymAnalyticsOff&&dymAnalyticsOff())b.textContent=navigator.globalPrivacyControl?'Analytics off (Global Privacy Control)':'Turn analytics back on';if(b&&navigator.globalPrivacyControl)b.disabled=true})();</script>
   <h2>Independent and unofficial</h2>
-  <p>DrawYourMOS is not affiliated with, endorsed by, or sponsored by the Department of War or any military service. It isn't official guidance or a validated psychometric instrument. The needs of the service decide assignments. Allocations change every year, and the seat levels shown are qualitative planning estimates, not quotas. Reserve, aviation, law and special accessions differ. Data is current as of 30 November 2026.</p>
+  <p><b>Neither the United States Marine Corps nor any other component of the Department of War has approved, endorsed, or authorized this service.</b> DrawYourMOS is not affiliated with, endorsed by, or sponsored by the U.S. Marine Corps, Marine Corps Recruiting Command, the Department of War or any military service. It isn't official guidance or a validated psychometric instrument. The needs of the service decide assignments. Allocations change every year, and the seat levels shown are qualitative planning estimates, not quotas. Reserve, aviation, law and special accessions differ. Data is current as of 30 November 2026.</p>
   <h2 id="data-notes">Data notes: Rank Ladder</h2>
-  <p>MOS codes on the Rank Ladder are checked against FY26–FY27 official messages, as of 2 Dec 2026. Grade windows are typical, not a guarantee, and cards marked Confirm need a check with your SPC. Officer Selection Officer links go to official Marine Corps recruiting sites. Rank insignia art is drawn by Draw Your MOS; the OC compass bar is an original mark, not an official insignia.</p>
+  <p>MOS codes on the Rank Ladder are checked against FY26–FY27 official messages, as of 2 Dec 2026. Grade windows are typical, not a guarantee, and cards marked Confirm need a check with your SPC. Officer Selection Officer links go to official Marine Corps recruiting sites; Draw Your MOS is not affiliated with Marine Corps Recruiting Command. Officer insignia images (2ndLt to Col) are standard U.S. officer insignia, shown for reference only and never as a brand or on merchandise; the OC compass bar is an original mark, not an official insignia.</p>
   <h2>Symbols and operational terms</h2>
   <p>Unit-function symbols on MOS cards are representative, monochrome drawings that follow MIL-STD-2525 and FM 1-02.2 frame and icon conventions. Entity codes come from the public 2525 code tables. An MOS is an individual qualification, so no symbol depicts a real unit, rank or echelon, and all symbols are pending formal symbology review. Operational terms are plain-language paraphrases. For authoritative definitions, see the DOD Dictionary and MCRP 1-10.2. FM 1-02/MCRP 5-12A, Operational Terms and Graphics, is cited for history only. Route graphics on this site are our own conventions, not doctrinal control measures.</p>
   <h2>Sources</h2>
@@ -1346,16 +1347,16 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
 <footer class="site" id="sitefoot">
  <div class="fcta"><div class="wrap">
   <div><div class="fbrand"><svg width="54" height="54" viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="3" width="24" height="34" rx="4" fill="none" stroke="#C4AB70" stroke-width="2.2"/><rect x="13.5" y="16.5" width="13" height="7" rx="1.2" fill="#C4AB70"/><g stroke="#EDF0E9" stroke-width="1.6" stroke-linecap="round"><line x1="20" y1="8" x2="20" y2="12"/><line x1="20" y1="28" x2="20" y2="32"/><line x1="1" y1="20" x2="6" y2="20"/><line x1="34" y1="20" x2="39" y2="20"/></g></svg><b>DrawYour<span style="color:#C4AB70">MOS</span><sup style="font-size:.38em;color:#C4AB70;vertical-align:1.15em;line-height:0;margin-left:.06em;font-weight:700;letter-spacing:0">™</sup></b></div><p style="margin:10px 0 0;color:#c9d1d3">Draw your MOS. Map your mission. A free career pathway report for future and new officers, from the Colonel of Cards.</p></div>
-  <div class="row" style="justify-content:flex-start"><a class="btn" href="#assess" style="color:#151D21">Take the Butter Bar Compass<sup style="font-size:.55em;vertical-align:.7em;line-height:0;margin-left:.04em">™</sup> →</a><a class="btn teal" href="/share-your-story/?src=footer" data-aud="mentor" data-from="footer">Become a mentor →</a><a class="btn ghost" href="https://colonelofcards.com" style="color:#EDF0E9">Shop Colonel of Cards</a></div>
+  <div class="row" style="justify-content:flex-start"><a class="btn" href="#assess" style="color:#151D21">Take the Butter Bar Compass<sup style="font-size:.55em;vertical-align:.7em;line-height:0;margin-left:.04em">™</sup> →</a><a class="btn teal" href="/share-your-story/?src=footer" data-aud="mentor" data-from="footer">Become a mentor →</a><a class="btn ghost" href="https://colonelofcards.com" style="color:#EDF0E9">Visit Colonel of Cards</a></div>
  </div></div>
  <div class="fmap"><div class="wrap">
   <nav aria-label="Sitemap: Draw Your MOS"><h4><svg viewBox="0 0 40 40" aria-hidden="true" style="width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:6px"><rect x="8" y="3" width="24" height="34" rx="4" fill="none" stroke="#C4AB70" stroke-width="2.6"/><rect x="13.5" y="16.5" width="13" height="7" rx="1.2" fill="#C4AB70"/></svg>Draw Your MOS</h4><ul><li><a href="/" aria-current="page">Home</a></li><li><a href="/share-your-story/">Become a mentor</a></li><li><a href="#mentor">Find a mentor</a></li><li><a href="#story">Why I built this</a></li><li><a href="/contact/">Contact &amp; updates</a></li></ul></nav>
   <nav aria-label="Sitemap: Explore"><h4>Explore</h4><ul><li><a href="#assess">Butter Bar Compass<sup style="font-size:.55em;vertical-align:.7em;line-height:0;margin-left:.04em">™</sup></a></li><li><a href="#sample">The report</a></li><li><a href="#explore">Field guide</a></li><li><a href="#deck">The deck</a></li><li><a href="#career">Career map</a></li><li><a href="/rank-ladder/">Rank ladder</a></li><li><a href="#tracker">Path tracker</a></li></ul></nav>
   <nav aria-label="Sitemap: Understand"><h4>Understand</h4><ul><li><a href="#how">How it works</a></li><li><a href="#ops">Ops terms &amp; graphics</a></li><li><a href="#change">Outlook</a></li><li><a href="#compete">Standing &amp; competitiveness</a></li></ul></nav>
-  <nav aria-label="Sitemap: Colonel of Cards"><h4>Colonel of Cards</h4><ul><li><a href="https://colonelofcards.com">First Hand</a></li><li><a href="https://colonelofcards.com">Drone Deck</a></li><li><a href="https://colonelofcards.com">Commission Series</a></li><li><a href="https://milmentor.com">MilMentor</a></li><li><a href="https://adigenigroup.com/?utm_source=drawyourmos&amp;utm_medium=sitemap">Adigeni LLC</a></li></ul></nav>
+  <nav aria-label="Sitemap: Colonel of Cards"><h4>Colonel of Cards</h4><ul><li><a href="https://colonelofcards.com">ColonelofCards.com</a></li><li><a href="https://milmentor.com">MilMentor</a></li><li><a href="https://adigenigroup.com/?utm_source=drawyourmos&amp;utm_medium=sitemap">Adigeni LLC</a></li></ul></nav>
   <nav aria-label="Sitemap: Legal"><h4>Legal</h4><ul><li><a href="#legal">Terms of use</a></li><li><a href="#legal">Privacy</a></li><li><a href="#legal">Analytics settings</a></li><li><a href="#legal">Disclaimers</a></li><li><a href="#legal">Sources and data notes</a></li></ul></nav>
  </div></div>
- <div class="fbar"><div class="wrap"><span>A publication of <a href="https://adigenigroup.com/?utm_source=drawyourmos&amp;utm_medium=footer" style="color:#C4AB70">Adigeni LLC</a> · © 2026 · Colonel of Cards</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.9 · 2 Dec 2026</span></div></div>
+ <div class="fbar"><div class="wrap"><span>A publication of <a href="https://adigenigroup.com/?utm_source=drawyourmos&amp;utm_medium=footer" style="color:#C4AB70">Adigeni LLC</a> · © 2026 · Colonel of Cards</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.10 · 4 Dec 2026</span><span class="tlo" style="flex-basis:100%;font-size:.92em;opacity:.8">Neither the United States Marine Corps nor any other component of the Department of War has approved, endorsed, or authorized this service.</span></div></div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 <form name="compass-report" data-netlify="true" netlify-honeypot="bot-field" hidden>
@@ -1776,11 +1777,11 @@ function buildReport(mode){
  <div><h3>Questions for your SPC</h3>${[`What does a normal week look like for a lieutenant in ${ace.m.c}, and what does a bad week look like?`,'Who struggles in this field, and why?','What screening (clearance, language, physical) applies before preferences are due?',`How many ${hand[0].m.c} and ${hand[1].m.c} seats does our company have this year, by third?`,'Looking at my evidence, which of my top five would you push me toward?'].map((q,k)=>`<div class="chk" style="grid-template-columns:18px 1fr"><b style="color:#C4AB70">${k+1}</b><span>${esc(q)}</span></div>`).join('')}
  <h3 style="margin-top:12px">Next steps</h3>${['Book SPC counseling and bring this report',`Talk to one officer in ${ace.m.c} and one in ${hand[1].m.c}`,'Confirm this year’s allocation matrix and grading weights','Raise your leadership score: it carries the most weight','Track your path at drawyourmos.com/#tracker'].map(t=>`<div class="chk"><i></i><span>${esc(t)}</span></div>`).join('')}</div></div>
  <div class="ctas">
-  <a class="cta3" href="https://colonelofcards.com"><b>Practice the decisions</b>First Hand: TBS-level tactical decision games. Drone Deck: sUAS and cUAS problems for every field.<div class="u">colonelofcards.com</div></a>
+  <a class="cta3" href="https://colonelofcards.com"><b>Meet the Colonel of Cards</b>The officer and game designer behind this report.<div class="u">colonelofcards.com</div></a>
   <a class="cta3" href="https://milmentor.com" style="background:#477C80"><b style="color:#fff">Find a mentor</b>Book a one-on-one with an experienced officer or veteran.<div class="u">milmentor.com</div></a>
   <a class="cta3" href="#tracker" data-trk="${ace.m.c}" style="background:#C4AB70;color:#151D21"><b style="color:#151D21">Track your path</b>Company grade to field grade, milestone by milestone.<div class="u" style="color:#151D21">drawyourmos.com/#tracker</div></a>
  </div>
- <p class="note" style="margin-top:12px">Draw Your MOS and the Butter Bar Compass<sup style="font-size:.55em;vertical-align:.7em;line-height:0;margin-left:.04em">™</sup> are independent and unofficial. They are not affiliated with, endorsed by, or sponsored by the Department of War or any military service. Field profiles are an expert draft being calibrated with officers from each field. Seat levels are qualitative estimates, not quotas. The needs of the service decide assignments.</p>
+ <p class="note" style="margin-top:12px">Draw Your MOS and the Butter Bar Compass<sup style="font-size:.55em;vertical-align:.7em;line-height:0;margin-left:.04em">™</sup> are independent and unofficial. Neither the United States Marine Corps nor any other component of the Department of War has approved, endorsed, or authorized this service. Field profiles are an expert draft being calibrated with officers from each field. Seat levels are qualitative estimates, not quotas. The needs of the service decide assignments.</p>
  ${foot(5)}</section>`;
  // page 6
  const ffc=hand.map(r=>r.m).find(m=>m.ff);
@@ -1795,7 +1796,7 @@ function buildReport(mode){
  </div></div>
  <div class="ctas">
   <a class="cta3" href="https://milmentor.com" style="background:#C4AB70;color:#151D21"><b style="color:#151D21">Find a mentor</b>One officer in ${ace.m.c}, one in ${hand[1].m.c}. Free on MilMentor.<div class="u" style="color:#151D21">milmentor.com</div></a>
-  <a class="cta3" href="https://colonelofcards.com"><b>Practice the decisions</b>First Hand and the Drone Deck: tactical decision games.<div class="u">colonelofcards.com</div></a>
+  <a class="cta3" href="https://colonelofcards.com"><b>Meet the Colonel of Cards</b>The officer and game designer behind this report.<div class="u">colonelofcards.com</div></a>
   <a class="cta3" href="#tracker" data-trk="${ace.m.c}" style="background:#C4AB70;color:#151D21"><b style="color:#151D21">Track your path</b>Company grade to field grade, milestone by milestone.<div class="u" style="color:#151D21">drawyourmos.com/#tracker</div></a>
  </div>
  ${foot(6)}</section>`;
@@ -1926,7 +1927,7 @@ function renderTracker(){
  $('#tNext').innerHTML=`<h3>Your next three moves</h3>${open.length?open.map((x,i)=>`<div class="nm"><b class="n">${i+1}</b><div><b>${esc(x.t)}</b><div class="small muted">${esc(GR[x.g][0])} · ${esc(x.d)}</div></div></div>`).join(''):'<p>Every milestone is checked. Time to mentor someone else.</p>'}`;
  const deck=T.grade<=1?['First Hand','TBS-level decision games for your first tours','var(--co)']:T.grade===2?['High Stakes','EWS-level decisions for company command','var(--co)']:T.grade===3?['Full House','CSC / ILS-level staff and planning problems','var(--fg)']:['The Long Game','War College / TLS-level strategy','var(--fg)'];
  $('#tDeck').style.borderTop=`5px solid ${deck[2]}`;
- $('#tDeck').innerHTML=`<div class="small muted">Practice deck for your grade</div><h3 style="margin:4px 0">${deck[0]}</h3><p class="small">${deck[1]}. Add the Drone Deck at any grade: every field now has to answer the drone fight.</p><a class="btn sm" href="https://colonelofcards.com">Shop ${deck[0]} →</a>`;
+ $('#tDeck').innerHTML=`<div class="small muted">Practice deck for your grade</div><h3 style="margin:4px 0">${deck[0]}</h3><p class="small">${deck[1]}. Add the Drone Deck at any grade: every field now has to answer the drone fight.</p>`;
 }
 {$('#tMos').innerHTML=Object.entries(FAM).map(([k,v])=>`<optgroup label="${SUIT[k]} ${v}">${M.filter(m=>m.f===k).map(m=>`<option value="${m.c}">${m.c} ${esc(m.t)}</option>`).join('')}</optgroup>`).join('');
  $('#tGrade').innerHTML=GR.slice(0,6).map((g,i)=>`<option value="${i}">${g[1]}</option>`).join('');
