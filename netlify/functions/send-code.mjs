@@ -17,7 +17,10 @@ export default async (req) => {
   const secret = process.env.CODE_SECRET || (process.env.RESEND_API_KEY && crypto.createHash('sha256').update('dym-code|' + process.env.RESEND_API_KEY).digest('hex'));
   const key = process.env.RESEND_API_KEY;
   const from = process.env.FROM_EMAIL || 'Draw Your MOS <report@drawyourmos.com>';
-  if (!secret || !key) return json({ error: 'Email confirmation is not configured yet.' }, 503);
+  if (!secret || !key) {
+    console.error('send-code: RESEND_API_KEY is not set in this deploy context');
+    return json({ error: 'Email confirmation is not configured yet.', reason: 'not_configured' }, 503);
+  }
 
   const code = String(crypto.randomInt(0, 1_000_000)).padStart(6, '0');
   const exp = Date.now() + 15 * 60 * 1000;
@@ -37,17 +40,32 @@ export default async (req) => {
     </div>
     <p style="font-size:11px;color:#7b878b;padding:0 22px">Draw Your MOS · Colonel of Cards · Adigeni LLC · independent and unofficial<br>Neither the United States Marine Corps nor any other component of the Department of War has approved, endorsed, or authorized this service.</p></div>`;
 
-  const r = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      from, to: [em],
-      subject: `${code} is your ${label} code`,
-      html,
-      text: `Your ${label} code is ${code}. It expires in 15 minutes.`,
-    }),
-  });
-  if (!r.ok) return json({ error: 'We couldn’t send the email. Try again in a minute.' }, 502);
+  let r;
+  try {
+    r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from, to: [em],
+        subject: `${code} is your ${label} code`,
+        html,
+        text: `Your ${label} code is ${code}. It expires in 15 minutes.`,
+      }),
+    });
+  } catch (e) {
+    console.error('send-code: could not reach Resend:', e && e.message);
+    return json({ error: 'We couldn’t send the email. Try again in a minute.', reason: 'network' }, 502);
+  }
+
+  if (!r.ok) {
+    // Resend explains the failure in the body, e.g. { name: "validation_error", message: "The drawyourmos.com domain is not verified..." }.
+    // Log it for Netlify's function logs and return only the short error name, never the key or the full message.
+    const body = await r.text().catch(() => '');
+    let reason = 'http_' + r.status;
+    try { const j = JSON.parse(body); if (j && j.name) reason = String(j.name).replace(/[^a-z0-9_]/gi, '').slice(0, 40); } catch {}
+    console.error(`send-code: Resend refused the send (status ${r.status}, from "${from}"): ${body.slice(0, 500)}`);
+    return json({ error: 'We couldn’t send the email. Try again in a minute.', reason }, 502);
+  }
   return json({ token: `${exp}.${sig}` });
 };
 
