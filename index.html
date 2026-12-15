@@ -1594,7 +1594,7 @@ function renderGate(){
   e.preventDefault();const em=$('#gmail').value.trim().toLowerCase(),em2=$('#gmail2').value.trim().toLowerCase(),err=$('#gerr');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){err.textContent='Enter a valid email address.';$('#gmail').focus();return}
   if(em!==em2){err.textContent='Those two emails don’t match. Check for a typo.';$('#gmail2').focus();return}
-  if(!$('#gok').checked){err.textContent='Tick the first box so we can email your report.';return}
+  if(!$('#gok').checked){err.textContent='Tick the first box so we can email your code.';return}
   S.mkt=$('#gmkt').checked;
   if($('#ghp').value)return;
   err.textContent='';const btn=$('#gbtn');btn.disabled=true;btn.textContent='Sending your code…';S.name=$('#gname').value.trim();save();
