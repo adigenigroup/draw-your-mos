@@ -1356,7 +1356,7 @@ nav.top a.navmentor{background:#477C80;color:#fff !important;border-radius:6px;p
   <nav aria-label="Sitemap: Colonel of Cards"><h4>Colonel of Cards</h4><ul><li><a href="https://colonelofcards.com">ColonelofCards.com</a></li><li><a href="https://milmentor.com">MilMentor</a></li><li><a href="https://adigenigroup.com/?utm_source=drawyourmos&amp;utm_medium=sitemap">Adigeni LLC</a></li></ul></nav>
   <nav aria-label="Sitemap: Legal"><h4>Legal</h4><ul><li><a href="#legal">Terms of use</a></li><li><a href="#legal">Privacy</a></li><li><a href="#legal">Analytics settings</a></li><li><a href="#legal">Disclaimers</a></li><li><a href="#legal">Sources and data notes</a></li></ul></nav>
  </div></div>
- <div class="fbar"><div class="wrap"><span>A publication of <a href="https://adigenigroup.com/?utm_source=drawyourmos&amp;utm_medium=footer" style="color:#C4AB70">Adigeni LLC</a> · © 2026 · Colonel of Cards</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.10 · 4 Dec 2026</span><span class="tlo" style="flex-basis:100%;font-size:.92em;opacity:.8">Neither the United States Marine Corps nor any other component of the Department of War has approved, endorsed, or authorized this service.</span></div></div>
+ <div class="fbar"><div class="wrap"><span>A publication of <a href="https://adigenigroup.com/?utm_source=drawyourmos&amp;utm_medium=footer" style="color:#C4AB70">Adigeni LLC</a> · © 2026 · Colonel of Cards</span><span>Independent and unofficial · not affiliated with the Department of War or any service</span><span>v4.10.1 · 14 Dec 2026</span><span class="tlo" style="flex-basis:100%;font-size:.92em;opacity:.8">Neither the United States Marine Corps nor any other component of the Department of War has approved, endorsed, or authorized this service.</span></div></div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 <form name="compass-report" data-netlify="true" netlify-honeypot="bot-field" hidden>
@@ -1579,7 +1579,7 @@ function renderGate(){
   <div><label for="gmail">Email</label><input type="email" id="gmail" autocomplete="email" required inputmode="email"></div>
   <div><label for="gmail2">Confirm email</label><input type="email" id="gmail2" autocomplete="off" required inputmode="email"></div>
   <input class="hp" tabindex="-1" autocomplete="off" id="ghp" aria-hidden="true">
-  <label class="consent"><input type="checkbox" id="gok"><span>Email me my report. I agree to the <a href="#legal">terms and privacy policy</a>.</span></label>
+  <label class="consent"><input type="checkbox" id="gok"><span>Email me a code to unlock my report. I agree to the <a href="#legal">terms and privacy policy</a>.</span></label>
   <label class="consent"><input type="checkbox" id="gmkt"><span><b>Yes, keep me posted</b> on Colonel of Cards tactical decision games: new decks, free scenarios, mentoring and career resources. Optional. Unsubscribe anytime. We never sell your email.</span></label>
   <p class="err" id="gerr" role="alert"></p>
   <button class="btn" type="submit" id="gbtn">Email me my code →</button>
@@ -1641,7 +1641,6 @@ function deal(quiet){
   <p class="small muted" style="margin:6px 0 0">Wild card: <b>${wild.m.c} ${esc(wild.m.t)}</b> · Ace: <b>${hand[0].m.c} ${esc(hand[0].m.t)}</b></p>
   <div class="rsumact">
    <button class="btn" id="pdfdl" type="button">Download my report (PDF)</button>
-   <button class="btn ghost" id="pdfmail" type="button">Email me the PDF</button>
   </div>
   <p class="small" id="pdfstat" role="status" style="margin:8px 0 0;min-height:1.2em"></p>
   <div class="row rsumsec"><a class="btn ghost sm" href="#tracker" data-trk="${hand[0].m.c}">Track my Ace</a><a class="btn ghost sm" href="#mentor" data-aud="mentee" data-from="report">Find a mentor</a><button class="btn ghost sm" id="copy" type="button">Copy my hand</button><button class="btn ghost sm" id="retake" type="button">Retake</button></div>
@@ -1651,15 +1650,6 @@ function deal(quiet){
  $('#pdfdl').onclick=async()=>{const b=$('#pdfdl');b.disabled=true;stat('Building your PDF…');trk('report_download');
   try{const pdf=await makePdf();pdf.save('Butter-Bar-Compass-Report.pdf');stat('Downloaded. Check your downloads folder.')}
   catch(e){console.log('[pdf]',e);stat('Couldn’t build the PDF here. Opening the print dialog instead: choose “Save as PDF”.');buildPrint();try{window.print()}catch(x){}}
-  b.disabled=false};
- $('#pdfmail').onclick=async()=>{const b=$('#pdfmail');if(!S.email){stat('We don’t have a confirmed email for this report. Download it instead.');return}
-  b.disabled=true;stat('Building your PDF and sending it to '+S.email+'…');trk('report_email_request');
-  try{const pdf=await makePdf();const data=pdf.output('datauristring').split(',')[1];
-   const r=await fetch('/api/send-report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:S.email,token:S.rtok||'',name:S.name||'',ace:hand[0].m.c+' '+hand[0].m.t,pdf:data})}).catch(()=>null);
-   const d=r?await r.json().catch(()=>({})):{};
-   if(r&&r.ok&&d.ok){trk('report_email_sent');stat('Sent to '+S.email+'. It can take a minute; check spam if you don’t see it.')}
-   else{trk('report_email_error',{status:r?r.status:0});stat(d.error||'Couldn’t email it right now. Use Download instead.')}}
-  catch(e){console.log('[pdf]',e);stat('Couldn’t build the PDF here. Use Download instead.')}
   b.disabled=false};
  $('#retake').onclick=()=>{trk('compass_retake');S.gate=false;S.step=1;save();renderTool();$('#assess').scrollIntoView({behavior:'smooth'})};
  $('#copy').onclick=async()=>{trk('report_copy');const txt=`BUTTER BAR COMPASS · Career Pathway Report · drawyourmos.com\n`+hand.map((r,i)=>`${RK[i]}: ${r.m.c} ${r.m.t} (${r.pct}% match, ${realism(r.m)[0]})`).join('\n')+`\nWild card: ${wild.m.c} ${wild.m.t}\nDiscards: ${discards.map(r=>r.m.c+' '+r.m.t).join(', ')}`;try{await navigator.clipboard.writeText(txt);toast('Hand copied')}catch(e){toast('Copy was blocked. Select the text and copy it manually.')}};
