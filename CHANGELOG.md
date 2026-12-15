@@ -1,5 +1,11 @@
 # Changelog
 
+## v4.10.1 · 14 Dec 2026 (report: download only)
+
+- **Report page:** removed the "Email me the PDF" button and its handler. "Download my report (PDF)" is now the only way to get the PDF. GA4 events `report_email_request`, `report_email_sent` and `report_email_error` no longer fire.
+- **Email step consent:** now reads "Email me a code to unlock my report" (the report is no longer emailed).
+- The `/api/send-report` function is left in place but is no longer called from the site.
+
 ## v4.10 · 4 Dec 2026 (trademark hygiene)
 
 Audit against the Marine Corps Trademark Licensing Office FAQ. No Marine Corps marks are used as branding; these changes tighten disclaimers and accuracy.
