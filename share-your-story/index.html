@@ -235,7 +235,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
   </div>
   <div class="two fq">
    <div><label class="l" for="rank">Rank (current or at retirement) *</label>
-    <select id="rank" name="rank" required><option value="">Choose one</option><option>Capt</option><option>Maj</option><option>LtCol</option><option>Col</option><option>General officer</option><option>Warrant officer / Marine Gunner</option><option>1stLt</option><option>Other</option></select></div>
+    <select id="rank" name="rank" required><option value="">Choose one</option><option>Maj</option><option>LtCol</option><option>Col</option><option>General officer</option></select></div>
    <div><label class="l" for="years">Years of service <span class="opt">(optional)</span></label><input type="text" id="years" name="years" inputmode="numeric" maxlength="3" placeholder="e.g. 12"></div>
   </div>
   <div class="fq"><span class="l" id="statusL">Status *</span>
@@ -395,7 +395,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
 (function(){
  var P={'0102':['Manpower','S','The Talent Steward'],'0203':['Ground Intelligence','I','The Tactical Hunter'],'0204':['CI/HUMINT','I','The Human-Domain Specialist'],'0206':['SIGINT / EW','I','The Signal Hunter'],'0207':['Air Intelligence','I','The Air Mission Analyst'],'0302':['Infantry','G','The Vanguard'],'0315':['Scout','G','The Sensor Edge'],'0370':['Raider Officer','G','The Special Operator'],'0402':['Logistics','S','The Sustainer'],'0505':['Operational Planner','G','The Campaign Designer'],'0602':['Communications','I','The Network Commander'],'0802':['Field Artillery','G','The Fires Integrator'],'1302':['Combat Engineer','G','The Builder-Breacher'],'1702':['Cyberspace Warfare','I','The Cyber Operator'],'1706':['Maritime Space','I','The Orbit Planner'],'1707':['Influence','I','The Influence Architect'],'1803':['Assault Amphibian','G','The Shore Connector'],'3002':['Ground Supply','S','The Quartermaster'],'3404':['Financial Management','S','The Comptroller'],'4402':['Judge Advocate','S','The Counsel'],'4502':['Communication Strategy and Operations','I','The Storyteller-Strategist'],'5803':['Military Police','S','The Guardian'],'6002':['Aircraft Maintenance','A','The Readiness Engineer'],'6602':['Aviation Supply','A','The Parts Strategist'],'7204':['Low Altitude Air Defense','A','The Sky Shield'],'7208':['Air Support Control','A','The Air-Ground Integrator'],'7210':['Air Defense Control','A','The Airspace Defender'],'7220':['Air Traffic Control','A','The Tower Commander'],'7315':['Unmanned Aircraft Systems','A','The Unmanned Pilot'],'75XX':['Pilot / NFO','A','The Aviator'],'7599':['Pilot','A','The Aviator'],'8240':['Foreign Area Officer','I','The Regional Expert']};
  var SUIT={G:['♠','Ground combat',0],I:['♦','Intel and information',1],S:['♣','Sustainment',0],A:['♥','Aviation',1]};
- var TIER={'Capt':'Company grade','1stLt':'Company grade','Maj':'Field grade','LtCol':'Field grade','Col':'Field grade','General officer':'General officer','Warrant officer / Marine Gunner':'Warrant officer','Other':'Officer'};
+ var TIER={'Maj':'Field grade','LtCol':'Field grade','Col':'Field grade','General officer':'General officer'};
  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
  /* Example cards: illustrative, labelled "Example" on the card */
@@ -412,7 +412,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
    stations:['Camp Pendleton','Hawaii','Quantico'],sea:'In my first exercise, our collection plan fell apart in the first hour. I briefed the battalion commander with two sources and a gut call. That\'s the job: commit, and be honest about what you don\'t know.',
    wrong:'It isn\'t as glamorous as it sounds. Expect staff and analyst work early, and know that initiative shapes the tour.',ntt:'I listed air intel first. Ground intel put me next to the infantry I support, and I\'d pick it again.',thrive:'Curious people who like puzzles and can brief under pressure.',twice:'If you want to lead a big platoon from day one.',
    stand:'Volunteer for the exercise nobody wants. Write a short open-source paper on your unit\'s region.',wish:'Learn the infantry first. Your intel is only as good as your feel for the fight.',ask:'Staff versus platoon time, and how the intel tracks differ.',mentor:1,intro:1},
-  {code:'0402',rank:'Capt',status:'Active duty',years:'7',tbs:'In my top 10',tracks:'',billet:'Platoon commander',billetDetail:'Motor transport platoon commander, worked for the company CO',led:'50+',
+  {code:'0402',rank:'Maj',status:'Active duty',years:'13',tbs:'In my top 10',tracks:'',billet:'Platoon commander',billetDetail:'Motor transport platoon commander, worked for the company CO',led:'50+',
    week:'Convoy planning, vehicle maintenance and readiness meetings. Your day starts with what\'s broken and ends with what moves tomorrow.',
    pipe:'Logistics Officer Course',hard:'Learning maintenance and readiness reporting. Ask your chief to walk you through the systems in week one.',
    stations:['Camp Lejeune','Okinawa'],sea:'We got a short-notice tasking to move a battalion\'s gear overnight. Nobody remembers the plan, but everyone would have noticed if it failed. Logistics is invisible when it works.',
@@ -447,7 +447,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
  }
  function render(el,d,o){
   o=o||{};var code=(d.code||'').toUpperCase(),info=P[code],s=SUIT[info?info[1]:'']||['★','Officer',0];
-  var rk=d.rank?(d.rank==='General officer'?'GO':d.rank==='Warrant officer / Marine Gunner'?'WO / Gunner':d.rank)+(d.status==='Retired'?' (Ret.)':''):'—';
+  var rk=d.rank?(d.rank==='General officer'?'GO':d.rank)+(d.status==='Retired'?' (Ret.)':''):'—';
   if(d.showName&&d.name)rk+=' '+d.name.trim().split(/\s+/).slice(-1)[0];
   var b=[];if(d.tbs==='Not in my top 10')b.push('<span class="g">Not My Top 10</span>');if(d.mentor)b.push('<span class="t">MilMentor mentor</span>');if(d.intro)b.push('<span>Open to intros</span>');
   var tab=el.getAttribute('data-tab')||'snap';
