@@ -16,7 +16,7 @@ Source for **drawyourmos.com**: the free Butter Bar Compass officer career-fit a
 
 1. Branch off `main`, edit `index.html`, open a pull request.
 2. Netlify builds a deploy preview for the PR. Check it.
-3. Wait for the `security-gates` checks: secret scan, code scan, dependency audit, script syntax and tests. To run most of them yourself: `npm ci --ignore-scripts && npm run check && npm test && npm run build`.
+3. Run the checks: `npm ci --ignore-scripts && npm audit && npm run check && npm test && npm run build`.
 4. Merge to `main` and it goes live.
 
 Data in the page (MOS profiles, timeline, sources) is dated "current as of" in the footer. Update that line when data changes.

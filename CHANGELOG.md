@@ -14,7 +14,7 @@
 - **Empty or malformed API requests** get a clear error instead of crashing.
 - **Removed** the unused `/api/send-report` function.
 - **Email error logging** from PR #20 is included, for every function.
-- **Automated gates** on every pull request (`.github/workflows/security-gates.yml`) and 17 function tests.
+- **17 function tests** (`npm test`), plus a syntax check for every page script (`npm run check`).
 
 ## v4.10.1 · 14 Dec 2026 (report: download only)
 
