@@ -18,6 +18,8 @@ const SECTIONS = [
 const KEYS = SECTIONS.flatMap(([, f]) => f.map(([k]) => k));
 const LABEL = Object.fromEntries(SECTIONS.flatMap(([, f]) => f));
 
+const RANKS = ['Maj', 'LtCol', 'Col', 'General officer'];
+
 const clean = (raw, em) => {
   const c = {};
   for (const k of KEYS) {
@@ -44,6 +46,8 @@ export default async (req) => {
   const { email, code, token, card } = await readBody(req);
   const em = String(email || '').trim().toLowerCase();
   if (!getSecret() || !process.env.RESEND_API_KEY) return json({ error: 'Email confirmation is not configured yet.' }, 503);
+  // Mentor cards are for majors and above. Checked before the code, so a refusal doesn't use it up.
+  if (!RANKS.includes(card?.rank)) return json({ error: 'Mentor cards are for field grade officers: major and above. Check the rank you chose.' }, 400);
   const bad = await redeemCode(em, code, token);
   if (bad) return json({ error: bad.error }, bad.status);
 
@@ -55,7 +59,7 @@ export default async (req) => {
   const mosCode = (c['primary-mos'].match(/^[0-9X]{4}/i) || ['MOS'])[0].toUpperCase();
   const title = [c.rank, c['primary-mos']].filter(Boolean).join(', ');
   const last = c.name.split(/\s+/).slice(-1)[0] || '';
-  const greet = /^(1stLt|Capt|Maj|LtCol|Col)$/.test(c.rank) && last ? `${c.rank} ${last}` : (first ? `Hi ${first}` : 'Hi');
+  const greet = /^(Maj|LtCol|Col)$/.test(c.rank) && last ? `${c.rank} ${last}` : (first ? `Hi ${first}` : 'Hi');
 
   // 1. Confirmation to the mentor, with a copy of their answers
   const intro = /^Yes/.test(c['match-intro']) ? 'When a lieutenant is weighing your field, we’ll make the introduction through MilMentor.'
