@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.11.2 · 23 Dec 2026 (mentor cards: major and above)
+
+- **Rank menu** on the mentor form is now Maj, LtCol, Col and General officer. The server refuses any other rank.
+- **Example card** for 0402 is now a major. Mentor invitations tagged "For officers & veterans" now say "For field grade officers".
+
 ## v4.11.1 · 23 Dec 2026 (wording)
 
 - **Mentor invitations** now address field grade officers instead of "captains, majors and above" (home, Rank Ladder, mentor page, contact form, welcome email). The rank menu on the mentor form is unchanged.
