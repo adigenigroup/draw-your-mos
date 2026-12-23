@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.11.1 · 23 Dec 2026 (wording)
+
+- **Mentor invitations** now address field grade officers instead of "captains, majors and above" (home, Rank Ladder, mentor page, contact form, welcome email). The rank menu on the mentor form is unchanged.
+- **"Tim Gick" is now "Timothy Gick"** on every page and in every email.
+
 ## v4.11 · 23 Dec 2026 (security hardening)
 
 - **Updates signup is now confirm-first:** the form emails a confirm link and nothing else. The team email, welcome email and `updates` form entry happen only after the person presses Confirm. That email contains nothing the visitor typed.

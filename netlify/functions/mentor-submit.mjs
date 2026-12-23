@@ -75,7 +75,7 @@ export default async (req) => {
     <p style="margin:0 0 6px"><b>Your answers</b></p>
     ${table(c, { skip: ['email', 'src', 'publish-consent', 'opsec'] })}
     <p style="margin:18px 0 0">Know another officer whose story a lieutenant needs to hear? Send them <a href="https://drawyourmos.com/share-your-story/?src=mentor_email" style="color:#477C80">drawyourmos.com/share-your-story</a>.</p>
-    <p style="margin:12px 0 0">Semper Fidelis,<br>Tim Gick, the Colonel of Cards</p>`);
+    <p style="margin:12px 0 0">Semper Fidelis,<br>Timothy Gick, the Colonel of Cards</p>`);
   const mentorRes = await sendEmail('mentor-submit', {
     to: [em], reply_to: replyTo,
     subject: `Your ${mosCode} mentor card is in. Thank you.`,
