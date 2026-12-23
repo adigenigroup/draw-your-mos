@@ -2,11 +2,8 @@
 // Checks the emailed code (same signed token as /api/send-code), then:
 //  1. emails the mentor a confirmation with a copy of their card
 //  2. emails the full card to NOTIFY_EMAIL, with JSON and CSV attachments for building cards later
-import crypto from 'node:crypto';
+import { json, readBody, getSecret, redeemCode, esc, csvCell, TEAM, sendEmail } from '../lib/guard.mjs';
 
-const json = (o, status = 200) =>
-  new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json' } });
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nl = (v) => esc(v).replace(/\n/g, '<br>');
 
 // Field order and labels: one place, used for both emails, the CSV and the JSON.
@@ -31,7 +28,6 @@ const clean = (raw, em) => {
   c.email = em;
   return c;
 };
-const csvCell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
 const b64 = (s) => Buffer.from(s, 'utf8').toString('base64');
 const shell = (inner) => `<div style="font-family:Inter,Arial,sans-serif;max-width:620px;margin:auto;color:#151D21">
   <div style="background:#151D21;color:#C4AB70;padding:18px 22px;border-bottom:4px solid #C4AB70;font-weight:700;font-size:18px">Draw Your MOS™ · Mentor cards</div>
@@ -43,31 +39,16 @@ const table = (c, { skip = [] } = {}) => SECTIONS.map(([title, f]) => {
   return rows ? `<h3 style="margin:18px 0 6px;font-size:15px;color:#477C80;text-transform:uppercase;letter-spacing:.05em">${title}</h3><table style="width:100%;border-collapse:collapse;background:#fff;border-radius:8px">${rows}</table>` : '';
 }).join('');
 
-const send = (key, body) => fetch('https://api.resend.com/emails', {
-  method: 'POST',
-  headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-  body: JSON.stringify(body),
-});
-
 export default async (req) => {
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
-  const { email, code, token, card } = await req.json().catch(() => ({}));
+  const { email, code, token, card } = await readBody(req);
   const em = String(email || '').trim().toLowerCase();
-  const cd = String(code || '').replace(/\D/g, '');
-  const [expStr, sig] = String(token || '').split('.');
-  const exp = Number(expStr);
-  const key = process.env.RESEND_API_KEY;
-  const secret = process.env.CODE_SECRET || (key && crypto.createHash('sha256').update('dym-code|' + key).digest('hex'));
-  if (!secret || !key) return json({ error: 'Email confirmation is not configured yet.' }, 503);
-  if (!em || cd.length !== 6 || !exp || !sig) return json({ error: 'Enter the 6 digits from the email.' }, 400);
-  if (Date.now() > exp) return json({ error: 'That code has expired. Send a new one.' }, 400);
-  const expect = crypto.createHmac('sha256', secret).update(`${em}|${cd}|${exp}`).digest('hex');
-  const a = Buffer.from(expect, 'hex'), b = Buffer.from(sig, 'hex');
-  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return json({ error: 'That code didn’t work. Check it, or resend a new one.' }, 400);
+  if (!getSecret() || !process.env.RESEND_API_KEY) return json({ error: 'Email confirmation is not configured yet.' }, 503);
+  const bad = await redeemCode(em, code, token);
+  if (bad) return json({ error: bad.error }, bad.status);
 
   const c = clean(card, em);
-  const from = process.env.FROM_EMAIL || 'Draw Your MOS <report@drawyourmos.com>';
-  const team = (process.env.NOTIFY_EMAIL || '').split(',').map((s) => s.trim()).filter(Boolean);
+  const team = TEAM();
   const replyTo = team[0] || 'info@adigenigroup.com';
   const submitted = new Date().toISOString();
   const first = c.name.split(/\s+/)[0] || '';
@@ -95,12 +76,12 @@ export default async (req) => {
     ${table(c, { skip: ['email', 'src', 'publish-consent', 'opsec'] })}
     <p style="margin:18px 0 0">Know another officer whose story a lieutenant needs to hear? Send them <a href="https://drawyourmos.com/share-your-story/?src=mentor_email" style="color:#477C80">drawyourmos.com/share-your-story</a>.</p>
     <p style="margin:12px 0 0">Semper Fidelis,<br>Tim Gick, the Colonel of Cards</p>`);
-  const mentorRes = await send(key, {
-    from, to: [em], reply_to: replyTo,
+  const mentorRes = await sendEmail('mentor-submit', {
+    to: [em], reply_to: replyTo,
     subject: `Your ${mosCode} mentor card is in. Thank you.`,
     html: mentorHtml,
     text: `Your mentor card is in. Thank you. We review every card before it goes up. ${intro.replace(/’/g, "'")} Reply to this email to change or remove it.`,
-  }).catch(() => null);
+  });
 
   // 2. Full card to the team, with JSON + CSV for building the published cards
   if (team.length) {
@@ -108,8 +89,8 @@ export default async (req) => {
     const cols = ['submitted', 'verified', ...KEYS];
     const csv = cols.map(csvCell).join(',') + '\r\n' + cols.map((k) => csvCell(rec[k])).join(',') + '\r\n';
     const slug = `${mosCode}-${(c.name.split(/\s+/).slice(-1)[0] || 'mentor').replace(/[^a-z0-9]/gi, '').toLowerCase()}-${submitted.slice(0, 10)}`;
-    await send(key, {
-      from, to: team, reply_to: em,
+    await sendEmail('mentor-submit', {
+      to: team, reply_to: em,
       subject: `New verified mentor card: ${title || em}${/^Yes|^Ask/.test(c['match-intro']) ? ' (open to intros)' : ''}`,
       html: shell(`<p style="margin:0 0 10px">A mentor confirmed their email and sent a card. Reply to this email to reach them directly.</p>
         <p style="margin:0 0 10px"><b>${esc(c.name)}</b> · ${esc(em)} · ${esc(c.status)}<br>Intros: <b>${esc(c['match-intro'])}</b> · MilMentor: <b>${esc(c.milmentor)}</b> · Follow-up OK: <b>${esc(c['ok-to-follow-up'] || 'no')}</b></p>
@@ -119,9 +100,9 @@ export default async (req) => {
         { filename: `${slug}.json`, content: b64(JSON.stringify(rec, null, 2)) },
         { filename: `${slug}.csv`, content: b64(csv) },
       ],
-    }).catch(() => {});
+    });
   }
-  return json({ ok: true, emailed: !!(mentorRes && mentorRes.ok) });
+  return json({ ok: true, emailed: mentorRes.ok });
 };
 
 export const config = {

@@ -128,7 +128,8 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
     <p class="status" id="ustatus" role="status"></p>
     <p class="fine">We only use your email for these updates. See <a href="/#legal" style="color:#C4AB70">Privacy</a>.</p>
    </form>
-   <div class="done" id="udone" role="status"><h3>You're on the list.</h3><p>Check your inbox for a welcome note. Reply to it any time to unsubscribe.</p></div>
+   <div class="done" id="udone" role="status"><h3 id="udoneT">One more step: check your inbox.</h3><p id="udoneP">We sent you a link. Press it to confirm your email and join the list. Check spam if you don't see it.</p></div>
+   <div class="done" id="uconf" role="status"><h3 id="uconfT">Confirm your signup</h3><p id="uconfP">Press the button and you're on the list.</p><p><button class="send" type="button" id="uconfB">Confirm my signup →</button></p></div>
   </section>
 
   <section class="card" aria-labelledby="msgT">
@@ -186,6 +187,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
  function mark(el,msg){var w=el.parentElement;w.classList.add('bad');var m=document.createElement('span');m.className='fmsg';m.textContent=msg;w.appendChild(m)}
  function emailErr(em){return !em.value.trim()?'Add your email.':(!em.checkValidity()?'That email doesn’t look right. Use the format name@example.com.':'')}
  function payload(f){var o={};new FormData(f).forEach(function(v,k){if(k==='interests'){(o[k]=o[k]||[]).push(v)}else o[k]=v});return o}
+ async function saveForm(body){try{return (await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()})).ok}catch(e){return false}}
  async function send(f,kind,btn,label,st,doneId,check){
   clear(f);st.textContent='';st.className='status';
   var bad=check();if(bad.length){bad.forEach(function(b){mark(b[0],b[1])});bad[0][0].focus();return}
@@ -193,14 +195,32 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
   var data=payload(f);data.kind=kind;var emailed=false,saved=false;
   try{var r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
    if(r.ok)emailed=true;else if(r.status===400||r.status===429){var j=await r.json().catch(function(){return{}});st.textContent=j.error||'Something went wrong. Email us at info@adigenigroup.com.';st.className='status no';btn.disabled=false;btn.textContent=label;return}}catch(e){}
-  try{var r2=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});saved=r2.ok}catch(e){}
-  if(window.trk)trk(kind==='subscribe'?'updates_signup':'contact_submit',{topic:data.topic||'',interests:(data.interests||[]).join('|')});
+  if(!(emailed&&kind==='subscribe'))saved=await saveForm(new URLSearchParams(new FormData(f)));
+  if(kind==='subscribe'&&!emailed&&saved){document.getElementById('udoneT').textContent='Signup received.';document.getElementById('udoneP').textContent='Thanks. We’ll add you to the list.'}
+  if(window.trk)trk(kind==='subscribe'?'updates_request':'contact_submit',{topic:data.topic||'',interests:(data.interests||[]).join('|')});
   if(emailed||saved){f.style.display='none';document.getElementById(doneId).style.display='block'}
   else{st.textContent='We couldn’t send that. Email us at info@adigenigroup.com.';st.className='status no';btn.disabled=false;btn.textContent=label}
  }
  var uf=document.getElementById('uform'),cf=document.getElementById('cform');
  uf.addEventListener('submit',function(e){e.preventDefault();var em=document.getElementById('uemail');send(uf,'subscribe',document.getElementById('usend'),'Join the list →',document.getElementById('ustatus'),'udone',function(){var b=[],x=emailErr(em);if(x)b.push([em,x]);if(!uf.querySelector('[name=interests]:checked'))b.push([uf.querySelector('.ints'),'Pick at least one topic.']);return b})});
  cf.addEventListener('submit',function(e){e.preventDefault();var em=document.getElementById('cemail'),msg=document.getElementById('cmsg');send(cf,'message',document.getElementById('csend'),'Send message →',document.getElementById('cstatus'),'cdone',function(){var b=[],x=emailErr(em);if(x)b.push([em,x]);if(!msg.value.trim())b.push([msg,'Write a message.']);return b})});
+
+ /* Confirm link from the email: #confirm=... The button press matters: mail scanners open links by themselves. */
+ var tk=(location.hash.match(/^#confirm=([\w-]+)$/)||[])[1];
+ if(tk){
+  try{history.replaceState(null,'',location.pathname)}catch(e){}
+  var box=document.getElementById('uconf'),cT=document.getElementById('uconfT'),cP=document.getElementById('uconfP'),cB=document.getElementById('uconfB');
+  uf.style.display='none';box.style.display='block';box.scrollIntoView({block:'center'});
+  cB.onclick=async function(){
+   cB.disabled=true;cB.textContent='Confirming…';
+   try{
+    var r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'confirm',token:tk})}),j=await r.json().catch(function(){return{}});
+    if(!r.ok){cP.textContent=j.error||'Something went wrong. Try again in a minute.';cB.disabled=false;cB.textContent='Try again';if(r.status===400){cT.textContent='That link didn’t work';cB.hidden=true;uf.style.display=''}return}
+    if(j.signup){var b=new URLSearchParams({'form-name':'updates',name:j.signup.name,email:j.signup.email,role:j.signup.role,src:j.signup.src});j.signup.interests.forEach(function(x){b.append('interests',x)});await saveForm(b);if(window.trk)trk('updates_signup',{interests:j.signup.interests.join('|')})}
+    cB.hidden=true;cT.textContent='You’re on the list.';cP.textContent='Watch for a welcome note. Reply to it any time to unsubscribe.';
+   }catch(e){cP.textContent='Connection problem. Check your signal and try again.';cB.disabled=false;cB.textContent='Try again'}
+  };
+ }
  if(/[?&]joined=1/.test(location.search)){uf.style.display='none';document.getElementById('udone').style.display='block'}
  if(/[?&]sent=1/.test(location.search)){cf.style.display='none';document.getElementById('cdone').style.display='block'}
 })();
