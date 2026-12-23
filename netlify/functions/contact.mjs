@@ -41,9 +41,9 @@ export default async (req) => {
       subject: 'You’re on the Draw Your MOS updates list',
       html: shell(`<p style="margin:0 0 12px">${first ? `Hi ${esc(first)},` : 'Hi,'}</p>
         <p style="margin:0 0 12px">Thanks for joining. We’ll send a short email when something changes. Not often, and never spam.</p>
-        <p style="margin:0 0 12px">While you’re here: <a href="https://drawyourmos.com/#assess" style="color:#477C80">take the Butter Bar Compass™</a>, or if you’re a captain or above, <a href="https://drawyourmos.com/share-your-story/?src=welcome_email" style="color:#477C80">build your mentor card</a>.</p>
+        <p style="margin:0 0 12px">While you’re here: take the <a href="https://drawyourmos.com/#assess" style="color:#477C80">Butter Bar Compass™</a>, or if you’re a field grade officer, <a href="https://drawyourmos.com/share-your-story/?src=welcome_email" style="color:#477C80">build your mentor card</a>.</p>
         <p style="margin:0 0 12px">To unsubscribe, just reply to this email and say so.</p>
-        <p style="margin:0">Tim Gick, the Colonel of Cards</p>`),
+        <p style="margin:0">Timothy Gick, the Colonel of Cards</p>`),
       text: 'Thanks for joining the Draw Your MOS updates list. Reply to this email any time to unsubscribe.',
     });
     // The page saves the signup to Netlify Forms too, so it isn't lost if the team email failed.
