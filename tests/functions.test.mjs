@@ -39,7 +39,7 @@ test('a code works once', async () => {
   const c = await getCode('a@example.com'); mail = [];
   assert.equal((await call(verify, c)).status, 200);
   assert.equal((await call(verify, c)).status, 400);
-  assert.equal((await call(mentor, { ...c, card: {} })).status, 400);
+  assert.equal((await call(mentor, { ...c, card: { rank: 'Maj' } })).status, 400);
   assert.equal(mail.length, 1);
 });
 test('a code works once even when tried in parallel', async () => {
@@ -111,11 +111,16 @@ test('spreadsheet cells never start a formula', () => {
 });
 test('mentor card: CSV is neutralised, HTML escaped, both emails sent', async () => {
   const c = await getCode('m@example.com'); mail = [];
-  const r = await call(mentor, { ...c, card: { name: '=HYPERLINK("http://x")', rank: 'Capt', 'primary-mos': '0302 Infantry', 'sea-story': '<img src=x onerror=alert(1)>' } });
+  const r = await call(mentor, { ...c, card: { name: '=HYPERLINK("http://x")', rank: 'Maj', 'primary-mos': '0302 Infantry', 'sea-story': '<img src=x onerror=alert(1)>' } });
   assert.equal(r.status, 200);
   assert.equal(mail.length, 2);
   assert.doesNotMatch(mail[0].html + mail[1].html, /<img/);
   assert.match(Buffer.from(mail[1].attachments[1].content, 'base64').toString(), /"'=HYPERLINK/);
+});
+test('mentor cards take major and above only, and a refusal keeps the code', async () => {
+  const c = await getCode('m@example.com');
+  for (const rank of ['Capt', '1stLt', 'Other', '', undefined]) assert.equal((await call(mentor, { ...c, card: { rank } })).status, 400);
+  assert.equal((await call(mentor, { ...c, card: { rank: 'LtCol' } })).status, 200);
 });
 test('contact message reaches the team', async () => {
   assert.equal((await call(contact, { kind: 'message', email: 'a@example.com', message: 'Hello' })).status, 200);
