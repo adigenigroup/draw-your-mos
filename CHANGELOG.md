@@ -1,5 +1,21 @@
 # Changelog
 
+## v4.11 · 23 Dec 2026 (security hardening)
+
+- **Updates signup is now confirm-first:** the form emails a confirm link and nothing else. The team email, welcome email and `updates` form entry happen only after the person presses Confirm. That email contains nothing the visitor typed.
+- **Per-address email limits:** 5 codes per 15 minutes and 12 a day; 2 confirm links an hour and 3 a day.
+- **Codes work once** and lock after 6 wrong tries.
+- **Greetings** drop anything that isn't a plain name, so a link can't be placed in an email.
+- **Mentor card CSV:** cells can't start a spreadsheet formula.
+- **Report PDF:** page 3 no longer runs into the footer; the document title no longer shows HTML code.
+- **Libraries:** jsPDF 2.5.1 to 4.2.1 (known advisories fixed). jsPDF and html2canvas are now locked npm dependencies instead of files in the repo.
+- **Published files:** the site now publishes `dist/` only. README, changelog and server code are no longer served.
+- **Security headers** added: Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy.
+- **Empty or malformed API requests** get a clear error instead of crashing.
+- **Removed** the unused `/api/send-report` function.
+- **Email error logging** from PR #20 is included, for every function.
+- **17 function tests** (`npm test`), plus a syntax check for every page script (`npm run check`).
+
 ## v4.10.1 · 14 Dec 2026 (report: download only)
 
 - **Report page:** removed the "Email me the PDF" button and its handler. "Download my report (PDF)" is now the only way to get the PDF. GA4 events `report_email_request`, `report_email_sent` and `report_email_error` no longer fire.

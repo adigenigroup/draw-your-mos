@@ -1,28 +1,22 @@
 // POST /api/send-code  { email, name, purpose? }  ->  { token }
 // purpose 'mentor' sends the mentor-card wording; anything else is the Compass report wording.
-// Emails a 6-digit code. Stateless: the token is an HMAC of email + code + expiry.
-import crypto from 'node:crypto';
-
-const json = (o, status = 200) =>
-  new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json' } });
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// Emails a 6-digit code. The token is signed for that address, code and expiry.
+// Limits: 5 a minute per visitor (below), and 5 per 15 minutes / 12 a day per address (guard.mjs).
+import { json, readBody, validEmail, getSecret, allowSend, issueCode, safeFirst, esc, sendEmail } from '../lib/guard.mjs';
 
 export default async (req) => {
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
-  const { email, name, purpose } = await req.json().catch(() => ({}));
+  const { email, name, purpose } = await readBody(req);
   const em = String(email || '').trim().toLowerCase();
-  if (!EMAIL_RE.test(em) || em.length > 254) return json({ error: 'Enter a valid email address.' }, 400);
+  if (!validEmail(em)) return json({ error: 'Enter a valid email address.' }, 400);
+  if (!getSecret() || !process.env.RESEND_API_KEY) {
+    console.error('send-code: RESEND_API_KEY is not set in this deploy context');
+    return json({ error: 'Email confirmation is not configured yet.', reason: 'not_configured' }, 503);
+  }
+  if (!(await allowSend(em, 'code'))) return json({ error: 'We’ve sent several codes to that address. Use the latest one, or try again in 15 minutes.', reason: 'address_limit' }, 429);
 
-  // CODE_SECRET is optional: without it, a signing key is derived from RESEND_API_KEY.
-  const secret = process.env.CODE_SECRET || (process.env.RESEND_API_KEY && crypto.createHash('sha256').update('dym-code|' + process.env.RESEND_API_KEY).digest('hex'));
-  const key = process.env.RESEND_API_KEY;
-  const from = process.env.FROM_EMAIL || 'Draw Your MOS <report@drawyourmos.com>';
-  if (!secret || !key) return json({ error: 'Email confirmation is not configured yet.' }, 503);
-
-  const code = String(crypto.randomInt(0, 1_000_000)).padStart(6, '0');
-  const exp = Date.now() + 15 * 60 * 1000;
-  const sig = crypto.createHmac('sha256', secret).update(`${em}|${code}|${exp}`).digest('hex');
-  const first = String(name || '').trim().split(/\s+/)[0].slice(0, 40).replace(/[<>&"']/g, '');
+  const { code, token } = issueCode(em);
+  const first = esc(safeFirst(name));
   const mentor = purpose === 'mentor';
   const what = mentor ? 'confirm your email and send your mentor card' : 'turn over your Butter Bar Compass™ hand';
   const label = mentor ? 'mentor card' : 'Butter Bar Compass';
@@ -37,18 +31,14 @@ export default async (req) => {
     </div>
     <p style="font-size:11px;color:#7b878b;padding:0 22px">Draw Your MOS · Colonel of Cards · Adigeni LLC · independent and unofficial<br>Neither the United States Marine Corps nor any other component of the Department of War has approved, endorsed, or authorized this service.</p></div>`;
 
-  const r = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      from, to: [em],
-      subject: `${code} is your ${label} code`,
-      html,
-      text: `Your ${label} code is ${code}. It expires in 15 minutes.`,
-    }),
+  const r = await sendEmail('send-code', {
+    to: [em],
+    subject: `${code} is your ${label} code`,
+    html,
+    text: `Your ${label} code is ${code}. It expires in 15 minutes.`,
   });
-  if (!r.ok) return json({ error: 'We couldn’t send the email. Try again in a minute.' }, 502);
-  return json({ token: `${exp}.${sig}` });
+  if (!r.ok) return json({ error: 'We couldn’t send the email. Try again in a minute.', reason: r.reason }, 502);
+  return json({ token });
 };
 
 export const config = {
