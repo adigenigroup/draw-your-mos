@@ -2,19 +2,22 @@
 
 Source for **drawyourmos.com**: the free Butter Bar Compass officer career-fit assessment, from Colonel of Cards (a brand of Adigeni LLC).
 
-- Main page: `index.html` (all CSS and JS inline, no build step).
+- Main page: `index.html` (all CSS and JS inline).
 - v4.0+: Rank Ladder MOS Explorer at `/rank-ladder/` (`rank-ladder/index.html`, insignia art in `rank-ladder/ranks/`). It uses the same colour tokens and type as the main page (navy `#151D21`, gold `#C4AB70`, paper `#EDF0E9`, teal `#477C80`; Barlow Condensed + Inter). Keep them in step when either page changes.
 - Release history: see `CHANGELOG.md`. Bump `<meta name="version">` and the footer version on each release.
 - Assessment answers are scored and stored in the visitor's browser (localStorage). Individual answers never leave the device.
 - v2.0+: the report is email-gated. On unlock, a Netlify Form (`compass-report`) receives email, optional first name, stage, standing, contract and top five fields. Submissions appear under Netlify → Forms. Form detection must stay enabled.
 - v2.0+: Pathway Tracker at `#tracker` (checklist saved in the visitor's browser).
-- Deploys to Netlify from the `main` branch. Publish directory: repo root. No build command.
+- Deploys to Netlify from the `main` branch. Netlify runs `npm run build`, which copies only the public pages and the two PDF libraries into `dist/` and publishes that. **A new page or folder must be added to `PAGES` in `scripts/build.mjs` or it won't go live.**
+- Shared server code (signed codes, per-address limits, email sending) is in `netlify/lib/guard.mjs`. Per-address limits use Netlify Blobs.
+- Security headers are in `netlify.toml`. A new outside script, font or image host must be added to the Content-Security-Policy there.
 
 ## Making changes
 
 1. Branch off `main`, edit `index.html`, open a pull request.
 2. Netlify builds a deploy preview for the PR. Check it.
-3. Merge to `main` and it goes live.
+3. Wait for the `security-gates` checks: secret scan, code scan, dependency audit, script syntax and tests. To run most of them yourself: `npm ci --ignore-scripts && npm run check && npm test && npm run build`.
+4. Merge to `main` and it goes live.
 
 Data in the page (MOS profiles, timeline, sources) is dated "current as of" in the footer. Update that line when data changes.
 
@@ -35,6 +38,7 @@ Google Analytics 4, property **Draw Your MOS** (account NAVGT Analytics), web st
 | `report_gate_view` | Email gate shown |
 | `email_code_sent` / `email_code_resend` / `email_code_invalid` / `email_code_error` | Verification flow |
 | `generate_lead` | Report unlocked, email captured (`verified`) **key event** |
+| `updates_request` / `updates_signup` | Contact page: confirm link requested / signup confirmed |
 | `report_view` / `report_download` / `report_copy` / `compass_retake` | Report actions |
 | `mos_view` | MOS card opened (`mos_code`, `mos_title`) |
 | `deck_filter` | Deck filter chip |
